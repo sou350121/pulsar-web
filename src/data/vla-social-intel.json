@@ -65,6 +65,39 @@
           }
         }
       }
+    },
+    {
+      "date": "2026-11-29",
+      "signals": [
+        {
+          "event_date": "",
+          "source_published": "2026-11-28",
+          "evidence_quote": "SenseTime, società cinese, ha presentato SenseNova-RoboRSI-27B, un modello open source da 27 miliardi di parametri.",
+          "type": "开源项目",
+          "source": "AI News (ainews.it)",
+          "person_or_entity": "SenseTime（商汤）",
+          "summary": "据报道 SenseTime 于 2026-11-28 前后发布开源模型 SenseNova-RoboRSI-27B（27B 参数，模型与框架 Apache 2.0，托管于 GitHub 与 Hugging Face），可驱动机械臂自主选择执行方式、检查结果并纠错。方法上混合 VLA 与 Code as Policy 两种策略，并用 Recursive Self-Improvement 让模型与 Harness 共同迭代。实机测试：Piper X 叠积木 9/10、Piper 抓放至盘 6/10（初版 3/10 与 2/10）；仅在接口层适配、未用机器人采集数据训练即完成 sim-to-real。三轮迭代后 RoboDojo 模拟基准得分由 10 升至 34.7（自报高于 GPT-6 Astra 的 27.6，非独立评测）。",
+          "url": "https://ainews.it/la-nuova-ai-cinese-che-insegna-ai-robot-a-ragionare-e-correggere-i-propri-errori/",
+          "signal_level": "一级"
+        }
+      ],
+      "telegram_text": "📡 VLA 社交情報 | 2026-11-29\n\n🔴 高價值信號（一級）\n- [開源項目] SenseTime：2026-11-28 發布 SenseNova-RoboRSI-27B（27B 開源模型，Apache 2.0，GitHub + Hugging Face）。核心是 VLA 與 Code as Policy 兩種策略混合執行，並用 Recursive Self-Improvement 同步更新模型與 Harness。實機結果：Piper X 疊積木 9/10、Piper 6/10（初版僅 3/10、2/10），且未用人類機器人數據訓練、僅改接口即完成跨平台遷移。模擬基準 RoboDojo 分數經 3 輪後由 10 升至 34.7（對比自報 GPT-6 Astra 27.6，非獨立評測）。為何重要：這是少見的「VLA + 程式化策略 + 自我改進迴圈」全棧開源釋出，且強調 zero-shot sim-to-real 遷移，直接觸及當前 VLA 的兩大短板（長序列穩定性、sim2real）。\n  https://ainews.it/la-nuova-ai-cinese-che-insegna-ai-robot-a-ragionare-e-correggere-i-propri-errori/\n\n🔭 趨勢觀察：今日僅單一來源，不作趨勢判斷。值得追蹤的技術點是「VLA 與 Code as Policy 混合」與「模型/Harness 共同演化」能否被獨立復現——樣本量偏小，離工業級可靠性仍有距離。",
+      "dedup_note": "two-phase-script",
+      "source_validation": {
+        "date": "2026-11-29",
+        "provider": "deepseek",
+        "queries_succeeded": 2,
+        "queries_failed": 0,
+        "source_urls": [
+          "https://ainews.it/la-nuova-ai-cinese-che-insegna-ai-robot-a-ragionare-e-correggere-i-propri-errori/"
+        ],
+        "sources": {
+          "https://ainews.it/la-nuova-ai-cinese-che-insegna-ai-robot-a-ragionare-e-correggere-i-propri-errori/": {
+            "date": "2026-11-28",
+            "evidence": "La nuova AI cinese che insegna ai robot a ragionare e correggere i propri errori - AI News\nSource publication date: 2026-11-28\nSenseTime, società cinese, ha presentato SenseNova-RoboRSI-27B, un modello open source da 27 miliardi di parametri.\nLa nuova AI cinese che insegna ai robot a ragionare e correggere i propri errori - AI News\nLa nuova AI cinese che insegna ai robot a ragionare e correggere i propri errori\nAI News: Notizie sull'intelligenza artificiale\nTutti gli articoli scritti da Thomas Brambilla. Laureato in scienze politiche e da sempre appassionato di attualità. Nel suo lavoro di giornalista pubblicista cerca di far conciliare il fascino verso l’intelligenza artificiale con i temi più inerenti al suo campo di studi, spesso accompagnandoli con un’attenzione riservata ai risvolti sociali delle diverse applicazioni tecnologiche. A partire dal 2023 ha iniziato a collaborare con diverse testate nazionali.\nSenseTime ha pubblicato modello e framework con licenza Apache 2.0, rendendoli disponibili su GitHub e Hugging Face Robotica Thomas Brambilla 28 nov 2026 3 min. Robotica Thomas Brambilla 28 nov 2026 Seguici su Google News 3 minuti La robotica è uno dei terreni sui quali si misura la prossima fase dell’intelligenza artificiale. Dopo chatbot e generatori di immagini, la sfida è affidare ai modelli compiti nel mondo fisico. In questa direzione si muove SenseTime , società cinese che ha presentato SenseNova-RoboRSI-27B , un modello open source da 27 miliardi di parametri progettato per guidare bracci robotici . Il sistema può scegliere come eseguire un’operazione, controllarne l’esito e correggere il movimento se qualcosa va storto, invece di limitarsi a ripetere una sequenza prestabilita. Il modello combina due modalità operative . La prima è il sistema vision-language-action , che interpreta immagini e istruzioni e le trasforma in movimenti. La seconda, chiamata Code as Policy , permette all’AI di scrivere codice per calcolare la posizione verso cui spostare la pinza. Le strategie possono alternarsi durante lo stesso compito. Per impilare due oggetti, il robot può usare il VLA per afferrare il primo e poi ricorrere al codice per correggere la posizione della pinza prima di depositarlo. Dopo ogni azione riceve nuove immagini, verifica il risultato e decide come proseguire. È questo ciclo di osservazione, azione e controllo a distinguerlo da un sistema che ripete movimenti preimpostati. La prova più rilevante riguarda il passaggio dalla simulazione ai robot reali. SenseTime afferma di aver trasferito gli stessi pesi del modello su due piattaforme fisiche, Piper e Piper X , senza utilizzare dati raccolti dai robot per addestramento. Sono state adattate soltanto le interfacce per telecamere, stato e controllo. Nei test, Piper X ha impilato blocchi correttamente in 9 tentativi su 10 , mentre Piper ha raccolto e depositato oggetti in un piatto in 6 prove su 10 . La versione preliminare aveva completato rispettivamente tre e due prove. Il campione è ridotto e non dimostra un’affidabilità sufficiente per un impiego industriale continuativo. Un secondo elemento è il metodo di addestramento , chiamato Recursive Self-Improvement , cioè miglioramento ricorsivo . Il modello e il suo ambiente operativo, il Harness , vengono aggiornati insieme. Un modello più potente esplora i compiti e individua gli ostacoli; gli strumenti del robot vengono modificati e le traiettorie più efficaci servono ad addestrare il modello più piccolo. Dopo tre cicli, SenseTime dichiara che il punteggio sul benchmark simulato RoboDojo è salito da 10 a 34,7 punti , sopra i 27,6 attribuiti a GPT-6 Astra nella classifica del benchmark. Il confronto va interpretato con cautela: i punteggi non derivano da una valutazione indipendente in condizioni perfettamente identiche e non dimostrano una superiorità generale. SenseTime ha pubblicato modello e framework con licenza Apache 2.0 , rendendoli disponibili su GitHub e Hugging Face . La scelta permette a ricercatori e sviluppatori di verificare i risultati e adattare il sistema ad altri robot. La posta in gioco è più ampia. L’ embodied AI, o AI incarnata, punta a costruire sistemi capaci di percepire l’ambiente, ragionare e intervenire fisicamente. Una revisione scientifica pubblicata nel 2026 sulla rivista Robotics segnala però limiti nei modelli VLA, tra cui fragilità nella percezione visiva, difficoltà nel trasferimento dalla simulazione alla realtà e cali di prestazione nelle sequenze lunghe. Un gruppo guidato da Ken Goldberg, professore di Ingegneria alla… robotica sensetime"
+          }
+        }
+      }
     }
   ]
 }
