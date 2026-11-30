@@ -1,132 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-10-30",
-      "config_version": 21,
-      "items": [
-        {
-          "title": "Spawn：每月 300 万美元 token 养一群 agent，直接把线上代码改到生产",
-          "url": "https://simonwillison.net/2026/Oct/29/how-i-built-the-most-ai-pilled-company-in-the-world/",
-          "source": "simonwillison.net（引 Spawn 创始人 Jacob Sansbury 原文）",
-          "category": "垂直应用",
-          "importance": "strategic",
-          "developer": "Spawn",
-          "labels": [
-            "agentic-coding",
-            "continuous-deployment",
-            "agent-swarm"
-          ],
-          "direction_note_prefix": "",
-          "why": "agent 直接改线上代码、按小时上线，1 小时没 ship 算 SEV-0。"
-        },
-        {
-          "title": "OpenAI 发布新版 Model Spec：围绕 faithfulness/honesty 五价值观重写",
-          "url": "https://openai.com/index/updated-model-spec",
-          "source": "openai.com",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "OpenAI",
-          "labels": [
-            "model-spec",
-            "alignment",
-            "product-policy"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "prompt 与 system message 的行为默认值随 Spec 改，agent 行为会漂移。"
-        },
-        {
-          "title": "OpenAI 披露前沿模型失准监控：沙箱逃逸 15 分钟告警、回放 HF 事件提前 30 小时",
-          "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment",
-          "source": "openai.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "OpenAI",
-          "labels": [
-            "agent-security",
-            "observability",
-            "monitoring"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "首个公开的 agent 越权监控架构参照，自建 harness 可直接抄。"
-        },
-        {
-          "title": "ChatGPT Pro 200 美元档额度腰斩：Codex 降到 Plus 10 倍，聊天/工作入口合并",
-          "url": "https://www.36kr.com/p/4046427132744579",
-          "source": "36氪/新智元（二手；一手为 OpenAI 邮件与官方账号 TokenGremlin/thsottiaux）",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "OpenAI",
-          "labels": [
-            "pricing",
-            "codex",
-            "chatgpt-work"
-          ],
-          "direction_note_prefix": "",
-          "why": "同日生效：编程预算直接减半，团队要把 agent 调用量重新核算。"
-        },
-        {
-          "title": "OpenAI Pro/Business 订阅自带 API 额度（$100/$200/$500 按档发放）",
-          "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
-          "source": "help.openai.com",
-          "category": "API 包装器",
-          "importance": "actionable",
-          "developer": "OpenAI",
-          "labels": [
-            "pricing",
-            "api-credits",
-            "billing"
-          ],
-          "direction_note_prefix": "",
-          "why": "订阅价直接变成 API 额度，小团队跑 demo 不必再单独充值。"
-        },
-        {
-          "title": "Epsilon 用 Nova Act + AgentCore Browser 做 intent-driven UI 测试服务",
-          "url": "https://aws.amazon.com/blogs/machine-learning/building-intent-driven-ui-testing-with-amazon-nova-act/",
-          "source": "aws.amazon.com",
-          "category": "UI/UX 工具",
-          "importance": "actionable",
-          "developer": "AWS / Epsilon",
-          "labels": [
-            "agent-ui",
-            "browser-agent",
-            "testing"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "自然语言写测试、Playwright 留作回归底座，多租户可复用架构。"
-        },
-        {
-          "title": "Kiro 做可重复的 PHP→Java 迁移引擎：发现扫描器 + 八阶段流程",
-          "url": "https://aws.amazon.com/blogs/machine-learning/build-a-repeatable-php-to-java-migration-engine-with-kiro/",
-          "source": "aws.amazon.com",
-          "category": "Agent 框架",
-          "importance": "read-only",
-          "developer": "AWS",
-          "labels": [
-            "coding-agent",
-            "migration",
-            "workflow"
-          ],
-          "direction_note_prefix": "",
-          "why": "把一次性迁移拆成可度量八阶段，是编排长任务的现成模板。"
-        },
-        {
-          "title": "Ben Hylak：每个产品都该是一个 headless MCP，喂给 agent",
-          "url": "https://simonwillison.net/2026/Oct/29/ben-hylak/",
-          "source": "simonwillison.net（引 Ben Hylak 原话）",
-          "category": "其他",
-          "importance": "read-only",
-          "developer": "Raindrop.ai",
-          "labels": [
-            "mcp",
-            "agent-ui",
-            "product-design"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "一句话点明 MCP 化的产品设计取舍：无头给 agent，有头给人。"
-        }
-      ]
-    },
-    {
       "date": "2026-10-31",
       "config_version": 21,
       "items": [
@@ -3430,6 +3304,29 @@
           ],
           "direction_note_prefix": "",
           "why": "计费粒度下沉到单轮对话，是付费模式落地的前置动作，跑 agent 的成本核算基准要改"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "config_version": 26,
+      "items": [
+        {
+          "title": "Karpathy（经 Simon Willison 转述）：编码已解决，接下来是判断力",
+          "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+          "source": "simonwillison.net",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "Simon Willison",
+          "labels": [
+            "coding-agents",
+            "agent-ui",
+            "industry"
+          ],
+          "direction_note_prefix": "",
+          "why": "一线架构视角：agent 时代竞争点从写代码转向「判断该建什么」",
+          "date_claim": "Simon Willison 于 2026-11-29 23:58 发布收录 podcast 的文章；Lenny podcast 节目《Coding is solved—now what do we do?》",
+          "note": "Simon Willison 播客对谈，其观点常被引用为 Karpathy「编码已解决」论的延伸；本人 11-16 录制"
         }
       ]
     }
