@@ -1,102 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-01",
-      "config_version": 21,
-      "items": [
-        {
-          "title": "DeepSeek Harness 开源 Super-agent 原型：Router/Worker 双层架构 + 事件驱动 + Watchdog",
-          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
-          "source": "github-deepseek-ai",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "deepseek-ai",
-          "labels": [
-            "agent-arch",
-            "multi-session",
-            "harness"
-          ],
-          "direction_note_prefix": "",
-          "why": "把调度/缓存/存算分离/看门狗搬进 agent 架构，Router 批处理把单决定摊到 1.6s"
-        },
-        {
-          "title": "Claude 订阅改名：Max 5x→Max、Max 20x→Ultra，验证账户取消 5 小时限额",
-          "url": "https://claude.com/pricing",
-          "source": "claude.com",
-          "category": "模型发布",
-          "importance": "actionable",
-          "developer": "Anthropic",
-          "labels": [
-            "pricing",
-            "limits",
-            "claude-code"
-          ],
-          "direction_note_prefix": "",
-          "why": "$200 档 5 小时闸门消失、API credits 翻倍至 $200，长跑 agent 任务不再中断"
-        },
-        {
-          "title": "Anthropic 上线 Claude「自评」后台机制：多生成约 10 token 自审，开销 <2%",
-          "url": "https://www.indiatoday.in/technology/news/story/claude-can-now-flag-your-chats-to-anthropic-if-it-detects-indecent-behaviour-3028193-2026-10-30",
-          "source": "indiatoday",
-          "category": "其他",
-          "importance": "strategic",
-          "developer": "Anthropic",
-          "labels": [
-            "safety",
-            "guardrail",
-            "eval"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "Fable 5 拦下 78% 有害会话/94% 高危、误报 1%，默认全开，不拦截只记风险"
-        },
-        {
-          "title": "Parameter Labs 披露 ChatGPT 账户接管链：HTML Preview + MathLive 越沙箱执行 JS",
-          "url": "https://www.parameter.ai/labs/we-found-a-gap-at-openai",
-          "source": "parameter.ai",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Parameter Labs",
-          "labels": [
-            "sandbox",
-            "security",
-            "postMessage"
-          ],
-          "direction_note_prefix": "",
-          "why": "打开分享链接即可被接管账号；postMessage 需校验来源，$5000 赏金被认为太低"
-        },
-        {
-          "title": "Governor：为每个 agent 发独立 API key，内置消费上限、工具调用规则与签名审计日志",
-          "url": "https://governor.bsvkey.com/",
-          "source": "governor.bsvkey.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "BSVKey",
-          "labels": [
-            "gateway",
-            "agent-security",
-            "cost-control"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "改 base URL 即可接管三家常商；调用前预留成本、跑飞检测、单点 kill switch"
-        },
-        {
-          "title": "Fastbrowse：用页面控件索引 + 小选择模型点选，替代截图式浏览器 agent",
-          "url": "https://github.com/agent-labs-dev/fastbrowse",
-          "source": "github-agent-labs-dev",
-          "category": "Agent 框架",
-          "importance": "actionable",
-          "developer": "agent-labs-dev",
-          "labels": [
-            "browser-agent",
-            "computer-use",
-            "mcp"
-          ],
-          "direction_note_prefix": "",
-          "why": "无法点不存在的元素、无需维护 selector；CLI/Py/Node/Go SDK + MCP server 齐发"
-        }
-      ]
-    },
-    {
       "date": "2026-11-02",
       "config_version": 22,
       "items": [
@@ -3325,6 +3229,117 @@
           ],
           "direction_note_prefix": "",
           "why": "协作训练的数据/治理闭环值得观察，但目前仍属早期实验"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "config_version": 26,
+      "items": [
+        {
+          "title": "OpenAI and AWS expand partnership at re:Invent: Cyber models, Codex and Managed Agents on Bedrock",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026",
+          "source": "blog-openai",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "openai",
+          "labels": [
+            "bedrock",
+            "enterprise",
+            "security-agent"
+          ],
+          "direction_note_prefix": "",
+          "why": "企业级 agent 进入云市场主渠道，Codex 与托管 agent 直接进 AWS"
+        },
+        {
+          "title": "Introducing DR Tulu 2: An open deep research agent trained in simulated environments",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "source": "hf-blog",
+          "category": "垂直应用",
+          "importance": "actionable",
+          "developer": "allenai",
+          "labels": [
+            "deep-research",
+            "sim-env",
+            "open-weights"
+          ],
+          "direction_note_prefix": "",
+          "why": "4B open agent 9/10 benchmark 超基线，模拟环境训练可自建"
+        },
+        {
+          "title": "Ergo 1.0 (Amazon) now available on AI Gateway: 1.1T MoE agentic coding model",
+          "url": "https://vercel.com/changelog/ergo-1-0-now-available-on-ai-gateway",
+          "source": "blog-vercel",
+          "category": "模型发布",
+          "importance": "actionable",
+          "developer": "vercel",
+          "labels": [
+            "gateway",
+            "model-release",
+            "coding-agent"
+          ],
+          "direction_note_prefix": "",
+          "why": "1M 上下文 1.1T MoE 走统一网关，可直接挂进 Claude Code/Cursor"
+        },
+        {
+          "title": "Vercel AI Gateway: BYOK teams can use their own keys for fallback",
+          "url": "https://vercel.com/changelog/byok-teams-on-ai-gateway-can-now-use-their-own-keys-for-fallback",
+          "source": "blog-vercel",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "vercel",
+          "labels": [
+            "gateway",
+            "byok",
+            "compliance"
+          ],
+          "direction_note_prefix": "",
+          "why": "合规团队可全程不碰平台 key，HIPAA 级 agent 部署前提补齐"
+        },
+        {
+          "title": "Vercel Security Review now supports Deep Scans",
+          "url": "https://vercel.com/changelog/vercel-security-deep-scans",
+          "source": "blog-vercel",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "vercel",
+          "labels": [
+            "security",
+            "agent-review",
+            "cli"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "多 agent 并行分区扫全库，只分析不执行代码，成本先估后跑"
+        },
+        {
+          "title": "ty 1.0: Astral's Rust Python type checker hits production-ready",
+          "url": "https://astral.sh/blog/ty-1.0",
+          "source": "astral",
+          "category": "其他",
+          "importance": "actionable",
+          "developer": "astral-sh",
+          "labels": [
+            "dev-tooling",
+            "python",
+            "coding-agent"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "OpenAI 默认类型检查器，24x 加速，coding agent 的反馈回路更快"
+        },
+        {
+          "title": "Oracle opens Locus: Generative AI Multi-Agent Reasoning Orchestrator SDK",
+          "url": "https://github.com/oracle/locus",
+          "source": "github",
+          "category": "Agent 框架",
+          "importance": "read-only",
+          "developer": "oracle",
+          "labels": [
+            "multi-agent",
+            "orchestration",
+            "admission-gate"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "每个高危动作前置 admission gate，是 agent 治理少见的工程范式"
         }
       ]
     }

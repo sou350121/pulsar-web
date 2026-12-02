@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-02",
+      "items": [
+        {
+          "title": "Amazon Ergo 发布：1.1T/55B 激活开源权重 agentic 推理模型，1M 上下文",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "why_picked": "AWS 首个 frontier 开源权重模型，DeepSWE 74.2 在美系开源中第一，coding agent 场景 14.3 分钟/$1.41 每任务，比 Kimi K3.1 Pro 快 50%",
+          "so_what": "如果你在做 coding agent / 长任务自动化：Ergo 是当前少数可自托管且支持 Claude Code/Codex/OpenCode/Kiro 协议的开源 frontier 模型，用 SGLang/vLLM 起服务即可，首选在 DeepSWE/Terminal-Bench 这类端到端任务上做 A/B；注意其企业 held-out 分数显著高于公开榜单，别只信自家 benchmark，先用你自己仓库的 eval 集验证"
+        },
+        {
+          "title": "DeepSeek 开源 DeepInfer：生产级推理框架，首发支持华为昇腾 950 与 NVIDIA SM100",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/deepseek-ai/DeepInfer",
+          "why_picked": "开源两个多月已达 26.9k star；12-01 大更新补齐昇腾 950DT 融合 attention/Mega-Gate/原生 DeepSelect、batch-invariant 与确定性采样",
+          "so_what": "如果你在自建推理服务：DeepInfer 的 batch-invariant inference（DEEPINFER_BATCH_INVARIANT=1）+ 确定性采样是复现与 A/B 的关键开关——同 prompt 不同 batch 组成结果一致；但注意它只给 offline 推理，KV cache 系统、PD 分离、DP 负载均衡需自己补，不要直接当 vLLM 替代品上生产"
+        },
+        {
+          "title": "Claude 5 分钟 prompt cache vs GPT 30 分钟：pause 的隐性成本",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+          "why_picked": "HN 316 分/140 评论，实测 cache TTL 差异如何决定长会话与 agent 迭代的真实账单",
+          "so_what": "如果你在做多轮 agent / 长上下文 RAG：cache TTL 决定了 prompt 前缀设计——5 分钟窗要求把稳定 system prompt + 工具定义放最前并维持高频调用节奏，否则每 5 分钟一次 miss 按全额重算；做成本模型时要把用户思考时间当作 cache miss 概率代入"
+        },
+        {
+          "title": "Anthropic 封禁事件：一年最忙的一周被停号",
+          "category": "行业",
+          "source": "HN",
+          "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+          "why_picked": "HN 430 分/321 评论，关于 API 供应商封禁触发条件与申诉流程透明度",
+          "so_what": "如果你把单一模型供应商作为 agent 底座：务必做 provider 降级熔断（Anthropic→OpenAI→自托管），并把 key 分离到不同 billing 项目；自动封禁多为流量异常触发，把突发批量任务做成可暂停的队列，而不是直接打 API"
+        },
+        {
+          "title": "Anthropic：未发布 Claude 发现后量子格密码理论破绽",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yVJDFDGX3Z",
+          "why_picked": "AI 辅助数学证明的里程碑——从定理假设到误差分析完整推导，四篇论文；动摇 NIST 力推的 ML-KEM/ML-DSA 理论基础（但量子资源需求远超现实）",
+          "so_what": "如果你在做 agent 的长期安全架构：这条现在不影响 RSA/ECC，也不影响 ML-KEM 落地，不必改后量子迁移计划；但值得记下 AI 生成可验证数学证明这条路径正在成型，未来 agent 做安全审计时这类能力会变成攻防双方的工具"
+        },
+        {
+          "title": "ty 1.0：Astral 的 Python 类型检查器正式发布，OpenAI 全面采用",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/astral-sh/ty",
+          "why_picked": "12-01 官方 1.0 stable；18 个 CLI benchmark 中 16 个最快，1.46x 快于 Pyrefly；OpenAI 迁移后中位 24x 加速、峰值内存降 73%",
+          "so_what": "如果你的 agent 生成的代码要走 CI 类型检查：ty 的 LSP + uv tool install ty 可无摩擦替换 mypy/pyright，速度提升意味着可以把类型检查放进 agent 的生成后自检循环里而不拖慢迭代；Django 项目需额外装 django-types"
+        },
+        {
+          "title": "BasinKV：llama.cpp/SGLang/vLLM 的稀疏 KV 卸载，长上下文不再吃满显存",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/zellige-ai/basinkv",
+          "why_picked": "12-01 新开源，把 full-attention head 固定到 2048 token 显存工作集，其余 offload 到 pinned RAM/NVMe，不改 Attention kernel 也能跑 CUDA graph",
+          "so_what": "如果你在部署本地长上下文 agent（64K-256K+）：BasinKV 是零 fork 方案——vLLM V1 用 out-of-tree KVConnectorBase_V1 插件即可，llama.cpp/SGLang 需打 wiring 补丁；先按 int8 + Quest alpha=0.25 起步，纯 full-attention 模型把 resident tokens 调到 4096 否则质量掉"
+        },
+        {
+          "title": "NousResearch/hermes-agent 持续活跃，v0.23.5 canary 12-01 发布",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "why_picked": "26.7 万 star 的开源自进化 agent 框架，内置学习回路（自动造 skill、skill 在使用中自改进、FTS5 会话语义检索）",
+          "so_what": "如果你在自建 agent 框架或评估 skill 生态：hermes-agent 的 skill 从经验自动创建 + 使用中迭代是目前最完整的参考实现，且兼容 agentskills.io 开放标准；值得先读它的 memory/skill 生命周期源码，再决定是自己造还是直接接"
+        }
+      ]
+    },
+    {
       "date": "2026-12-01",
       "items": [
         {
@@ -2075,91 +2144,6 @@
           "url": "https://github.com/pingdotgg/t3code",
           "why_picked": "今日 +1148 star，多供应商 agent 远程控制层的新样本",
           "so_what": "如果你在做 agent 会话管理：它的思路是把 Codex/Claude/Cursor 统一到一个控制面，可借鉴其会话抽象，但 README 自述 very early，别直接用在生产调度上。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-01",
-      "items": [
-        {
-          "title": "OpenAI 本轮融资目标下调 100 亿美元，缩至约 200 亿、估值 1.25 万亿",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.cnbc.com/amp/2026/10/31/openai-funding-target-cut-10-billion.html",
-          "why_picked": "公开市场 AI 板块抛售 + Anthropic 即将上市，投资者缩量认购，首次交割或不足 200 亿",
-          "so_what": "如果你在做Agent系统的供应商选型：这意味着2027年模型API的补贴价格战可能提前收口，OpenAI高额训练开支的续期压力会体现为API涨价或配额收紧。建议现在就把模型调用层做provider抽象（Vercel AI Gateway / LiteLLM），并在预算里预留20-30%的单价上调缓冲，别把单点依赖写成硬编码。"
-        },
-        {
-          "title": "DeepSeek Harness 发布 Super-agent 设计：Router/Worker 双层 + 事件驱动 + Watchdog",
-          "category": "新发布",
-          "source": "GitHub",
-          "url": "https://m.ithome.com/html/1020615.htm",
-          "why_picked": "官方一手设计文章（GitHub deepseek-ai/dsh-superagent-prototype），合成负载 p95 15.7min vs 单 session 29.5min",
-          "so_what": "如果你在做多任务Agent编排或常驻agent：Router 维护全局上下文并统一对外、Worker 会话隔离并发、Thread 订阅让后续事件绕过 Router 直送 Worker，这套结构可直接照搬进你的编排层。另一个可抄的细节是独立 Watchdog Session 用模型判断 Worker 是否取得实质进展（不只是看报错），以及把异步工具调用改成 start()/stop() 两步以释放前台对话。"
-        },
-        {
-          "title": "Parameter Labs 披露 ChatGPT 账户接管链：HTML Preview 沙箱 + MathLive postMessage 越界",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://www.parameter.ai/labs/we-found-a-gap-at-openai",
-          "why_picked": "完整攻击链公开：iframe→父页 postMessage→innerHTML→无 sandbox iframe→YouTube oEmbed 反射执行 JS",
-          "so_what": "如果你在做Agent渲染产物（HTML预览、artifact、可交互组件）：你的沙箱 iframe 只要允许向父页 postMessage，父页就必须校验 event.origin 并禁止用 innerHTML 渲染消息内容，还要显式限制哪些域可加载脚本——YouTube oEmbed 这类「内容域」就是绕过 CSP 的后门。建议做一次 CSP 审计，把 script-src 的第三方白名单压到最小。"
-        },
-        {
-          "title": "Claude 订阅改名：Max 20x→Ultra，验证账户取消 5 小时窗口限制",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4049021975886084",
-          "why_picked": "$200 档长跑任务的硬中断点消失（二手转述，一手 claude.com/pricing）",
-          "so_what": "如果你在用Claude跑长耗时的agent批处理（代码迁移、批量评测、文档生成）：5小时窗口取消后可以改成单次长跑而不是分段续跑，harness 里的 checkpoint/断点续跑逻辑可以简化，但也要自己加重试与成本护栏——没有窗口限制意味着跑飞时账单同样不设上限。"
-        },
-        {
-          "title": "Anthropic 公开 Claude 后台「自评」机制：多生成约 10 token 自审，开销 <2%",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xgJk95Q2I6",
-          "why_picked": "静默运行四个月，默认全开，不拦截只记风险等级并每日汇总高危报告",
-          "so_what": "如果你在做Agent安全与合规：这套「事后审计优于当场拦截」的思路值得抄进自己的工具调用日志——用 KV 缓存复用做低成本复检，生成几个 token 打风险分，避免用户察觉防线后绕过。注意企业零数据保留协议可豁免该机制，B端客户会拿这条问你数据流向。"
-        },
-        {
-          "title": "RSI 热潮下国产 Agentic Infra 把自迭代基础设施压到英伟达 GPU 物理极限",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xfiaJhBds7",
-          "why_picked": "自我迭代式 agent 训练把 Infra 优化推到硬件天花板，同期 DeepSeek 生态在 B 站一周内大规模 agent 化",
-          "so_what": "如果你在做Agent框架的长期技术选型：RSI 方向的 infra 投入会让「agent 自己写训练/评测代码」的工具链在明年变得常见，现在就可以把评测流水线做成可被 agent 调用的 CLI（确定性脚本 + 结构化输出），否则接入这类自迭代循环时会被非结构化输出卡住。"
-        },
-        {
-          "title": "deepseek-ai/dsh-superagent-prototype：Super-agent 双层架构官方开源原型",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
-          "why_picked": "官方参考实现，含 Thread 订阅事件直通、Inline & Spill 上下文管理、链式召回",
-          "so_what": "如果你在做Agent框架/编排：这是少见的把「上下文预算管理」显式做成机制的代码——近期信息进窗口、超预算内容留在窗口外按需读取，再用 Trigger/Thread/Session 的引用 ID 链式召回历史。建议对照你自己的 memory 层看是否缺链式召回，多会话场景下这是 token 超支的主因。"
-        },
-        {
-          "title": "agent-labs-dev/fastbrowse：用页面控件索引 + 小选择模型替代截图式浏览器 agent",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/agent-labs-dev/fastbrowse",
-          "why_picked": "不依赖 selector、无法点不存在的元素，CLI/Py/Node/Go SDK + MCP server 齐发",
-          "so_what": "如果你在做浏览器Agent或Web自动化：截图+视觉定位的路线在长流程里会漂（坐标偏移、滚动后失效），控件索引 + 小选择模型把动作空间限定为真实存在的元素，天然更抗页面改版。建议把这条作为 Playwright 工具调用的替代层做 A/B 测试，重点看多步表单的完成率和 token 成本。"
-        },
-        {
-          "title": "HN 热议：ChatGPT 分享链接可被用来接管账户（item 50314699）",
-          "category": "观点",
-          "source": "HN",
-          "url": "https://news.ycombinator.com/item?id=50314699",
-          "why_picked": "讨论集中在沙箱内不可信 HTML 与父页 postMessage 的边界，HTML in iframe 的通用风险",
-          "so_what": "如果你在做Agent应用的安全评审：把「任何 iframe → 父页的消息通道」列为默认威胁模型的一等项，检查 event.origin 白名单、避免 innerHTML、限制 script-src 到自有域。同时注意 $5000 赏金与漏洞严重度的错配——这会影响你团队内部的漏洞上报激励设计。"
-        },
-        {
-          "title": "ChatGPT 教育/青少年安全：社区安全报告与新增保护措施",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://openai.com/index/community-safety-report-and-new-protections-for-teens",
-          "why_picked": "OpenAI 官方一手公告，面向青少年账号的默认保护策略调整",
-          "so_what": "如果你在做C端Agent产品的合规：青少年/未成年模式的默认限制正在成为行业基线（内容过滤、时长、数据保留），面向海外用户的agent产品应提前做年龄段分层与默认保守策略，别等监管要求再补。"
         }
       ]
     }
