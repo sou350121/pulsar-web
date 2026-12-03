@@ -1,6 +1,83 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-03",
+      "items": [
+        {
+          "title": "AWS × Anthropic：Claude Managed Agents for Amazon Bedrock 公测 + Claude on-prem（AWS AI Factories）",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+          "why_picked": "Claude 托管 agent 首次落在客户自己的 AWS 账号与自建机房，是 agent 生产化部署路径的关键变化",
+          "so_what": "如果你在做 Agent 权限控制：agent 工具跑在你自己账号的 AgentCore Runtime 沙箱、凭证走 AgentCore Gateway 的 IAM role，等于把越权面收窄到单次会话容器；下一步该评估 session 级隔离 + CloudTrail 审计能否替代自建沙箱。"
+        },
+        {
+          "title": "OpenAI：企业前沿推理模型请求量 7 个月涨 3.5x（总请求仅 1.4x）",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+          "why_picked": "唯一一手的大规模企业使用数据，解释为什么推理档模型正在吃掉 agent 流量",
+          "so_what": "如果你在做工具调用的模型路由：别再默认「简单任务走小模型」的一刀切，应按任务步数与失败成本分流，对 multi-step 工具循环默认走高推理档并单独预算——数据表明企业正是这么用的。"
+        },
+        {
+          "title": "GPT-6.2 Cyber 正式登场",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://www.digit.in/news/general/openai-announces-gpt-62-cyber-ai-model-claims-it-offers-unprecedented-cybersecurity-capabilities.html",
+          "why_picked": "新基础模型变体上线，安全导向定位对 agent 安全评测有直接影响",
+          "so_what": "如果你在做 agent 的安全护栏：多了一个「安全对齐」专用档位可以对照测试，建议把它加入你的越狱/注入红队 baseline，跟通用档位做同提示对比再决定默认模型。"
+        },
+        {
+          "title": "OpenAI × Salesforce 扩大合作：销售工作流进 ChatGPT 与 dots",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+          "why_picked": "企业系统正通过 plugin 变成 agent 的接入层",
+          "so_what": "如果你在做 CRM/企业系统的 agent 集成：plugin 形态正在替代自建连接器，值得先看它的鉴权与数据驻留边界，再决定接官方 plugin 还是 MCP server。"
+        },
+        {
+          "title": "BAIR FrontierCS 2：删掉论文核心贡献，让 agent 5 小时重做研究",
+          "category": "实验",
+          "source": "Web",
+          "url": "http://bair.berkeley.edu/blog/2026/12/02/fcs2/",
+          "why_picked": "agent 评测从写代码推进到真实 R&D 任务，Claude Opus 5.5 通过 58%",
+          "so_what": "如果你在做 coding agent 的评估集：现有 SWE-bench 类任务已饱和，FrontierCS 2 的长时程开放任务更适合测「5 小时后还剩多少正确性」，建议引入做长任务回归。"
+        },
+        {
+          "title": "Weaviate：嵌入模型原地迁移，z-score fusion 取代 RRF",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://weaviate.io/blog/migrating-embeddings-in-place",
+          "why_picked": "给出换 embedding 模型时的零停机迁移方案与 RRF 掉 37% 的量化原因",
+          "so_what": "如果你在做 RAG 管线的模型升级：迁移期用双写 + z-score 校准合并结果，别直接 RRF 混排；先对现有 query 集跑 A/B 记录召回差再切流。"
+        },
+        {
+          "title": "Vercel MCP 可直接运行 AI Gateway 模型",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models",
+          "why_picked": "MCP 从「暴露工具」扩展到「直接跑模型」，免 API key 降低 agent 评估门槛",
+          "so_what": "如果你在做工具调用编排：可以把生成/抽取/决策作为 MCP 工具在单会话里串联，省掉一层 API key 管理；适合快速做 eval 原型，生产仍建议自管 key 做成本归因。"
+        },
+        {
+          "title": "cursor/plugins：Cursor 官方插件规范与首批插件",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/cursor/plugins",
+          "why_picked": "orchestrate 并行 cloud agent、thermos 深度 PR 审计等是可直接抄的 agent 工作流范式",
+          "so_what": "如果你在做 coding agent 的工作流：orchestrate 的 planner/worker/verifier + 结构化交接模式可直接复用，thermos 的并行子 agent 审计适合放在合并前闸门。"
+        },
+        {
+          "title": "HKUDS/CLI-Anything：让所有 CLI 变成 agent 原生工具",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/HKUDS/CLI-Anything",
+          "why_picked": "70k star 的 CLI→agent 工具链方案，解决「软件没有 API 但 agent 要用」",
+          "so_what": "如果你在做工具生态扩展：不必为每个系统写 MCP server，可先把它包成 CLI + 幂等/ dry-run 约定再由 agent 调用，接入成本大幅下降。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "items": [
         {
@@ -2075,75 +2152,6 @@
           "url": "https://github.com/vercel-labs/agent-desktop",
           "why_picked": "今日 GitHub 榜一，computer-use 走结构化 ref 而非像素坐标",
           "so_what": "如果你在做 computer-use agent：把截图+坐标重试换成无障碍树 ref ID，可显著降 token 与重试抖动；先在小范围 macOS 任务上 A/B 对比成功率。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-02",
-      "items": [
-        {
-          "title": "OpenAI/Google/Microsoft/Anthropic 采纳统一 AI 训练退出信令（robots.txt policy token）",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.theverge.com/tech/1023763/openai-google-microsoft-ai-scraping-standard-opt-out",
-          "why_picked": "四家同步采纳 IETF 草案 policy-token，抓取与训练边界统一化",
-          "so_what": "如果你在做 RAG 语料采集管线：现在就要在爬虫里解析 robots.txt 的 AI training preference 新 token（不只是 User-agent 段），把源过滤做成开关；同时自查自家数据集来源是否来自带退出声明的域名，避免上线后被迫回溯删除向量。"
-        },
-        {
-          "title": "MiniMax Code 团队开源 mcode-stack：16 个自用 Agent Skills",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/MiniMax-AI/mcode-stack",
-          "why_picked": "一线团队真实在用的 SKILL.md 工作流开源，可直接装进 Claude Code/Codex",
-          "so_what": "如果你在做 coding agent 编排：直接 `claude plugin install ronny --marketplace MiniMax-AI/mcode-stack` 试装，重点看 long-command-check 与子 agent 派发判断两个 skill，把它们当成 subagent 路由阈值的参考实现，而不是照抄。"
-        },
-        {
-          "title": "morluto/rea：MCP 桥接 Ghidra/Hopper，让 agent 做逆向分析",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/morluto/rea",
-          "why_picked": "GitHub 当日热榜级项目，把反编译能力变成 agent 可调用的 MCP 工具",
-          "so_what": "如果你在做 agent 工具调用层：rea 是现成的「重工具通过 MCP 暴露给模型」的范例，建议参照它的工具粒度（分析/反编译/符号查询分工具）来设计自家 MCP server，避免把一个巨型工具函数塞给模型。"
-        },
-        {
-          "title": "本周 Agent Harness star 榜：DeepSeek Harness +6.9k，Orkas +230%",
-          "category": "趋势",
-          "source": "GitHub",
-          "url": "https://github.com/RyanAlberts/best-of-Agent-Harnesses/releases/tag/digest-2026-11-01",
-          "why_picked": "一周维度看 187 个 harness 的相对涨幅，能看到编排与记忆层在扩张",
-          "so_what": "如果你在做 Agent 架构选型：把 claude-mem（跨会话记忆）与 Orkas（多 agent 编排）纳入对照，两者涨幅说明市场在为 state 层付费；先评估接入成本再决定自研记忆层还是复用。"
-        },
-        {
-          "title": "pbakaus/impeccable：给 coding agent 的设计语言与 62 条确定性规则",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/pbakaus/impeccable",
-          "why_picked": "把 UI 审美与可访问性变成可执行检查，不依赖 LLM",
-          "so_what": "如果你在做 agent 生成 UI 的流水线：把 impeccable 的 critique/audit 命令接进 CI，作为前端生成结果的确定性闸门，替代「让另一个模型打分」的不稳定做法。"
-        },
-        {
-          "title": "Simon Willison 转述 Kyle Kingsbury：agent 的责任边界与日志回滚",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/1/quoting-kyle-kingsbury/",
-          "why_picked": "agent 落地的隐性成本在于可追溯与可回滚",
-          "so_what": "如果你在做 Agent 权限控制：把每一步工具调用落成可重放日志（输入/输出/审批人），并预设回滚脚本；没有这层，agent 出错时你连「它改了什么」都答不上来。"
-        },
-        {
-          "title": "DeepSeek 完成超千亿元 A+ 轮融资（媒体周报口径）",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4050669181342601",
-          "why_picked": "国产开源权重阵营重要资本事件，影响模型选型格局",
-          "so_what": "如果你在做模型选型：短期不影响 API 兼容性，但要关注推理硬件与定价策略变化；同时该条目前仅二手来源，建议等待官方公告再写入长期技术决策。"
-        },
-        {
-          "title": "pingdotgg/t3code：统一控制本机多个 coding agent 的客户端",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/pingdotgg/t3code",
-          "why_picked": "今日 +1148 star，多供应商 agent 远程控制层的新样本",
-          "so_what": "如果你在做 agent 会话管理：它的思路是把 Codex/Claude/Cursor 统一到一个控制面，可借鉴其会话抽象，但 README 自述 very early，别直接用在生产调度上。"
         }
       ]
     }
