@@ -1,6 +1,83 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-04",
+      "items": [
+        {
+          "title": "AWS re:Invent 首日：发布开放权重模型 Ergo + Agent 全栈升级",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yYWZ43H4WU",
+          "why_picked": "亚马逊首个自研开放权重模型，主打长任务，同时升级 Graviton5/Nitro7/Trainium3SR，叙事全面转向 agent",
+          "so_what": "如果你在做Agent系统：关注 Ergo 的长任务基准与定价，可在 Bedrock 上用新开放权重模型替掉部分闭源长任务调用；同时把推理层选型纳入 Graviton5/Trainium3SR 的成本对比。"
+        },
+        {
+          "title": "OpenAI、Anthropic 等八巨头联署：立即迁移后量子密码（PQC）",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+          "why_picked": "八家巨头罕见同署，回应 NSA/CISA 确认前沿 AI 已披露影响密码体系的研究发现",
+          "so_what": "如果你在做Agent权限控制/RAG管线：审计 agent 与工具间 TLS/证书链上的 RSA/ECC 依赖，规划向 ML-KEM/ML-DSA 迁移，并对长期存储的对话与文档做「现在收集、未来解密」风险评估。"
+        },
+        {
+          "title": "Vercel AI SDK 7.1：长任务 Agent 的可控性与耐久性",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://vercel.com/blog/ai-sdk-7-1",
+          "why_picked": "补齐生产级长跑 agent 所需的中途纠偏、工具并发、流恢复与持久化 trace",
+          "so_what": "如果你在做工具调用/长链路Agent：用 mid-turn steering 做人工纠偏、用 step error callback + stream retry 处理中途失败，并用 WorkflowAgent.generate 加单次 OTel trace 统一多进程工作流的可观测性。"
+        },
+        {
+          "title": "Prelude 9B：首个全开放欧洲模型（Apache 2.0）",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "why_picked": "数据、checkpoint、代码、日志全开放，是研究型可复现训练的稀缺样本",
+          "so_what": "如果你在做模型微调/后训练：Prelude 提供完整中间 checkpoint 与数据配方，可用来复盘 Qwen3 架构下的退火与数据配比；注意它是 base 模型，在指令/agent 任务上前需自建 SFT。"
+        },
+        {
+          "title": "Microsoft MAI-Transcribe-2.5 上架 AI Gateway",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway",
+          "why_picked": "1 小时音频 <6 秒、说话人分离与万级关键词，语音前端生产化再近一步",
+          "so_what": "如果你在做语音 agent/RAG：可直接用 AI Gateway 走统一鉴权和计费，把会议/客服录音转成带说话人标注的结构化输入；实时场景改用 streaming 版本接 WebSocket。"
+        },
+        {
+          "title": "AWS re:Invent：Agent 正改造推理基础设施",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yYWZ43H4WU",
+          "why_picked": "云厂硬件叙事重心从训练转向高并发 agent 执行",
+          "so_what": "如果你在做Agent系统、准备扩容：提前评估按 agent 会话计费的推理方案，关注 Trainium3SR 对长上下文与多轮工具调用的吞吐表现，再决定是否迁移自建推理。"
+        },
+        {
+          "title": "HKUDS/CLI-Anything",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/HKUDS/CLI-Anything",
+          "why_picked": "为大型桌面软件自动生成 agent 可调用的 CLI + SKILL.md，避开脆弱的 UI 自动化",
+          "so_what": "如果你在做computer-use或工具层：不必再靠截图点击驱动 Blender/LibreOffice，可生成 CLI 让 agent 直接调用原生 API，显著降低脆弱性和 token 消耗。"
+        },
+        {
+          "title": "Tracer-Cloud/opensre",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Tracer-Cloud/opensre",
+          "why_picked": "首个明确面向 CI/CD 排障的开源 agent，star 快速爬升",
+          "so_what": "如果你在做运维/DevOps agent：可参考它的工具编排与告警收敛设计，把 pipeline 失败诊断做成可插拔的 skill 集。"
+        },
+        {
+          "title": "Unmodified 748B DeepSeek-v4.1-Flash 跑在单张 RTX 4090",
+          "category": "实验",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50751970",
+          "why_picked": "HN 123 分，涉及 748B 量级模型在 24GB 显存上的可行性争议",
+          "so_what": "如果你在做本地推理成本评估：先验证其 offload/量化路径的实测 tok/s 与上下文上限，再决定是否把它纳入本地备选。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "items": [
         {
@@ -2075,83 +2152,6 @@
           "url": "https://github.com/ephraimduncan/hackertube.tv",
           "why_picked": "48 小时内出现 Android TV / tvOS / V2EX 三个移植版，agent 建站的可复用性被验证",
           "so_what": "如果你在做 agent 生成的应用：把数据层与界面层分离，让别人能用一句自然语言换皮——这是 agent 时代开源项目的分发优势。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-03",
-      "items": [
-        {
-          "title": "OpenAI 为 Codex 时代重写 Git 后端 Pando",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/index/scaling-git-at-openai/",
-          "why_picked": "agent 提交量级把源码托管逼到重构，官方一手细节",
-          "so_what": "如果你在做 coding agent 平台：别再假设 git push/fetch 是常数成本——高并发分支会产生海量重复 fetch。参考 Pando 的水平写扩展 + 提高读吞吐思路，给 CI/agent 环境做本地镜像或 shallow clone 缓存。"
-        },
-        {
-          "title": "Anthropic 三季度营收 17 亿美元、净亏损 23 亿美元",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xjYC0dG6S0",
-          "why_picked": "IPO 前首次公开财务，长期成本结构参考",
-          "so_what": "如果你在做 agent 成本预算：供应商亏损扩张意味着定价不可长期假设，把多模型路由（Claude/GPT/DeepSeek）与 token 单价重算写进季度评审。"
-        },
-        {
-          "title": "DeepSeek 完成 1055 亿元第二轮融资",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xjBM69VuRv",
-          "why_picked": "国内大模型最大单笔融资，国资占比 27%",
-          "so_what": "如果你在做模型选型：国资与产业资本入局通常带来 API 稳定性与合规承诺的改善，可把 DeepSeek 列入长期供应商候选并观察 SLA 变化。"
-        },
-        {
-          "title": "OpenAI LifeVal：真实生活任务 agent 评测",
-          "category": "实验",
-          "source": "Web",
-          "url": "https://openai.com/index/lifeval",
-          "why_picked": "一手评测公告，任务分布贴近日常而非行业 benchmark",
-          "so_what": "如果你在做 agent 评测：别只刷 SWE-bench，按你用户真实任务分布抽样 50-100 条自建 set，覆盖多步工具调用与失败恢复。"
-        },
-        {
-          "title": "Circle K 用 Bedrock 把 incident triage 压到 15 分钟内",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-circle-k-accelerated-devops-incident-triage-to-under-15-minutes-with-amazon-bedrock/",
-          "why_picked": "完整生产架构，含从 Bedrock Flows 重构的踩坑",
-          "so_what": "如果你在做运维 agent：先做「读日志 + 关联服务健康」的只读分诊，不改生产；用 Bedrock Flows 起步后迁移到自定义编排，避免流程 DSL 锁定。"
-        },
-        {
-          "title": "Simon Willison 重算美国企业 AI 采用率",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
-          "why_picked": "一手数据 + 口径变更提醒",
-          "so_what": "如果你在写 AI 采用率 PPT：注意 2026 年调查口径改为「任一业务环节」，跨年对比必须注明，否则会被质疑数据操纵。"
-        },
-        {
-          "title": "ChatGPT 与 Codex 共用额度",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4051737057088392",
-          "why_picked": "产品计费合并，影响重度 coding 用户",
-          "so_what": "如果你在用 ChatGPT 跑长任务：额度与 Codex 共享后，后台 agent 消耗会挤占对话额度，给自动化任务单独的 API key 和硬预算上限。"
-        },
-        {
-          "title": "kgoedecke/doop — 开源版 Paper.design",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/kgoedecke/doop",
-          "why_picked": "agent 与人类实时协作画布 + 内置 MCP，可自托管",
-          "so_what": "如果你在做 agent UI：MCP 让 agent 直接在共享画布上改真实 HTML 而非吐 markdown，可作为「agent 产出可视化」的参考实现，先接 Claude Code 试 canvas 协作。"
-        },
-        {
-          "title": "vercel-labs/agent-desktop — 用无障碍树操作桌面",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/vercel-labs/agent-desktop",
-          "why_picked": "今日 GitHub 榜一，computer-use 走结构化 ref 而非像素坐标",
-          "so_what": "如果你在做 computer-use agent：把截图+坐标重试换成无障碍树 ref ID，可显著降 token 与重试抖动；先在小范围 macOS 任务上 A/B 对比成功率。"
         }
       ]
     }
