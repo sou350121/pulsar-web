@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "model": "deepseek-flash",
+  "total": 4,
+  "counts": {
+    "⚡": 0,
+    "🔧": 1,
+    "📖": 3,
+    "❌": 0
+  },
+  "parse_error": "",
+  "parse_failed": false,
+  "papers": [
+    {
+      "title": "When Does a Small VLA Pay Off? A Controlled Study of SmolVLA and Diffusion Policy on PushT",
+      "authors": "",
+      "url": "https://tldr.takara.ai/p/2612.05650",
+      "source": "hf-papers",
+      "match_level": "A",
+      "keywords_matched": [
+        "VLA",
+        "vision-language-action",
+        "diffusion policy"
+      ],
+      "already_covered": true,
+      "abstract_snippet": "Vision-language-action (VLA) models promise general robot policies built on pretrained vision-language models, but most results come from large GPUs, large datasets and multi-task benchmarks. We ask what a small pretrained VLA is worth on a single narrow task with a consumer GPU. We compare SmolVLA (450M parameters) with Diffusion Policy trained from scratch on PushT, using 100 evaluation episodes on fixed start positions, three training seeds for every headline configuration and paired signific",
+      "pub_date": "2026-12-03",
+      "rating": "📖",
+      "reason": "在消费级 GPU、单任务 PushT 上对 SmolVLA 与 Diffusion Policy 做受控对比，回答小规模预训练 VLA 在窄任务上是否优于从零训练的扩散策略。结论对预算受限的复现实验有参考价值，但只涉及一个 2D 玩具任务，无多任务或真实机器人验证，且结论外推性有限。",
+      "affiliation": ""
+    },
+    {
+      "title": "JPT-Pruner: Joint Patch-Token Pruning for Vision-Language-Action Models",
+      "authors": "",
+      "url": "https://tldr.takara.ai/p/2612.05108",
+      "source": "hf-papers",
+      "match_level": "A",
+      "keywords_matched": [
+        "VLA",
+        "vision-language-action",
+        "OpenVLA"
+      ],
+      "already_covered": true,
+      "abstract_snippet": "Visual pruning in vision-language-action (VLA) models faces a trade-off: pruning patches before the visual encoder (VE) reduces encoding cost but causes information loss, whereas pruning tokens before the large language model (LLM) better preserves task performance but leaves VE computation unchanged. To balance these trade-offs, we propose JPT-Pruner, a training-free framework that jointly prunes patches before the VE and tokens before the LLM using independent retention budgets, without modify",
+      "pub_date": "2026-12-03",
+      "rating": "🔧",
+      "reason": "提出视觉编码器前剪 patch 与 LLM 前剪 token 的联合剪枝框架，兼顾视觉编码开销与任务性能。可直接接入现有 VLA 推理管线，能在降低推理延迟的同时避免单一阶段剪枝带来的信息损失或编码端算力浪费。",
+      "affiliation": ""
+    },
+    {
+      "title": "The Camera Changes the Image, Not the Physics: Learning Robot Policies from View-Independent Consequences",
+      "authors": "",
+      "url": "https://tldr.takara.ai/p/2612.05956",
+      "source": "hf-papers",
+      "match_level": "A",
+      "keywords_matched": [
+        "diffusion policy"
+      ],
+      "already_covered": true,
+      "abstract_snippet": "Move the camera away from its training view, and a robot policy often fails, although the task has not changed. The move changes what the policy sees, not what its actions do to the scene. Existing methods treat this failure as a problem of perception. They imitate rendered views, re-render the test image, or align features and actions across views or with 3D geometry, but none judges whether the policy's own action is still correct under a novel view. Our key idea is to judge actions by the con",
+      "pub_date": "2026-12-03",
+      "rating": "📖",
+      "reason": "指出机器人策略对相机位姿的脆弱性本质是动作后果不变而非视觉问题，转而从视角无关的动作后果中学习策略，而非做视角增广或重渲染。这个视角不变性的分析角度对 VLA 视觉编码器泛化有借鉴，但摘要未给出 VLA 模型或标准 benchmark 上的量化结果。",
+      "affiliation": ""
+    },
+    {
+      "title": "Continual Imitation Learning in World Action Models: Understanding Forgetting Across Modules",
+      "authors": "",
+      "url": "https://tldr.takara.ai/p/2612.04886",
+      "source": "hf-papers",
+      "match_level": "B",
+      "keywords_matched": [
+        "imitation learning",
+        "world action model"
+      ],
+      "already_covered": false,
+      "abstract_snippet": "Continual Imitation Learning (CIL) studies how a policy can learn successive tasks while retaining previous skills, yet World Action Models (WAMs) remain susceptible to catastrophic forgetting during sequential adaptation. Replay-free CIL for WAMs remains underexplored. Many WAMs use interconnected modules to interpret observations and instructions, predict future states, and generate actions. Developing replay-free methods for these WAMs requires deciding where to preserve shared knowledge and",
+      "pub_date": "2026-12-03",
+      "rating": "📖",
+      "reason": "剖析 World Action Model 在顺序任务适配中各互联模块的灾难性遗忘分布，探索无需回放的持续模仿学习路径。属于机理分析型工作，对 WAM 类 VLA 的顺序微调与模块冻结策略有指导意义，但摘要未提供具体方法或量化提升。",
+      "affiliation": ""
+    }
+  ]
+}

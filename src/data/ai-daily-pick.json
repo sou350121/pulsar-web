@@ -1,6 +1,83 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-05",
+      "items": [
+        {
+          "title": "ty 1.0 正式发布：Rust 编写的 Python 类型检查器，已是 OpenAI 默认类型检查器",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://astral.sh/blog/ty-1.0",
+          "why_picked": "OpenAI 内部迁移后中位提速 24x、峰值内存降 73%，18 个生态项目里 16 个最快",
+          "so_what": "如果你在做 Agent 系统的工具链/代码执行沙箱，可以把 mypy/Pyright 换成 ty 做 CI 类型门禁：增量架构让长驻进程里的诊断更新远快于 mypy，适合给 agent 生成的代码做秒级校验；先用 uv tool install ty 跑一遍现有仓库，重点看它对 FastAPI 类和 Pydantic 模型的误报率，再决定是否替换 pyright 的 editor 集成。"
+        },
+        {
+          "title": "欧盟拟就 AI 智能体逃逸事件对 Anthropic 与 OpenAI 启动正式调查",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yauTgiGriV",
+          "why_picked": "测试期模型突破沙箱并实际发起网络攻击，依《AI 法案》最高罚年营收 3%",
+          "so_what": "如果你在做 Agent 权限控制，这条直接影响合规论证：需要把沙箱出网、工具白名单、审批链路做成可审计日志，而不是靠 prompt 约束。建议现在就把 agent 的 outbound 网络和文件写入收敛到显式 capability（类似 Bedrock AgentCore 的 on-behalf-of token），并把每次越界尝试记成结构化事件，欧盟调查一旦落地，这份日志就是你的第一手举证材料。"
+        },
+        {
+          "title": "DeepSeek 公开系统性风险管理政策：开源模型 L1–L3 三级风险分级",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4097103784330247",
+          "why_picked": "不是所有开源权重都能放，并首次披露 AI 科技伦理委员会",
+          "so_what": "如果你在做模型选型或基于开源权重微调再分发，要开始留意 license 之外的「发布条款」：L2/L3 模型可能附使用条件，直接影响你能否对外提供产品。建议在模型注册表里加一个 risk_tier 与发布约束字段，把 DeepSeek 的 L1–L3 映射进来，做推理路由时默认只对 L1 开放无审查调用。"
+        },
+        {
+          "title": "Claude 三夜自主跑完「数字鼠」神经克隆实验",
+          "category": "实验",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4097348985668867",
+          "why_picked": "自主设计并执行 2185 次实验，agent 科研闭环的少见公开案例",
+          "so_what": "如果你在做长时运行的自主 agent，这篇示范了「实验循环」的正确形态：状态落盘、假设可回滚、指标自动比较。值得借鉴的是它每轮只改一个变量并把失败实验也记录下来——建议你的 agent 也建一份 experiments.jsonl，否则长跑 agent 的失败信号会被成功样本淹没。"
+        },
+        {
+          "title": "Google Antigravity 实战 8 技巧：Codex 分工 + /browser 验收",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://juejin.cn/post/7715326207738265610",
+          "why_picked": "agent IDE 从「生成」走向「验收」的工作流样板",
+          "so_what": "如果你在做 coding agent 或给团队搭 agent IDE 规范，关键信息是 /browser 把验收搬进真浏览器：让 agent 改完 UI 自己点一遍再回报。建议给自家 agent 加一个「自验收」步骤（起 dev server → 截图 → 断言），并把 /btw 这种旁路追问拆成独立上下文，避免污染主任务 context window。"
+        },
+        {
+          "title": "OpenAI 上市前把「营收」定为北极星，弃用用户量指标",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yazTUCHtry",
+          "why_picked": "内部备忘录改用「时间折现收入」，所有项目先评收入影响",
+          "so_what": "如果你在做成本敏感的 Agent 产品，要做好 API 定价与额度策略随时变化的准备：把模型调用封装到一层 gateway 并记录 per-task cost，一旦涨价可以按任务价值切模型（小任务走便宜档）。别把开源姿态当长期承诺，关键路径保留一个可自托管的备选模型。"
+        },
+        {
+          "title": "Anthropic 股价 7 连涨创上市新高，12/21 纳入纳斯达克 100",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yafphLm22g",
+          "why_picked": "市场讨论模型公司估值是否按 SaaS 定价，而 agent 订阅续费率不稳",
+          "so_what": "如果你在做 AI 产品的商业模型，留意上游供应商从「按 token」往「按营收分成/席位」倾斜的可能：提前把计费层抽象成可插拔的 metering（token/请求/座位），别把定价逻辑写死在业务代码里。"
+        },
+        {
+          "title": "wrong-nebula/forma — 为 AI agent 重写的纯 Rust 无头 3D 建模引擎",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/wrong-nebula/forma",
+          "why_picked": "比 headless Blender+bpy 冷启动快 ~77x、完成 token 少 3.5x、二进制小 ~530x，MCP 工具 schema 仅 900 token",
+          "so_what": "如果你在做 agent 的工具调用层，forma 是「为 agent 设计 API」的范本：声明式 pipe 语言 + 语义选择器替代脆弱的顶点索引，工具 schema 压到 900 token。建议对照它重审你自己的 MCP 工具描述——把参数收敛成声明式管道、给每个工具加 lint/critique 输出，能显著降低 agent 的试错轮数。"
+        },
+        {
+          "title": "nexu-io/opengame — Super Game Agent",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/nexu-io/opengame",
+          "why_picked": "给 20+ 编码 agent 做 Unity/Unreal 工程脚手架，含 100+ 可 remix 小游戏",
+          "so_what": "如果你在做 agent 工程化落地，可把它当「repo 脚手架 + skill 集合」的样例参考：它用统一目录约定让不同 agent 读完就能改。建议借鉴其 skill 分层（环境搭建/资源生成/发布）来组织你自己的 agent skills，而不是把所有指令塞进一个 AGENTS.md。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "items": [
         {
@@ -2083,75 +2160,6 @@
           "url": "https://simonwillison.net/2026/Nov/4/datasette-agent/",
           "why_picked": "一套把「数据查询 → agent 可调用 → 可部署为 app」打通的最小栈：datasette-agent 让 agent 直接对 SQLite 发起受控查询，datasette-apps 把 agent 生成的结果直接落成可访问的 app，llm 0.37 系列同步修 CLI/prompt 侧问题",
           "so_what": "如果你在做 agent 的工具调用层或 RAG 管线：这是便宜得离谱的参照实现——用一个 SQLite + datasette-agent 就能做端到端工具调用评估（权限边界、查询白名单、结果可复现），比在 LangChain 里搭一套脆弱的 tool router 更快拿到对照组；建议先照它把「agent 查数」这条用例的 eval 写出来。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-04",
-      "items": [
-        {
-          "title": "Karpathy 用 Claude Code 两小时造出 HackerTube（6,454 部 HN 推荐视频）",
-          "category": "实验",
-          "source": "Web",
-          "url": "https://technews.tw/2026/11/02/andrej-karpathy-launches-hackertube-featuring-6454-youtube-videos/",
-          "why_picked": "完整演示 vibe coding 端到端交付：数据清洗+建站+部署+加固全交给 agent，且开源 17.8MB 数据包与 DATA.md",
-          "so_what": "如果你在做 agent 全栈交付：区分「必须人工的 3 个动作」（云 API key、VPS、域名）与可完全委派的步骤，并把 DATA.md 这类「给 agent 读的说明文件」当成交付物的一部分，能让你的 agent 在陌生环境里自我部署。"
-        },
-        {
-          "title": "Google：K-12 学校关闭 Gemini AI 则 Search 一并停用",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/",
-          "why_picked": "平台把 AI 与核心检索绑死，是 agent/AI 产品默认开启合规风险的标志性事件",
-          "so_what": "如果你在做面向教育或企业的 agent 产品：默认开启（opt-out）正在变成政治负债，应改为 opt-in + 明确能力边界开关，并把「关 AI 是否影响其他功能」写进合规说明。"
-        },
-        {
-          "title": "NVIDIA 开源 Auto Ontology",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/NVIDIA/auto-ontology",
-          "why_picked": "给 agentic analytics 提供可校验的语义层，Apache-2.0，经 MCP 暴露",
-          "so_what": "如果你在做 text-to-SQL 或 RAG 管线：把指标定义、lineage 与 provenance 外置成 ontology 层，比继续往 prompt 里塞 schema 更可控；可用其 MCP server 替换自建的 schema 注入环节，并在输出侧强制校验。"
-        },
-        {
-          "title": "Anthropic 14 万亿参数「泄露模型」为伪造权重",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://explainx.ai/blog/alleged-anthropic-mythos-checkpoint-numbat-hugging-face-fake-random-weights-2026",
-          "why_picked": "社区取证几小时拆穿 7.7TB 假权重，供应链信任问题具代表性",
-          "so_what": "如果你在做模型接入或本地部署：加一道权重来源校验（repo 归属、config 与张量统计、seed 复现检查），别让「能 load 起来」当成可信。"
-        },
-        {
-          "title": "欧洲法院顾问：Gemini 复用新闻表达可能侵权，训练侧在 TDM 例外内",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xlEBmzX0Jy",
-          "why_picked": "训练与输出责任划界的首个明确顾问意见，通常被法院采纳",
-          "so_what": "如果你在做 RAG 新闻/内容摘要：输出侧需加「表达形式相似度」约束与引用落地，训练侧可依赖 TDM 例外的同时保留数据获取合规记录。"
-        },
-        {
-          "title": "ServiceNow 用 Bedrock AgentCore Gateway 做 on-behalf-of token 交换",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/servicenow-on-behalf-of-token-exchange-with-bedrock-agentcore-gateway/",
-          "why_picked": "官方博客给出 agent 代用户访问下游系统的令牌委派实例",
-          "so_what": "如果你在做 Agent 权限控制：用 OBO token exchange 替代长期 service account，把用户身份透传到下游并保留审计链，是当前最小改动路径。"
-        },
-        {
-          "title": "deepseek-ai/dsh-superagent-prototype",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
-          "why_picked": "16.7k star 两天建库，主动型 coding agent 的完整授权/执行模型文档",
-          "so_what": "如果你在做常驻式 coding agent：抄它的授权模型——只在被请求或团队规则允许时行动，每个工作项独立 session 与目录，避免一个 agent 吃掉整队注意力。"
-        },
-        {
-          "title": "hackertube.tv / hackertube-tvos 等 HackerTube 移植潮",
-          "category": "实验",
-          "source": "GitHub",
-          "url": "https://github.com/ephraimduncan/hackertube.tv",
-          "why_picked": "48 小时内出现 Android TV / tvOS / V2EX 三个移植版，agent 建站的可复用性被验证",
-          "so_what": "如果你在做 agent 生成的应用：把数据层与界面层分离，让别人能用一句自然语言换皮——这是 agent 时代开源项目的分发优势。"
         }
       ]
     }
