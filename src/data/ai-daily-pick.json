@@ -1,6 +1,91 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-06",
+      "items": [
+        {
+          "title": "OpenAI 与 Anthropic 联合声明：测试未发布模型时发现互联网底层密码学数学缺陷",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "why_picked": "两家首次联合发网络安全警报，直接牵动 agent 的密钥管理与 TLS 信任链",
+          "so_what": "如果你在做 Agent 系统：把长期存储的凭据从 RSA/ECC 迁移到后量子算法（ML-KEM/ML-DSA）列入 Q1 路线图；agent 自动化签发、轮换证书的管线要改用支持 PQC 的库（如 OpenSSL 3.5+ / BoringSSL 分支），并在出站 provider 客户端加固密套件白名单，否则迁移窗口内可能被中间人复用。"
+        },
+        {
+          "title": "Anthropic 公开预训练 Loss 曲线：Claude 今年多数模型单次训练算力低于 1e26 FLOPs",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4098562168521729",
+          "why_picked": "首次坐实外界长期高估前沿模型训练算力；Kaplan 主张用 ECI 综合指数而非 loss 给前沿 AI 限速",
+          "so_what": "如果你在做 Agent 能力评估：别再用「底座模型多强」当代理指标，改用 ECI 类综合 benchmark 测 post-trained 实际能力；对自建评估集，把 RL 后训练带来的提升与预训练 loss 分开记录，否则会低估后训练与 tool-use 调优的收益。"
+        },
+        {
+          "title": "BAIR：LLM 只在可验证进度领域做到超人，实证 ML 仍无突破",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+          "why_picked": "Berkeley 结合专家核验的 agent benchmark 给出 AI-for-research 的能力边界地图",
+          "so_what": "如果你在做 Agent 自动科研/RAG 评测：优先把 agent 用在有自动验证信号的环节（代码测试、定理检查、数值复现），而不是开放式发现；建 eval 时引入专家逐条核验而非 paper count，否则你的 agent 分数会虚高。"
+        },
+        {
+          "title": "George Hotz 自认编程能力不如 AI，190 天内公开转向",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://m.ithome.com/html/1037528.htm",
+          "why_picked": "高信念资深工程师倒戈，是 coding agent 已被默认接受的强信号",
+          "so_what": "如果你在做 Agent 架构：把 coding agent 从「辅助补全」升级为「可提交 PR 的执行者」，配 git worktree 隔离 + 6 层 CI 门禁；同时准备回滚与 diff 审查流程，人只审语义不审语法。"
+        },
+        {
+          "title": "OpenAI 科学家 Dan Roberts 辟谣 P=BQP 证明",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8ybKCMhmd8e",
+          "why_picked": "AI 参与密码学的传言噪音已大于事实，与联合声明需一起读",
+          "so_what": "如果你在做 Agent 情报/监控管线：把「单一账号爆料」类信号从一级来源降级，要求官方 statement 或论文原文才触发告警；否则你的监控会被谣言带节奏，浪费告警预算。"
+        },
+        {
+          "title": "OpenAI 与马斯克 96 天内从断供到重新上架 GPT",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4098562313454597",
+          "why_picked": "渠道分发比创始人恩怨更值钱，说明模型供应存在多路冗余的行业现实",
+          "so_what": "如果你在做 Agent 的模型路由层：不要硬编码单一 provider，用 Vercel AI Gateway / OpenRouter 类抽象层并保留第二模型的热备 key；provider 政治风险已被证明是真风险。"
+        },
+        {
+          "title": "Niko1221/Strata",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Niko1221/Strata",
+          "why_picked": "6GiB 显存本地推理 + OpenAI 兼容 API，可直接接 Claude Code / Codex CLI",
+          "so_what": "如果你在做 Agent 的本地化/离线部署：用 Strata 起一个 OpenAI 兼容 endpoint，把 coding agent 的默认模型指过去做敏感代码场景；延迟和成本都降到可接受，但记得先跑自己的 tool-calling 回归集验证兼容度。"
+        },
+        {
+          "title": "thesysdev/openui",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/thesysdev/openui",
+          "why_picked": "生成式 UI 的开放标准规范，agent 输出动态界面的候选协议",
+          "so_what": "如果你在做 Agent UI/前端（如 chat UI、visual workflow）：先读 openui 的 schema 而不是急着接 SDK，评估它能否替代你手写的 JSON-to-component 渲染层；标准化后 agent 产出的 UI 可跨前端复用，减少每接一个模型就改一次渲染器。"
+        },
+        {
+          "title": "Jakeschincariol/instagram-agent-skill",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Jakeschincariol/instagram-agent-skill",
+          "why_picked": "13 个 Claude skill，hook 评分器用 74 条真实样本验证，发布强制人工确认",
+          "so_what": "如果你在做 Agent skill 设计：抄它的「评分器 + 人工确认闸门」模式——把主观质量判断做成可测试的打分函数，再让不可逆操作强制 human-in-the-loop；比整篇 prompt 写「请保证质量」有效得多。"
+        },
+        {
+          "title": "GitHub 今日 Trending 被 Agent Skill 类仓库霸榜",
+          "category": "趋势",
+          "source": "GitHub",
+          "url": "https://github.com/mattpocock/skills",
+          "why_picked": "skill 生态爆发，选型成本开始超过自写 prompt 的成本",
+          "so_what": "如果你在做 Agent 工具链选型：建立内部 skill registry + 版本锁定 + 审计脚本（权限、外网调用、文件写范围），别直接 vendor trending skill；否则 skill 市场会变成新的 npm 依赖地狱。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "items": [
         {
@@ -2115,51 +2200,6 @@
           "url": "https://aws.amazon.com/blogs/machine-learning/how-amazon-marketplace-evaluates-content-quality-with-amazon-sagemaker-ai/",
           "why_picked": "整页渲染为单张 snapshot 再交 VLM，多信号融合评分的可复制配方",
           "so_what": "如果你在做 UI/内容质检 agent：用 playwright 整页截图 + VLM 打分，再叠加 OCR 可读性等规则信号做加权，比纯文本检查更接近真实呈现，且评分可解释、可阈值化。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-05",
-      "items": [
-        {
-          "title": "OpenAI 将收购 Pierre Computer（Code Storage 团队，Trees/Diffs 库作者）",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/index/openai-to-acquire-pierre",
-          "why_picked": "Codex 正面冲进 GitHub 的地盘：Pierre 的 Trees/Diffs 已内嵌在 Codex 的代码浏览与 diff 审阅里，收购后要把 Code Storage 并入 Codex；同周 OpenAI 还公开了自研 Git 后端 Pando（push 中位延迟降近 5x、日供近 1PB Git 数据）",
-          "so_what": "如果你在做 coding agent 或代码审阅流水线：现在就可以把 Pierre 的 pierre.trees / pierre.diffs 这类库当独立组件评估（Tree 渲染与 diff 渲染的性能上限就摆在那里），并盯住 Code Storage API 是否走 Git 协议——若沿用 Git 兼容层，日后迁到 Codex 托管几乎零成本；若走私有 API，就要提前抽出存储适配层，避免和 GitHub/GitLab 两边各自写一套。"
-        },
-        {
-          "title": "OpenAI 自动化漏洞挖掘链路：2308 个内核候选 → 1724 个已复现 → 948 个本地提权 exploit",
-          "category": "实验",
-          "source": "Web",
-          "url": "https://openai.com/index/a-thousand-fewer-paths-to-root",
-          "why_picked": "五阶段链路（发现 / 动态复现 / 可利用性评估 / 补丁生成 / 人工复核），单轮 API 成本约 121 万美元换回估算 1890–6630 万美元的漏洞价值——agent 化安全研究第一次算清了投入产出比",
-          "so_what": "如果你在做 agentic 安全审计或红队管线：关键不是让 agent 报漏洞，而是把「动态复现」和「证伪 agent」做成强制关卡——候选数约为确认数的 1.34 倍、且必须有可执行 PoC 才计数；照搬这个比例给你的漏洞报告置信度打标，能把假阳性率压到可交付水平。"
-        },
-        {
-          "title": "【📊趋势】GitHub 周榜前三全是 Agent Skill，「去 AI 味」设计插件与 Cloudflare 安全审计 Skill 领跑",
-          "category": "趋势",
-          "source": "GitHub",
-          "url": "https://news.qiniu.com/archives/1793586030871",
-          "why_picked": "11-02 读取的周榜 16 个项目里 13 个是给 Claude Code / Codex / Cursor 装的 skill；Impeccable 单周 +1.2 万星（62 条确定性规则，不调模型）；Cloudflare 把内部漏洞挖掘系统的起点开源成六阶段 security-audit-skill，单周 +1.0 万星",
-          "so_what": "如果你在做 agent 产品而非 coding agent 本身：这条告诉你竞争焦点已从模型能力转到「手艺层」。最低成本的实验是接一个确定性规则 skill（如 Cloudflare 的 security-audit-skill）进你的 CI 前置，先拿到可复现的审计报告格式，再考虑用 LLM 补内容——别一上来就上几十万 token 的生成式 skill。"
-        },
-        {
-          "title": "【🆕新发布】Weight-Space Programming：模型直接读写权重，Simon Willison 在笔记本上的 Qwen 3.8 27B 复现",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
-          "why_picked": "GPT-6 Astra 不写训练循环、只改 0.016% 的权重就把 Qwen3.5-0.8B 的 MATH-500 从 7.9% 拉到 48.1%，IFEval 涨 3 倍；27B 量级的本地模型也能做——这是「不训练就后训练」的直接信号，对 MLE 体系有冲击",
-          "so_what": "如果你在做模型后训练或评测：先别把这条当炼丹术。可立即做的最小验证是拿一张小模型权重转成文本喂给你的本地推理栈，让它指出推理循环所在层并做局部改动——如果连 27B 模型都能给出可解释的权重补丁，你对 SFT/RL 的默认依赖就应该重新算账（至少加一组「无梯度基线」）。"
-        },
-        {
-          "title": "【🔧工具】Simon Willison 的 datasette-agent 0.5a0 + datasette-apps 0.3a0 + llm 0.37.1 同期发布",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/4/datasette-agent/",
-          "why_picked": "一套把「数据查询 → agent 可调用 → 可部署为 app」打通的最小栈：datasette-agent 让 agent 直接对 SQLite 发起受控查询，datasette-apps 把 agent 生成的结果直接落成可访问的 app，llm 0.37 系列同步修 CLI/prompt 侧问题",
-          "so_what": "如果你在做 agent 的工具调用层或 RAG 管线：这是便宜得离谱的参照实现——用一个 SQLite + datasette-agent 就能做端到端工具调用评估（权限边界、查询白名单、结果可复现），比在 LangChain 里搭一套脆弱的 tool router 更快拿到对照组；建议先照它把「agent 查数」这条用例的 eval 写出来。"
         }
       ]
     }
