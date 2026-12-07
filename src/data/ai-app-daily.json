@@ -1,107 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-06",
-      "config_version": 22,
-      "items": [
-        {
-          "title": "OpenAI 发布 GPT-6 Cyber：安全专用模型，Preparedness 升至 Critical",
-          "url": "https://openai.com/index/introducing-gpt-6-cyber",
-          "source": "openai.com",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "OpenAI",
-          "labels": [
-            "security",
-            "agent",
-            "model-release"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "安全 agent 从辅助转主力：Firefox 81 个新高危漏洞 + 948 个内核 exploit，仅限白名单客户",
-          "extra_note": "System Card 2026-11-05 发布；新增 ExploitGym Honeypot 专门测“会不会越权乱打”"
-        },
-        {
-          "title": "🎯 Gemini Omni 1.2 Flash：15 秒原生视频生成并正式 GA，价格降 30%",
-          "url": "https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips/",
-          "source": "deepmind.google",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "Google DeepMind",
-          "labels": [
-            "multimodal",
-            "api",
-            "video"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "多轮改片 + Provisioned Throughput + SynthID，视频生成正式进企业产品线",
-          "extra_note": "同日上线 Gemini app / Flow / Vids / Google Ads；API 与定价见文档"
-        },
-        {
-          "title": "🎯 Bedrock AgentCore 新增 Web Answer：网关侧托管“带引用的回答”工具",
-          "url": "https://aws.amazon.com/blogs/machine-learning/getting-started-with-web-answer-on-amazon-bedrock-agentcore/",
-          "source": "aws.amazon.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "AWS",
-          "labels": [
-            "mcp",
-            "rag",
-            "gateway"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "检索管线外包给网关，每条结论自带源 URL，agent 不必自建 search+verify 循环",
-          "extra_note": "与 Web Search 的分界线：要不要自己跑模型做综合。以 MCP tool result 返回"
-        },
-        {
-          "title": "Hugging Face 开源 Phonon TTS 上架：31M 端侧语音模型 Apache 2.0，登顶 Open TTS 榜",
-          "url": "https://huggingface.co/blog/phonon-tts",
-          "source": "huggingface.co",
-          "category": "模型发布",
-          "importance": "actionable",
-          "developer": "Hugging Face / Gradium",
-          "labels": [
-            "on-device",
-            "tts",
-            "multimodal"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "离线语音补上语音 UI 最后一环，商用可免费用；社区已有 44MB WebGPU 115x 实时实现",
-          "extra_note": "31m 权重 Apache 2.0，其余 CC BY-NC；发表于 2026-11-05"
-        },
-        {
-          "title": "DeepSeek Harness 日活 154 万、日耗 92 万亿 token，官宣做官方插件市场",
-          "url": "https://m.ithome.com/html/1023011.htm",
-          "source": "ithome.com",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "DeepSeek",
-          "labels": [
-            "agent-harness",
-            "plugins",
-            "ecosystem"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "agent harness 第一次出现平台级体量与插件市场，生态重心从模型转向 harness",
-          "extra_note": "第三方插件已约 3.5 万个；本条为二手转述，待官方公告核实"
-        },
-        {
-          "title": "Claude 取消 5 小时限额：首批 Max/Ultra 用户已解封",
-          "url": "https://www.woshipm.com/?p=6487179",
-          "source": "woshipm.com",
-          "category": "垂直应用",
-          "importance": "read-only",
-          "developer": "Anthropic",
-          "labels": [
-            "pricing",
-            "coding-agent"
-          ],
-          "direction_note_prefix": "",
-          "why": "长会话型 agent 的主要成本约束松动，重度 coding 用户用量模型要重估",
-          "extra_note": "与此前订阅改名（Max 5x→Ultra）为同一政策线；二手来源，未见官方页"
-        }
-      ]
-    },
-    {
       "date": "2026-11-07",
       "config_version": 22,
       "items": [
@@ -3269,6 +3168,114 @@
           ],
           "direction_note_prefix": "🎯 agent-ui",
           "why": "单一 code tool + 每步记录 + OTel span，是 harness 收敛方向的样本"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "config_version": 27,
+      "items": [
+        {
+          "title": "Qwen4-35B-A3B 开源发布：Apache-2.0、原生多模态、1M 上下文",
+          "url": "https://huggingface.co/blog/qwen4",
+          "source": "huggingface.co (Qwen Team)",
+          "category": "模型发布",
+          "importance": "strategic",
+          "developer": "Alibaba Qwen",
+          "labels": [
+            "open-weights",
+            "moe",
+            "multimodal"
+          ],
+          "direction_note_prefix": "",
+          "why": "35B MoE 仅激活 3.8B，单机可自托管 1M 上下文多模态"
+        },
+        {
+          "title": "Datasette Apps：数据沙箱内构建 HTML+JS 自定义应用",
+          "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+          "source": "simonwillison.net",
+          "category": "垂直应用",
+          "importance": "actionable",
+          "developer": "simonw",
+          "labels": [
+            "datasette",
+            "sandbox",
+            "dashboard"
+          ],
+          "direction_note_prefix": "",
+          "why": "沙箱化查询权限让数据看板可按查看者隔离，agent 生成 UI 有范本"
+        },
+        {
+          "title": "datasette-llm 0.2a0：datasette llm 子命令直连 LLM 密钥",
+          "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+          "source": "simonwillison.net",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "simonw",
+          "labels": [
+            "datasette",
+            "llm",
+            "cli"
+          ],
+          "direction_note_prefix": "",
+          "why": "Homebrew/uv 安装下不再依赖 PATH 里的 LLM CLI，少一类部署坑"
+        },
+        {
+          "title": "DeepMind formal-papers：Gemini 4 把 2.8 万篇论文转成 Lean",
+          "url": "https://readhub.cn/topic/8ydKXqyoAve",
+          "source": "readhub.cn",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "Google DeepMind",
+          "labels": [
+            "formal-verification",
+            "lean",
+            "agent-pipeline"
+          ],
+          "direction_note_prefix": "",
+          "why": "LLM→Lean→机器检验→agent 复核，是 AI 做科研验证的完整流水线样板"
+        },
+        {
+          "title": "Gemini 4 Neon 两周内在 T3 Code 调用占比 1%→15%",
+          "url": "https://readhub.cn/topic/8ycXwuKz1Ni",
+          "source": "readhub.cn",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "Google / T3 Code",
+          "labels": [
+            "model-routing",
+            "coding-agent"
+          ],
+          "direction_note_prefix": "",
+          "why": "编码 agent 默认模型开始迁移，路由与成本结构要重估"
+        },
+        {
+          "title": "Anthropic 早期核心工程师离职：称安全红线持续后退",
+          "url": "https://readhub.cn/topic/8ydeYAdx8L3",
+          "source": "readhub.cn",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "Anthropic",
+          "labels": [
+            "governance",
+            "safety"
+          ],
+          "direction_note_prefix": "",
+          "why": "供应商安全承诺的可信度直接影响企业选型与合规条款"
+        },
+        {
+          "title": "NUS xML Lab 发布具身 AI 基准 WorldLeague（60 任务）",
+          "url": "https://readhub.cn/topic/8ycXwq6Q440",
+          "source": "readhub.cn",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "NUS xML Lab",
+          "labels": [
+            "benchmark",
+            "embodied"
+          ],
+          "direction_note_prefix": "",
+          "why": "同时报告交互得分与物理成功率，agent 评测从打分转向目标达成"
         }
       ]
     }

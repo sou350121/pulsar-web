@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-07",
+      "items": [
+        {
+          "title": "Qwen4-35B-A3B 开源：Apache-2.0、原生多模态、1M 上下文、35B 总参/3B 激活",
+          "category": "新发布",
+          "source": "HuggingFace",
+          "url": "https://huggingface.co/blog/qwen4",
+          "why_picked": "开源 MoE 小激活 + 百万上下文，可自托管，是本周最重要的一手模型发布",
+          "so_what": "如果你在做 agent 系统的本地/私有部署：这条意味着可以把长文档库直接塞进上下文而不用建 RAG 管线，先用 3B 激活量估一下你自己的 QPS 与显存预算，再决定是否把检索层下沉。"
+        },
+        {
+          "title": "DeepMind 开源 formal-papers：用 Gemini 4 把 2.8 万篇论文形式化成 Lean",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8ydKXqyoAve",
+          "why_picked": "AI 形式化从 demo 量级跨到语料库量级，可直接当 agent 的验证基准",
+          "so_what": "如果你在做 agent 的可验证奖励或工具调用正确性校验：Lean 编译结果就是一个不可伪造的 reward 信号，可参照 formal-papers 的管线，把编译失败率当作你 agent harness 的一等指标。"
+        },
+        {
+          "title": "StepFun Step 5 上架 Together 无服务器推理：1M 上下文、$1/$0.1/$2.7、单请求最多 894k token",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://www.together.ai/blog/step-5-api",
+          "why_picked": "长上下文成本模型被重写，cache 价 $0.1/M",
+          "so_what": "如果你在做长上下文 agent（代码仓库分析、长文档审阅）：单请求 894k token + 便宜的 cache 意味着可以把 prompt 缓存当作「会话内存」，重新算一遍整仓库灌入的成本，比维护向量库更划算。"
+        },
+        {
+          "title": "Simon Willison 的 Datasette Agent：直接在 SQLite 上跑数据分析 agent",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+          "why_picked": "「不做 RAG、直接写 SQL」路线的高质量参考实现",
+          "so_what": "如果你在做数据分析/内部工具 agent：只读 SQLite + 自然语言写 SQL 往往比 embedding 检索更准更可审计，可以直接把 datasette-agent 当模板，先做只读权限再开放写入。"
+        },
+        {
+          "title": "Cloudflare agents 0.35.0：AiSdkHarness 被 ThinkHarness 取代，引入 Code Mode 与 OTel tracing",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/cloudflare/agents/releases/tag/agents%400.35.0",
+          "why_picked": "agent 执行层架构变更，Code Mode 是可复用的新范式",
+          "so_what": "如果你在做工具过多的 agent：Code Mode 让模型写一段代码去调多个工具，替代几十个 tool call，能显著降 token 与延迟；评估一下把你的工具集封装成一个 SDK 交给模型。"
+        },
+        {
+          "title": "Spring AI Agent 0.8.0：Java/Kotlin 类型安全 agent 图编排 + 检查点恢复 + A2A",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+          "why_picked": "企业 Java 栈的 LangGraph 等价物，检查点恢复开箱",
+          "so_what": "如果你在 Java/Kotlin 后端里做 agent：不用再自己拼状态机，直接用类型安全的图编排 + 检查点恢复做长任务，注意 A2A 协议与现有服务网格的兼容性。"
+        },
+        {
+          "title": "Gemini 4 Neon 两周内在 T3 Code 的调用占比从 1% 涨到 15%",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8ycXwuKz1Ni",
+          "why_picked": "非头部模型靠价速在真实编码 agent 里抢下两位数份额",
+          "so_what": "如果你在做 coding agent 或路由层：编码场景的模型切换成本远低于预期，值得给你的路由加一个「按任务类型切换模型」的分支，而不是锁死一个旗舰模型。"
+        },
+        {
+          "title": "Anthropic 早期核心工程师离职，公开称公司 AI 安全红线在后退",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8ydeYAdx8L3",
+          "why_picked": "前沿实验室安全承诺与企业采购评估直接相关",
+          "so_what": "如果你在为企业做模型选型/合规评估：安全承诺的可审计性应写进采购条款（红队报告、变更日志），而不是只看厂商声明。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "items": [
         {
@@ -2147,59 +2216,6 @@
           "url": "https://www.36kr.com/p/4056019887510401",
           "why_picked": "中转站依赖的调用方式被限制，第三方工具链可能被迫回到官方 SDK",
           "so_what": "如果你的 Agent 栈依赖第三方中转 API：现在做一次依赖盘点，把 base_url 与鉴权改成可配置，并测一遍官方 SDK 回切。别等到被限流那天才发现 SDK 层有硬编码。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-06",
-      "items": [
-        {
-          "title": "Claude Code 产品负责人 Cat Wu 离职次日加入 OpenAI",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.infobae.com/tecno/2026/11/05/cat-wu-jefa-de-producto-de-claude-code-dejo-anthropic-y-a-los-pocos-dias-se-sumo-a-openai/",
-          "why_picked": "Anthropic 两周内第三名核心成员出走，coding agent 竞争转入产品负责人层",
-          "so_what": "如果你在做 coding agent：核心产品判断（审批粒度、IDE 集成形态）大概率会跟着人走，别把 roadmap 押在单一 vendor 的路线图上，抽象出你自己的 hook/权限层，换 harness 时只换胶水。"
-        },
-        {
-          "title": "OpenAI 发布 National Community Compact 与 Compute Campus Policy Blueprint",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure",
-          "why_picked": "数据中心选址进入牌照与社区治理阶段，承诺自付电力全成本并逐年公开",
-          "so_what": "如果你在做大规模推理部署：算力成本里会多出社区补偿与电力自付项，做容量规划时把 PPA/社区承诺当作固定成本，而不是把 GPU 报价当成唯一变量。"
-        },
-        {
-          "title": "OpenAI Images 2.6：Flare/Sunburst 双档 API + GIF 输出",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-images-2-6",
-          "why_picked": "生成快 50%，分出低质 6 秒档与高一致性档，可直出 GIF",
-          "so_what": "如果你在做多模态 agent：把图片生成按用途路由到 Flare（草稿/预览，6 秒）与 Sunburst（终稿编辑），并利用跨编辑一致性做多轮迭代，能显著降视觉 agent 的延迟与失败重试成本。"
-        },
-        {
-          "title": "Merge 用 GPT-6 Astra + Codex 重构产品与非工程流程",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/index/merge-builds-with-openai",
-          "why_picked": "agent 落地从研发岗扩散到市场、销售、行政等职能岗",
-          "so_what": "如果你在做企业内部 agent：别只做 code review，把 Codex 类工具接进销售周报、活动策划这类高频文书流程，用同一套 MCP/skill 抽象复用，比新建一个垂直应用更快出价值。"
-        },
-        {
-          "title": "NVIDIA AI 内存全栈协同：GB300 NVL72 单位成本吞吐 10x、Vera Rubin 最高 30x",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xoe2dyYhGc",
-          "why_picked": "官方在 HBM 紧张下给出低精度+分层存储+分布式路线，而非堆显存",
-          "so_what": "如果你在做长上下文 agent：把 KV Cache 低精度量化、冷上下文下沉到低成本存储层当作一等设计，否则长会话成本会被 HBM 价格拖死；同时预留多 GPU/多节点分片入口。"
-        },
-        {
-          "title": "AWS：SageMaker AI + VLM + OCR 给商品页批量打质量分",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-amazon-marketplace-evaluates-content-quality-with-amazon-sagemaker-ai/",
-          "why_picked": "整页渲染为单张 snapshot 再交 VLM，多信号融合评分的可复制配方",
-          "so_what": "如果你在做 UI/内容质检 agent：用 playwright 整页截图 + VLM 打分，再叠加 OCR 可读性等规则信号做加权，比纯文本检查更接近真实呈现，且评分可解释、可阈值化。"
         }
       ]
     }
