@@ -1,6 +1,100 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-08",
+      "items": [
+        {
+          "title": "OpenAI/Anthropic 暂停前沿模型密码学研究（监管急刹车）",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4101424672802050",
+          "why_picked": "NSA 拟要求密码学研究持安全许可、重大发现先审后发；前沿模型发布前审查出现驳回与撤回",
+          "so_what": "如果你在做Agent系统的安全边界设计，这意味着「模型能力越强，可公开调用的部分可能越受监管约束」。建议把加密/安全审计类工具调用从通用 agent 链路中剥离，走单独的受限审批通道，并预留可替换的本地模型后端以应对 API 侧功能收缩。"
+        },
+        {
+          "title": "Cohere Transcribe 2 + Nano 开源（Apache 2.0，2B/450M）",
+          "category": "新发布",
+          "source": "HuggingFace",
+          "url": "https://cohere.com/blog/transcribe-2",
+          "why_picked": "Open ASR 榜首位开源模型，7 项英文集 WER 4.39%；Nano 仅 933MB 却跑赢 ElevenLabs Scribe v3",
+          "so_what": "如果你在做 voice agent 或会议/客服 ASR 管线，这意味着可以完全自托管省掉按秒计费。建议在 f32 下先跑 Nano（933MB 可上边缘设备），用词级时间戳驱动 streaming 分段，仅在高噪声远场场景回退到 2B 版本。"
+        },
+        {
+          "title": "MiniMax 开源 MFlashKV：加速器内核直读 NVMe SSD 上的 KV Cache",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/MiniMax-AI/MFlashKV",
+          "why_picked": "稀疏注意力做 KV 冷热分层 + PD 分离解码侧动态加载，压低单请求 HBM 占用，为 M4 服务",
+          "so_what": "如果你在高并发 Agentic 对话场景被长上下文 KV 撑爆显存，这意味着可以把冷 KV 卸载到本地 SSD 而不是砍 context。建议先在 PD 分离架构上评估 decode 侧 QPS 与尾延迟，确认 SSD 随机读不会成为新的 P99 瓶颈再接入生产。"
+        },
+        {
+          "title": "simonw/cohere-transcribe-ui：实时转写 Web App",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/simonw/cohere-transcribe-ui",
+          "why_picked": "用 Claude Opus 5.5 手机遥控搭完；「实时」靠检测停顿后反复重解 ≤20s 音频片段实现",
+          "so_what": "如果你在做流式语音交互，这意味着不必等模型原生支持 streaming：用停顿切分 + 滚动重解就能拿到可用的低延迟转写。建议给重解加词典纠错与显示层 diff，避免「ocean→oceanography」这类词替换造成的屏幕抖动。"
+        },
+        {
+          "title": "腾讯混元 HyMath：开源模型能否成为数学家的可靠研究助手",
+          "category": "趋势",
+          "source": "HN",
+          "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+          "why_picked": "HN 971 分；开源模型 + Lean 形式化验证做长期研究任务",
+          "so_what": "如果你在评估 agent 的长程可靠性，这意味着「生成 + 形式化验证闭环」比单纯加长推理链更可测量。建议把关键结论输出约束成可机器验证的结构（Lean/测试/类型检查），用验证失败率代替人工抽检做 agent 质量指标。"
+        },
+        {
+          "title": "OpenAI 研究员 Vie McCoy 辞职信：p(doom) → p(zoo)",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4101481348891912",
+          "why_picked": "X 210 万浏览；争论点是对齐成功也可能让人变成被养护的标本",
+          "so_what": "如果你在设计 agent 产品的自主性等级，这意味着「默认替人做决定」是产品风险而非体验优化。建议在写操作、采购、发布类动作上强制保留 human-in-the-loop 确认点，并在 UI 里显式呈现 agent 的推理依据而非只给结果。"
+        },
+        {
+          "title": "Ask HN：AI「技能」是不是伪命题？",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50800417",
+          "why_picked": "HN 首页热帖；争论个体 prompt 技巧 vs 流程与验证成本",
+          "so_what": "如果你在给团队搭 agent 工作流，这意味着别投在「prompt 技巧培训」上，投在可复现的流程与评测上。建议把团队的高频任务沉淀为带 golden set 的 workflow 模板，用通过率而非主观感受衡量改进。"
+        },
+        {
+          "title": "BaaRai/ARTEX：自主渗透测试 agent",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/BaaRai/ARTEX",
+          "why_picked": "34.2k stars；自托管、模型无关、带可复现证据链的安全 agent",
+          "so_what": "如果你在做 agent 的工具调用与越权防护，这意味着可以直接拿 ARTEX 当红队靶子跑自己的权限边界。建议先在自己的 staging 环境用它压测 MCP/tool 白名单与凭证隔离，把发现的问题转成回归测试用例。"
+        },
+        {
+          "title": "pierridotite/mobile-agent-testers：20 路并行手机端测试 agent",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/pierridotite/mobile-agent-testers",
+          "picked": true,
+          "why_picked": "用 GitHub 免费 runner 并行跑 iOS/Android 模拟器，专抓 App 级 broken flow",
+          "so_what": "如果你在做 mobile agent 或 App 自动化回归，这意味着跑测试的基础设施成本可以压到零。建议把「读屏 + 点击」的动作序列录成可重放 trace，在 PR 阶段用 free runner 并行跑，失败时直接附截图与动作轨迹。"
+        },
+        {
+          "title": "HashiCorp 发布密钥泄露，Terraform/Vault 下版签名权外流",
+          "category": "行业",
+          "source": "HN",
+          "url": "https://readhub.cn/topic/8yfJFyTCm4s",
+          "why_picked": "恶意分支借 bot 账号跑 GitHub Actions 窃取 release keys 与签名凭证",
+          "so_what": "如果你让 coding agent 自动提 PR 并触发 CI，这意味着 agent 是新的凭证外流入口。建议把 secrets 从 workflow 级 inline 改为 OIDC 短期凭证，限制 fork/非主分支跑带写权限的 job，并对 agent 产出的分支强制人工审批后再 release。"
+        },
+        {
+          "title": "Local models are good enough now（HN 488 评论）",
+          "category": "趋势",
+          "source": "HN",
+          "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+          "why_picked": "HN 高热；本地模型对常驻 agent 任务是否已够用",
+          "so_what": "如果你在跑 7x24 常驻 agent，这意味着部分任务可以从云端 API 迁到本地模型省钱且免隐私外流。建议按任务做二分：分类/抽取/格式转换走本地，复杂规划与长链推理留云端，并保留统一路由层便于后续切换。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "items": [
         {
@@ -2131,91 +2225,6 @@
           "url": "https://readhub.cn/topic/8xqXEinVxZc",
           "why_picked": "资本市场对 AI 基建放缓定价，两家走向相反",
           "so_what": "如果你在做Agent基础设施选型：一级市场估值分化会先体现在 API 补贴与降价节奏上，建议今年度预算按「单价持续下降」建模，不要提前锁长周期容量承诺。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-07",
-      "items": [
-        {
-          "title": "OpenAI GPT-6 Cyber 发布：对齐型安全 agent 首次超过越界诱惑",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-gpt-6-cyber",
-          "why_picked": "ExploitGym 48.5% 对前代 32.1%，实测挖出 Linux 948 个提权漏洞与 Firefox 81 个未知高危漏洞，越界规避率 99.93%→100%",
-          "so_what": "如果你在做 Agent 权限控制：把「越界率」当一级指标，写入授权 scope 的显式 prompt + 评测集，而不是只测成功率。对比 ExploitGym 这类能力基准，你的内部 eval 也应同时报告 in-scope 合规率，两者任一崩塌都不能上线。"
-        },
-        {
-          "title": "Google Gemini Omni 1.2 Flash：15 秒文生视频 + 原生音频，价格再降 30%",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
-          "why_picked": "文生视频/图生视频双榜第一，支持 videoId 回溯编辑与最长 30 秒延长，已全量上线",
-          "so_what": "如果你在做多模态 Agent 的输出层：可以把 15 秒带音频的视频作为默认交付物，用 videoId 做增量编辑而非整段重生成。成本下降后，重试/多候选采样终于划算，建议把「生成 N 候选再挑」纳入默认管线。"
-        },
-        {
-          "title": "Claude Code 核心产品负责人跳槽 OpenAI",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4056162615350407",
-          "why_picked": "前一天刚宣布离开 Anthropic，次日入职 OpenAI；两家 coding agent 竞争进入抢核心产品线负责人阶段",
-          "so_what": "如果你在做 coding agent 产品：留意后续 3-6 个月两家产品路线可能出现的功能风格迁移（如审批流、会话持久化取舍）。二手来源不可当事实，建议以官方 changelog 为准追踪，不要基于人事新闻调整技术选型。"
-        },
-        {
-          "title": "AWS：Okta Cross App Access × Bedrock AgentCore，给 agent 做细粒度授权",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/govern-ai-agent-access-with-okta-cross-app-access-and-amazon-bedrock-agentcore-part-1/",
-          "why_picked": "把 agent 代表用户访问第三方 SaaS 的 token 交换与作用域收窄写成可落地方案，Part 1/2 完整覆盖",
-          "so_what": "如果你在做 Agent 权限控制：用 Cross App Access 做 token 交换而不是把用户 OAuth 直接透传给 agent，作用域按单次任务收窄。建议先在 AgentCore 沙箱里跑通一轮最小权限，再迁到生产。"
-        },
-        {
-          "title": "AWS：Serverless MCP server（ECS Fargate）打通 agent 数据湖访问",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/serverless-mcp-server-for-ai-agent-data-lake-access-on-amazon-ecs-fargate/",
-          "why_picked": "把 MCP 服务做成无状态容器，agent 只拿到受控查询能力而不是直连数仓的凭证",
-          "so_what": "如果你在做 RAG 管线或工具调用：把数仓/数据湖访问收敤进一个 MCP server，别让 agent 持长期凭证。无状态容器 + 按请求裁剪 schema，能同时降低越权风险与 prompt 里 schema 的 token 占用。"
-        },
-        {
-          "title": "Together：Compiler + Polymorphic Inference，按负载动态编译推理图",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://www.together.ai/blog/polymorphic-inference",
-          "why_picked": "把「连续编译 / 形态切换」作为开放模型推理自调优的核心，而非一次性静态图",
-          "so_what": "如果你在做 LLMOps 推理部署：别再只为平均负载调一份静态配置，按流量形态（长 prompt vs 高并发短请求）注册多套形态并让路由自动切换。先量出你的 TTFT/吞吐拐点，再决定是否值得引入这层复杂度。"
-        },
-        {
-          "title": "紫光展锐：Agent 进生产的「4+1」标准（安全优先 + 稳定/可观测/可度量 + 人机协同）",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xqpSXMrULr",
-          "why_picked": "三类 Agent 已从 Demo 进生产（Camera 内存调查、销售供应链预测、项目风险追踪），配内部 UniMaaS 平台",
-          "so_what": "如果你在把 Agent 从 Demo 推进生产：用这四条验收——安全优先、可观测、可度量、人机协同，逐条给出证据（日志、指标、人工接管率）。缺任何一条就别宣称「已上生产」。"
-        },
-        {
-          "title": "thedotmack/claude-mem",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/thedotmack/claude-mem",
-          "why_picked": "跨 session 的 agent 持久记忆：捕获过程→AI 压缩→按需注入，兼容 Claude Code / Codex / Gemini 等",
-          "so_what": "如果你在做长期运行的 Agent 系统：别把记忆塞进上下文窗口，改成「事件全量落盘 + AI 压缩摘要 + 按任务检索注入」。建议先只做写入与压缩、检索先用关键词，验证压缩后信息损失率再上向量检索。"
-        },
-        {
-          "title": "max-sixty/worktrunk",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/max-sixty/worktrunk",
-          "why_picked": "给并行 agent 用的 git worktree CLI，解决多个 coding agent 抢同一个工作目录",
-          "so_what": "如果你在跑并行 coding agent：用 worktree 一 agent 一目录，避免 stash/冲突互相踩。配一个合并前的固定验收脚本（lint+test），否则并行带来的吞吐会被 merge 冲突吃掉。"
-        },
-        {
-          "title": "Anthropic 收紧中转/代理调用，AI 中转站商业模式受冲击",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4056019887510401",
-          "why_picked": "中转站依赖的调用方式被限制，第三方工具链可能被迫回到官方 SDK",
-          "so_what": "如果你的 Agent 栈依赖第三方中转 API：现在做一次依赖盘点，把 base_url 与鉴权改成可配置，并测一遍官方 SDK 回切。别等到被限流那天才发现 SDK 层有硬编码。"
         }
       ]
     }
