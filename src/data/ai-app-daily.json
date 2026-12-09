@@ -1,81 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-08",
-      "config_version": 22,
-      "items": [
-        {
-          "title": "Vercel AI Gateway 接入 DeepSeek V4.1 Flash 1017 Ultrafast：>1000 tok/s、1M 上下文",
-          "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1017-ultrafast-now-available-on-ai-gateway",
-          "source": "vercel.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Vercel / DeepSeek / Fireworks",
-          "labels": [
-            "gateway",
-            "inference"
-          ],
-          "direction_note_prefix": "",
-          "why": "超低延迟+1M 上下文的编码/agent 调用入口，网关侧可直接切换试点"
-        },
-        {
-          "title": "DeepSeek Harness 插件生态：154 万 DAU、3.5 万插件，官方筹备插件市场与作者 Token 激励",
-          "url": "https://www.36kr.com/p/4057774236652417",
-          "source": "36kr.com（一手：DeepSeek Harness 官方 GitHub discussions 与发布说明）",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "DeepSeek",
-          "labels": [
-            "agent-harness",
-            "plugins"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "Agent harness 走向插件平台化，接口稳定性与插件治理成为选型变量"
-        },
-        {
-          "title": "METR 对 Anthropic 的独立评估：模型能力提升速度约 2 倍，多数加速来自 AI 自身参与研发",
-          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
-          "source": "metr.org",
-          "category": "其他",
-          "importance": "strategic",
-          "developer": "METR / Anthropic",
-          "labels": [
-            "evaluation",
-            "safety"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "AI 辅助研发可量化的加速证据，能力评测口径与安全预算都应重估"
-        },
-        {
-          "title": "DeepSeek 网页 / API 服务突发部分中断，约 1.5 小时后恢复",
-          "url": "https://m.ithome.com/html/1023697.htm",
-          "source": "ithome.com（一手：DeepSeek 官方服务状态页）",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "DeepSeek",
-          "labels": [
-            "reliability",
-            "fallback"
-          ],
-          "direction_note_prefix": "",
-          "why": "单点依赖风险实例：agent 生产链路需要多层模型的 failover"
-        },
-        {
-          "title": "OpenAI CFO 确认正在融资谈判，估值较 3 月一轮上涨近 50%",
-          "url": "https://readhub.cn/topic/8xqLSYkRqAF",
-          "source": "readhub.cn（原始一手：OpenAI CFO 公开场合表态）",
-          "category": "其他",
-          "importance": "read-only",
-          "developer": "OpenAI",
-          "labels": [
-            "industry"
-          ],
-          "direction_note_prefix": "",
-          "why": "一线厂商资本水位继续抬升，API 定价与供给策略随之偏紧"
-        }
-      ]
-    },
-    {
       "date": "2026-11-09",
       "config_version": 23,
       "items": [
@@ -3293,6 +3218,117 @@
           ],
           "direction_note_prefix": "[RAG]",
           "why": "给检索到的三元组做置信融合，可直接嵌进 RAG 事实性校验（arXiv）"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "config_version": 27,
+      "items": [
+        {
+          "title": "Meta Muse Ember 1.1：小模型 Agent 专用，Terminal-Bench 54%、长上下文不加价",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1",
+          "source": "research.meta.ai",
+          "category": "模型发布",
+          "importance": "strategic",
+          "developer": "Meta",
+          "labels": [
+            "model-release",
+            "agent",
+            "cost"
+          ],
+          "direction_note_prefix": "",
+          "why": "端到端任务拆给廉价模型执行，成本约减半，Agent 编排可直接换底座"
+        },
+        {
+          "title": "OpenAI 协调关键漏洞响应：Codex + Daybreak 全链路追踪 NemesIIS",
+          "url": "https://openai.com/index/vulnerability-response-with-ai",
+          "source": "openai.com",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "OpenAI",
+          "labels": [
+            "security",
+            "codex",
+            "agentic"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "代码 Agent 进入漏洞复盘/补丁验证流程，安全评测需求被抬高"
+        },
+        {
+          "title": "Anthropic 修订 Usage Policy：禁止用 Claude 研发破解密码学方法",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+          "source": "claude.com",
+          "category": "其他",
+          "importance": "actionable",
+          "developer": "Anthropic",
+          "labels": [
+            "policy",
+            "guardrail",
+            "security"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "Agent 双用途风险首次被写进条款，上线前需重读合规边界"
+        },
+        {
+          "title": "AWS Strands Box 上 AgentCore runtime：分层策略隔离 + 凭据外置",
+          "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+          "source": "aws.amazon.com",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "AWS",
+          "labels": [
+            "agent-sandbox",
+            "gateway",
+            "policy"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "Box+microVM+Gateway 三层隔离，工具 token 不进沙箱"
+        },
+        {
+          "title": "SPECTER3：科研检索与专利 SOTA embedding 四尺寸开源（270M–4B）",
+          "url": "https://huggingface.co/blog/allenai/specter3",
+          "source": "huggingface.co",
+          "category": "RAG 工具链",
+          "importance": "actionable",
+          "developer": "AllenAI",
+          "labels": [
+            "rag",
+            "embedding",
+            "retrieval"
+          ],
+          "direction_note_prefix": "[RAG]",
+          "why": "科研/专利检索专用，附 SPECTER-Bench 与训练数据"
+        },
+        {
+          "title": "Earshot：Cohere Transcribe 2 Nano 量化到 290MB，浏览器内实时转写",
+          "url": "https://simonwillison.net/2026/Dec/8/earshot/",
+          "source": "simonwillison.net",
+          "category": "垂直应用",
+          "importance": "read-only",
+          "developer": "rjwittams",
+          "labels": [
+            "on-device",
+            "wasm",
+            "speech"
+          ],
+          "direction_note_prefix": "",
+          "why": "ONNX+4bit 量化后手机 Safari 可跑，端侧语音 UI 门槛再降"
+        },
+        {
+          "title": "Perplexity 用 Codex 构建安全 AI 搜索：工程全流程交给编码 Agent",
+          "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+          "source": "openai.com",
+          "category": "Agent 框架",
+          "importance": "read-only",
+          "developer": "OpenAI",
+          "labels": [
+            "coding-agent",
+            "agentic",
+            "security"
+          ],
+          "direction_note_prefix": "",
+          "why": "从手机/Slack 触发 PR，端到端产线化的样本"
         }
       ]
     }

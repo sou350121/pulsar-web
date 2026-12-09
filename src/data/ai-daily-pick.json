@@ -1,6 +1,67 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-09",
+      "items": [
+        {
+          "title": "GitHub Copilot Fusion 正式 GA：按轮次多模型编排，编码 agent 榜第一、成本约 1/3",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "why_picked": "首个把 per-turn 模型路由做成 GA 产品的编码 agent，且公开了 prompt cache 复用率数据",
+          "so_what": "如果你在做Agent系统：把「跨模型切换击穿 prompt cache」当成架构约束——让一个 root model 持有主上下文，judge/critic 只返回结构化反馈不接管 history；据其披露同族同模型轮次满缓存命中约 9/10，而多角色切换后仅约 1/10，缓存成本可能吃掉路由省下的钱。"
+        },
+        {
+          "title": "OpenAI、微软、英伟达、Notion 发起「可互操作上下文」联盟，以 MCP/AGENTS.md/Agent Skills/Agent Plugins 为底座",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://cn.wicinternet.org/2026-12/08/content_39144572.htm",
+          "why_picked": "跨 agent 上下文互通从协议碎片走向行业工作组，直接影响 Skills/工具清单的写法",
+          "so_what": "如果你在做Agent记忆与工具层：现在就按公开信列出的四种标准组织资产——把技能/插件/指令做成可移植包（Agent Skills/Plugins 格式），把项目约束写进 AGENTS.md，工具走 MCP；对话历史与个性化设置仍可留在本平台，避免把用户上下文绑死在自有私有 schema 上。"
+        },
+        {
+          "title": "Meta Muse Ember 1.1 上线：面向多步工具调用的轻量 agent 模型，$0.07/M 输入、降价 30%",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+          "why_picked": "基础模型正式上线（Muse Code + Meta Model API + Vercel/OpenRouter 等），且明确主打高并发工具调用",
+          "so_what": "如果你在做Agent成本优化：把 Muse Ember 1.1 当执行层（改代码、调工具、抽文档字段），规划/深推理交给大模型，形成大小模型分工；生产前用历史 trace 重放对比每任务成本，注意 12/15 之前免费试用只覆盖 Meta Model API 及指定平台。"
+        },
+        {
+          "title": "Anthropic 更新使用政策：禁止使用 Claude 开发或改进密码破解方法",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yhXOAmhigV",
+          "why_picked": "头部厂商对安全类请求的硬性边界首次写进 Usage Policy 并在多款模型上线",
+          "so_what": "如果你在做Agent安全/红队工具：把这类用途从产品设计里剔除，并在 system prompt 与拒答 eval 中加入「密码学数学问题求解」「改进现有破解方法」两类拒绝样本；对网安客户要提前在验收文档里说明限制范围，避免测试期才发现模型侧被拦截。"
+        },
+        {
+          "title": "OpenAI 与 Millennium 签多年协议：ChatGPT、Codex 进驻，派驻应用 AI 工程师协作落地",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://openai.com/index/millennium-expands-openai-access",
+          "why_picked": "一手官方公告，显示大客户交付形态是「模型 + 驻场工程师」而非纯 API",
+          "so_what": "如果你在做企业Agent落地：把交付拆成平台 API 层 + 场景工程陪跑层，前期主要成本在把 agent 接进现有 research/analysis 工作流与评测；同时要求可切换模型的后端（FDE 模式意味着锁定的是合作深度而非单一模型），便于后续换底模。"
+        },
+        {
+          "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://m.ithome.com/html/1038388.htm",
+          "why_picked": "资深投资人的极端表述，触发「codegen 趋零后工程价值在哪」的公共讨论",
+          "so_what": "如果你在做Agent编码工作流：把人力从写实现迁到写规格、写 eval、做验收——给 agent 配可执行的验收清单（测试+lint+类型+安全扫描）比再多 prompt 技巧更能守住质量；团队指标从 LOC 改为回滚率与交付周期。"
+        },
+        {
+          "title": "社区热议：Agent 上下文可移植性（Interoperable Context 公开信）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://cn.wicinternet.org/2026-12/08/content_39144572.htm",
+          "why_picked": "HN/X 围绕「上下文属于用户还是平台」形成明显分歧，与 Skills/Plugins 生态直接相关",
+          "so_what": "如果你在做多 agent 产品边界设计：现在就要选边——要么做可导出的上下文（Skills/MCP/产物文件可带出，作为卖点），要么明确私有记忆是锁定手段并接受客户谈判；建议至少提供一键导出 Agent Skills 包与工作产物，回应用户最常见的迁移质疑。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "items": [
         {
@@ -2148,83 +2209,6 @@
           "url": "https://github.com/cloudflare/security-audit-skill",
           "why_picked": "单日 +2,085 star，可独立复核的机器可读安全审计 skill",
           "so_what": "如果你在做 Agent 安全评估：把审计输出要求为结构化 findings（文件/行/证据/复核命令），让 agent 自证而非自述『已检查』。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-08",
-      "items": [
-        {
-          "title": "GPT-6 Cyber 正式发布：OpenAI 首个对齐在先的网络安全专用模型",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/gpt-6-cyber",
-          "why_picked": "前沿模型开始按安全/视频等场景切出专用 SKU",
-          "so_what": "如果你在做Agent权限控制：专用安全模型的出现意味着可以给 agent 的高危动作单独挂一个受 scope 约束的模型路由，而不是全流程共用一个大模型；建议在 gateway 里按 tool 危险等级做 model routing。"
-        },
-        {
-          "title": "Gemini Omni 1.2 Flash GA：15 秒视频、$0.07/秒",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://blog.google/products/gemini/gemini-omni-1-2-flash",
-          "why_picked": "视频生成单价继续下探，长片段可用",
-          "so_what": "如果你在做多媒体 Agent：视频生成成本已低到可用于「一步出片」的 agent 工作流，建议把 15s 片段作为默认输出单元，并缓存首帧/尾帧做跨片段接续。"
-        },
-        {
-          "title": "DeepSeek V4.1 Flash 1017 Ultrafast 上架 Vercel AI Gateway",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1017-ultrafast-now-available-on-ai-gateway",
-          "why_picked": "网关侧模型变体分层（Ultrafast 档位）成为主流做法",
-          "so_what": "如果你在做Agent系统的成本控制：同一 base model 出现按延迟分档计价的变体，建议在 gateway 里按 task 延迟敏感度做 model variant 选择，而不是只按 token 单价选模型。"
-        },
-        {
-          "title": "AWS：Bedrock AgentCore + Okta Cross App Access 治理 agent 访问 Part 1",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/govern-ai-agent-access-with-okta-cross-app-access-part-1/",
-          "why_picked": "用 OAuth 委托把 agent 身份交给 IdP 管",
-          "so_what": "如果你在做Agent权限控制：可以用 OAuth token exchange 让 agent 以用户身份访问下游 SaaS，而不是自己造 service token；建议先梳理 tool 清单再落到 IdP 的 scope 上，避免 agent 拿全权 token。"
-        },
-        {
-          "title": "AWS：为 AI agent 访问 data lake 搭 Serverless MCP Server",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/serverless-mcp-server-for-ai-agent-data-lake-access-on-amazon-ecs-fargate/",
-          "why_picked": "把 MCP server 无状态化部署，凭据集中托管",
-          "so_what": "如果你在做RAG管线的工具调用：把 MCP server 部署成独立无状态服务，可以让多客户端共享同一套数据湖凭据与审计，建议按 datasource 拆 server 而不是按 app 拆。"
-        },
-        {
-          "title": "Kyle Kingsbury：LLM 正在侵蚀对文档、软件与组织的信任",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/1/quoting-kyle-kingsbury/",
-          "why_picked": "对依赖文档做 tool description 的 agent 是直接威胁",
-          "so_what": "如果你在做工具调用：tool description 与 API 文档都不再可信的假设下，建议给关键 tool 加可执行的自检（schema probe + 真实调用 smoke test），而不是信任文档文本。"
-        },
-        {
-          "title": "DeepSeek Harness 日活 154 万，官方开始给插件作者发 Token",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4057774236652417",
-          "why_picked": "agent 平台从卖 API 转向补贴插件生态",
-          "so_what": "如果你在做Agent平台或插件：插件生态开始有官方额度补贴，建议把扩展点设计成可计费单元，未来可直接对接平台的额度结算。"
-        },
-        {
-          "title": "datasette-agent 0.5a0：agent 聊天可直接开可视化 panel",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://simonwillison.net/2026/Nov/3/datasette-agent/",
-          "why_picked": "agent 输出结构化 UI 而非长文本的实践样例",
-          "so_what": "如果你在做Agent UI：panel 模式提示「agent 产出组件而非文本」的可行路径，建议把 agent 输出契约从 markdown 改成「带 schema 的视图指令」，前端按指令渲染。"
-        },
-        {
-          "title": "OpenAI CFO 称估值较 3 月涨近 50%；Anthropic 投资者下修 IPO 估值",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xqXEinVxZc",
-          "why_picked": "资本市场对 AI 基建放缓定价，两家走向相反",
-          "so_what": "如果你在做Agent基础设施选型：一级市场估值分化会先体现在 API 补贴与降价节奏上，建议今年度预算按「单价持续下降」建模，不要提前锁长周期容量承诺。"
         }
       ]
     }
