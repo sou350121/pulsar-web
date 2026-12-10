@@ -1,6 +1,59 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-10",
+      "items": [
+        {
+          "title": "AWS Bedrock AgentCore Payments：agent 代付但模型拿不到支付凭据",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
+          "why_picked": "一条 API 打通 Stripe/PayPal/Amazon Pay，内置托管买家审批、signed mandate、可观测性与幂等重试，是目前最完整的 agent 支付信任层",
+          "so_what": "如果你在做Agent系统且涉及下单/付费，不要再把支付凭据塞进 tool 参数让模型直调 PSP：改用 mandate 模式，让模型只表达「买什么、预算上限」，由外部服务签发一次性授权并做幂等重放。"
+        },
+        {
+          "title": "Pickle：6 人团队靠「替人办事」拿下韩国双榜第一",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://www.baijing.cn/article/57659",
+          "why_picked": "云端浏览器操作 + 韩语电话代办的真实落地，付费与不可逆操作强制弹窗确认，11 月新增下载 54.83 万超过 Gemini",
+          "so_what": "如果你在做Agent系统，值得抄它的两件事：用「模拟真人操作网页」绕过 API 谈判冷启动，以及把不可逆动作（付款、预订）设为阻塞式 human-in-the-loop 而非事后回滚。"
+        },
+        {
+          "title": "GPT-6.3 Astra / Sol 6.3 灰测流出",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://eu.36kr.com/en/p/4104257358448133",
+          "why_picked": "代号 gpt-saffron / gpt-marigold 出现在 AMP CLI 构建，部分 GPT-6.2 流量已静默改路由；实测成本约为 Opus 5.6 的 43%，但无官方公告",
+          "so_what": "如果你在做Agent系统的模型选型，先别改默认模型：等 OpenAI 模型发布说明页出现条目再切；同时留意路由静默变化，同一 prompt 的输出漂移可能来自上游换模而非你的改动。"
+        },
+        {
+          "title": "OpenAI 首份 ChatGPT/Codex 推理能耗与耗水报告",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          "why_picked": "首次同时核算数据中心耗水与发电耗水，基于 2026 年 7 月真实请求并附技术报告 PDF",
+          "so_what": "如果你在做Agent系统的成本模型，现在可以把 per-query 的能耗/水资源外部性纳入 TCO，对比多步 agent 循环与单次长上下文的真实代价，而不只看 token 单价。"
+        },
+        {
+          "title": "OpenAI × Moonshot：对话中途干预与 24 小时账号暂停",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+          "why_picked": "新增 in-chat 警告、强制结束会话、跨会话持续时的 24 小时暂停，是产品层护栏而非纯模型拒答",
+          "so_what": "如果你在做Agent系统（尤其是长会话/陪伴类），这条给出护栏分层范例：模型拒绝 → 会话中断 → 账号级熔断；你的 agent 也该有跨会话的风险累积计数，而不是单轮判断。"
+        },
+        {
+          "title": "Claude 用不到 5 小时从 NASA TESS 公开数据发现矮行星候选体",
+          "category": "实验",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yimGosvl7o",
+          "why_picked": "模型自主编写搜索程序、去噪算法与跨库轨迹串联，MIT 团队用传统普查流程几乎同时独立发现，构成交叉验证",
+          "so_what": "如果你在做Agent系统的科研/数据分析管线，这个案例说明「让 agent 自己写分析脚本并反复验证」比让它读数据更有杠杆；关键是给它可执行的沙箱和可迭代的验证目标，而不是一次性 prompt。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "items": [
         {
@@ -2140,75 +2193,6 @@
           "url": "https://github.com/vercel-labs/agent-browser",
           "why_picked": "Rust 实现、自带 MCP server 与 Sandbox 集成，社区热度高",
           "so_what": "如果你在做 browser-use 类 agent：优先评估 MCP 模式的工具目录而非自带 playwright 封装，v0.41 已统一工具名到 MCP catalog，迁移成本需提前估算。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-09",
-      "items": [
-        {
-          "title": "OpenAI 完成 110 亿美元融资，投后估值 1.25 万亿美元",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value",
-          "why_picked": "首次出现低于目标估值的融资，AI 基建叙事出现定价折扣",
-          "so_what": "如果你在做 Agent 系统的长期成本模型：把模型单价假设从「每年降 30%」改为「降速放缓 + 变体分层计价」两套情景，别再假设推理成本无限下探。"
-        },
-        {
-          "title": "高盛收回交易员与银行家的 Claude Code 权限，只留给工程师",
-          "category": "行业",
-          "source": "HN",
-          "url": "https://www.fastcompany.com/91636500/goldman-sachs-bans-non-engineers-from-using-advanced-ai-tools",
-          "why_picked": "金融机构 agentic coding 从全面实验走向按角色收缩",
-          "so_what": "如果你在做企业内 agent 部署：按角色而非按厂商做准入，给 coding agent 加 repo 级权限边界与审计日志，把「谁能用」做成配置项而不是默认全开。"
-        },
-        {
-          "title": "Claude Code 团队公开 6 层代码审查关卡：PR 翻倍而回滚率降 40%",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://eu.36kr.com/en/p/4060672855757954",
-          "why_picked": "可复用的「人不再逐行读、机器负责门禁」审查架构",
-          "so_what": "如果你在做 coding agent 的 CI 门禁：加一层全新上下文的审稿 sub-agent（不看写码过程只看 diff），再让多个 agent 并行找 bug 交叉投票；finding 未关闭禁止合并。"
-        },
-        {
-          "title": "DeepSeek V4.1 Flash 1017 Ultrafast 上架 Vercel AI Gateway",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1017-ultrafast-now-available-on-ai-gateway",
-          "why_picked": "同一 base model 按延迟分档单独计价，网关分层成为常态",
-          "so_what": "如果你在做多模型路由：把「延迟档」提升为路由的一等维度，用 Ultrafast 档承接交互式 tool calling，批处理仍走标准档以控成本。"
-        },
-        {
-          "title": "AWS：Serverless MCP Server on ECS Fargate 打通数据湖访问",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/serverless-mcp-server-for-ai-agent-data-lake-access-on-amazon-ecs-fargate/",
-          "why_picked": "MCP server 无状态化，凭据不再下发到每个 agent 客户端",
-          "so_what": "如果你在做 RAG 的数据接入：把 MCP server 拆成独立无状态容器 + IAM 角色，agent 只持 endpoint 不持凭据，横向扩缩由平台负责。"
-        },
-        {
-          "title": "Simon Willison：Qwen 3.8 27B 本地能解读模型权重",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/3/qwen-3-8-27b/",
-          "why_picked": "把「模型读自己的权重」当作能力指标，而非又一场 benchmark 竞赛",
-          "so_what": "如果你在做模型能力评估：在 eval 里加一类「结构化输入（权重表/张量摘要）→ 解释异常」的任务，检验模型是否真能对齐数值与语义，而不是只答文本题。"
-        },
-        {
-          "title": "vercel-labs/agent-browser",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/vercel-labs/agent-browser",
-          "why_picked": "Rust 实现的 agent 浏览器自动化 CLI，仍活跃提交",
-          "so_what": "如果你在做 web agent：用它替代 Playwright 包壳，先测同等任务的 token 与延迟开销，再决定是否接入工具层。"
-        },
-        {
-          "title": "cloudflare/security-audit-skill",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/cloudflare/security-audit-skill",
-          "why_picked": "单日 +2,085 star，可独立复核的机器可读安全审计 skill",
-          "so_what": "如果你在做 Agent 安全评估：把审计输出要求为结构化 findings（文件/行/证据/复核命令），让 agent 自证而非自述『已检查』。"
         }
       ]
     }
