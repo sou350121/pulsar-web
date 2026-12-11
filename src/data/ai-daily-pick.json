@@ -1,6 +1,83 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-11",
+      "items": [
+        {
+          "title": "Google Gemini Agent 全面开放：Claude Opus/Sonnet 5.5 今日可插，OpenAI 模型下周进场",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+          "why_picked": "企业 agent 平台首次把竞品模型做成插件，平台与模型解耦的行业信号",
+          "so_what": "如果你在做企业 Agent 系统：模型选择层不要再和平台绑死，抽象出 model adapter 层，把 Claude 5.5 / Gemini 4 Neon / GPT 当可切换后端；同时提前规划多模型下的 prompt 与工具 schema 兼容，否则换模型等于重写。"
+        },
+        {
+          "title": "Gemini Transcribe Live 1 / Transcribe 1：流式 WER 2.6%、实体识别榜第一",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "why_picked": "新命名规则的 Gemini Audio 首发，实时语音 agent 的关键指标提升",
+          "so_what": "如果你在做语音 Agent：把 STT 从 Whisper 类替换成 Transcribe Live 1 前，先用自有 8kHz 电话录音跑一遍 WER 与实体准确率；1000 条自定义词表可直接灌入产品名、账号编码，显著减少后处理纠错逻辑。"
+        },
+        {
+          "title": "Gemini agent 的 minis：团队版 mini 拥有独立 Workspace 账号、邮箱与日历",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+          "why_picked": "agent 获得独立身份，是权限与审计模型的分水岭",
+          "so_what": "如果你在做 Agent 权限控制：agent 一旦有独立账号，就必须按员工身份做 RBAC、配额与离职回收；建议现在就给每个 agent 分配独立 service identity 而不是复用人类凭据，否则审计链路无法回溯。"
+        },
+        {
+          "title": "AWS：WebRTC + IVS + Nova 2.5 Sonic 搭无头 Go 服务做语音 agent",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+          "why_picked": "绕开 SIP/PSTN 的低延迟语音 agent 参考架构",
+          "so_what": "如果你在做语音 Agent 基础设施：纯 WebRTC 直连可以省掉电话网关这一跳，先把端到端延迟拆成浏览器采集/网络/stage 混流/TTS 四段分别压测，再决定是否保留 SIP 通道做兜底。"
+        },
+        {
+          "title": "Databox 用 Bedrock AgentCore Memory 给 AI 分析师做跨会话长期记忆",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+          "why_picked": "托管记忆 vs 自研记忆的真实成本取舍案例",
+          "so_what": "如果你在做 RAG 管线：把长期记忆和文档检索分开——记忆层管用户身份与偏好，RAG 管知识本身；小团队优先用托管记忆服务，把预算留在检索质量与评测上。"
+        },
+        {
+          "title": "OpenAI 开源 openai/mcpfs：用 Unix 工具访问 MCP 服务器的 Rust 实现",
+          "category": "新发布",
+          "source": "GitHub",
+          "url": "https://github.com/openai/mcpfs",
+          "why_picked": "OpenAI 首个把 MCP 映射为文件系统的官方实现，Apache-2.0",
+          "so_what": "如果你在做工具调用：MCP 挂成文件系统后，agent 可用 grep/ls 做粗粒度检索再定点读取，比逐个 tool call 省 token 也更好做缓存；适合把大量小资源（知识库切片、仓库文件）暴露给 coding agent。"
+        },
+        {
+          "title": "stablyai/orca：用自有订阅跑 agent 舰队，每任务独立 git worktree",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/stablyai/orca",
+          "why_picked": "多 agent 并行的真实痛点（工作目录冲突、PR 回收）解决方案，日增 3.5k 星",
+          "so_what": "如果你在做多 Agent 编排：worktree per task 是低成本隔离方案，值得照搬到自建 harness 里；同时注意其权限编排要自己做，Slack/Linear 触发路径需先定义谁能启动哪些 bot。"
+        },
+        {
+          "title": "hindsightai/hindsight：会学习的 agent 记忆层（retain/recall/reflect）",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/hindsightai/hindsight",
+          "why_picked": "MIT 开源、宣称 LongMemEval 第一且第三方复现，区别于普通 RAG+KG",
+          "so_what": "如果你在做 Agent 记忆：把记忆分成存什么和因此改变什么行为两层，Hindsight 的 observations/mental models 可直接借鉴；接本地 Ollama 即可先跑 A/B，重点测多轮后行为是否真的变化。"
+        },
+        {
+          "title": "DeepSeek 传以 2500 亿美元估值寻求上海 IPO",
+          "category": "行业",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50842707",
+          "why_picked": "HN 324 分热议，开源模型商业化路径的风向标",
+          "so_what": "如果你在做模型选型：开源权重的商业可持续性直接影响你能否长期依赖某家 API；把推理层做成可替换（vLLM/自托管兜底），避免单一供应商估值波动时被动迁移。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "items": [
         {
@@ -2116,83 +2193,6 @@
           "url": "https://github.com/homeassistant-ai/ha-mcp",
           "why_picked": "MCP 落地家用 IoT 控制面",
           "so_what": "如果你在做 MCP server 设计：可参考其设备库到工具集与权限边界的抽象。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-10",
-      "items": [
-        {
-          "title": "Anthropic 发布 Fable 5.2 / Mythos 5.2：降价 20%、可协调 1000+ 并发 agent",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://platform.claude.com/docs/zh-CN/release-notes/overview",
-          "why_picked": "前沿模型正式发布，Fable 5.2 主打长周期工程与硬件/机器人任务，价格同步下调",
-          "so_what": "如果你在做长周期 agent 编排：并发 1000+ agent 的能力意味着调度与状态存储会成为新瓶颈，先把线程隔离、失败重放、成本上限做成基础设施；同时按 $8/$40 每百万 token 重算 budget。"
-        },
-        {
-          "title": "Pathways 在 Google Cloud 正式 GA：单控制器训练对客户开放",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://developers.googleblog.com/en/what-is-pathways-single-controller-training-for-large-models/",
-          "why_picked": "Gemini 训练用的分布式运行时开放，SPMD 之外多了一种异构程序重叠执行方案",
-          "so_what": "如果你在搭 RL 训练循环：Pathways 的单控制器图执行正是 sampler/reward/trainer 异构程序重叠所需的，可评估替代自研 orchestration；同时其故障恢复机制对长跑训练的成本影响值得先做小规模对照。"
-        },
-        {
-          "title": "NVIDIA Nemotron 3.5 Super VL（120B）上架 SageMaker JumpStart",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/nvidia-nemotron-3-5-super-vl-is-now-available-in-amazon-sagemaker-jumpstart/",
-          "why_picked": "开源多模态大模型进入托管部署路径，支持 NVFP4 量化",
-          "so_what": "如果你在做视觉 agent：可先用 NVFP4 变体把推理成本压下来做 A/B，再决定是否用自托管替代闭源多模态 API。"
-        },
-        {
-          "title": "OpenAI Control Room：跨基础设施追踪并熔断模型负载",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://openai.com/index/control-room/",
-          "why_picked": "把运行时安全上移到 workload 层，停的是任务不是单次调用",
-          "so_what": "如果你在做 agent 平台的权限与熔断：参考其「任务级 kill switch + 全局追踪」，把每轮工具调用打上 workload 标签，让熔断能沿 tag 精确停掉同一条 agent 链而不误伤其他租户。"
-        },
-        {
-          "title": "CodeRabbit 用 Codex 把交付量拉 20 倍，团队规模不变",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://openai.com/index/coderabbit-codex-daybreak/",
-          "why_picked": "agentic 评审+生成进入生产流水线的真实倍数数据",
-          "so_what": "如果你在做代码评审 agent：可借鉴它「agent 产出先过 agent 评审再进人审」的分层，把人工集中在架构与安全判断上，而不是 diff 级 review。"
-        },
-        {
-          "title": "anthropics/skills 的 Office skill 改为 Apache-2.0",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/anthropics/skills",
-          "why_picked": "Word/Excel/PPT 处理 skill 许可放开，可被商业产品直接复用",
-          "so_what": "如果你在做文档处理 agent：直接基于官方 Office skill 改造，省掉 xlsx 解析与样式保留的坑；注意 Apache-2.0 需保留 NOTICE 与变更声明。"
-        },
-        {
-          "title": "OpenAI 无预警大范围封号，第三方 API 风控收紧",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4059618356089985",
-          "why_picked": "账号风控与 provider 政策变化同步发生，直接影响 API 依赖型产品",
-          "so_what": "如果你在做依赖单一 provider 的 agent 产品：立刻补一个模型路由层（如同 Vercel AI Gateway 的 provider 抽象）与用量告警，避免单账号封禁导致整条链路停摆。"
-        },
-        {
-          "title": "max-sixty/worktrunk — 用 Git worktree 为每个 agent 隔离工作目录",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/max-sixty/worktrunk",
-          "why_picked": "多 agent 并行时代最底层的目录隔离需求，本周 +2,313 星",
-          "so_what": "如果你要同时跑 3-10 个 coding agent：用 worktree 隔离代替复制仓库，能避免同文件冲突且便于按分支 review；注意其许可证为 NOASSERTION，商用前检查仓库 LICENSE。"
-        },
-        {
-          "title": "vercel-labs/agent-browser — agent 专用浏览器自动化 CLI",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/vercel-labs/agent-browser",
-          "why_picked": "Rust 实现、自带 MCP server 与 Sandbox 集成，社区热度高",
-          "so_what": "如果你在做 browser-use 类 agent：优先评估 MCP 模式的工具目录而非自带 playwright 封装，v0.41 已统一工具名到 MCP catalog，迁移成本需提前估算。"
         }
       ]
     }
