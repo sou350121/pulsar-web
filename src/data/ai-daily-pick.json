@@ -1,6 +1,67 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-13",
+      "items": [
+        {
+          "title": "GPT‑6.3 Astra 正式發布：首個能直接理解影片與聲音的旗艦模型",
+          "category": "新發布",
+          "source": "Web",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "why_picked": "OpenAI 年度最後旗艦；Terminal-Bench 4.1 67.3% 打贏 Gemini 4 Neon 與 Claude Fable 5.2，成本僅前者十分之一；API 提速 25%，訂閱額度 ×3。",
+          "so_what": "如果你在做 agent 系統，重點不是分數而是兩個新接口：Responses API 的 persistent reasoning（可給 24 小時 deadline 跨工具調用推進目標）與 video_read_call 工具。前者讓你不用自己寫長任務狀態機，後者意味著你要實作客戶端幀抽取（2fps 768x432 + wav）並注意上傳體積與 token 成本。"
+        },
+        {
+          "title": "Claude Managed Agents for Amazon Bedrock 進入 preview",
+          "category": "新發布",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+          "why_picked": "把 agent loop、沙箱與 session state 交給雲端託管，是目前最直接的「別自己寫循環」方案，且工具仍跑在自控環境。",
+          "so_what": "如果你在做 Agent 權限控制或長任務執行，這是可對照的架構樣板：模型調用/狀態持久化托管、工具執行留在自己 VPC。評估時要用「自己寫的 loop 維護成本 vs 託管鎖定」做權衡，並確認能否中途 steer/interrupt——這是生產環境斷點恢復的關鍵。"
+        },
+        {
+          "title": "DeepSeek Harness 0.3.0-rc.1：插件市場支援 Git 倉庫，IM 插件直連 QQ/Telegram/飛書",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://m.ithome.com/html/1041036.htm",
+          "why_picked": "插件來源可為私有 Git 倉庫、可從 Codex/Claude Code 導入 MCP 伺服器，並有官方 IM 插件讓 agent 在群聊接任務。",
+          "so_what": "如果你在做工具調用與 MCP 治理，這版本給了一個可參考的插件分發模型（Git 倉庫為源）與按需加載 MCP 工具的機制。注意 Agent/Session 與插件接口有破壞性改動，自定義插件需先讀升級指南再跟版。"
+        },
+        {
+          "title": "Simon Willison：Astra 值得關注的是 Responses API 的 persistent reasoning",
+          "category": "觀點",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "why_picked": "一線開發者實測後的判斷，點出比 benchmark 更有意義的接口變化，並給出影片理解的具體客戶端實作細節。",
+          "so_what": "如果你在做 Agent 系統的長任務編排，可以先試 persistent reasoning 取代自家的輪次上限與重試邏輯，並用 24h deadline 做超時兜底。做多模態輸入時，video_read_call 需要你自己拉幀與音頻回傳，要預先算好帶寬與 token 預算。"
+        },
+        {
+          "title": "datasette-graphql 3.2a0：GraphQL 查詢交給 Datasette Agent 拼",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/simonw/datasette-graphql/releases/tag/3.2a0",
+          "why_picked": "小而完整的「agent 作為查詢編寫員」範例：agent 獲得組合與試跑 GraphQL 的工具，形成寫—測—改閉環。",
+          "so_what": "如果你在做 RAG 或數據查詢管線，這個模式可直接複用：把 schema 檢索、查詢生成、執行校驗拆成三個工具給 agent，而不是讓模型一次吐出完整查詢。比單純 text-to-SQL 更容易做錯誤回饋與成本控制。"
+        },
+        {
+          "title": "OpenAI 基準表把「每任務成本」與得分並列",
+          "category": "趨勢",
+          "source": "Web",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "why_picked": "官方發布頁同時列分數與 $/task，Harvey 法律多步任務 17.5% vs Fable 5.2 的 7.2%，成本維度開始主導選型。",
+          "so_what": "如果你在做 Agent 模型路由，選型標準應該從「最高分」改成「cost per solved task」。建議把自家 eval 的通過率乘以單任務 token 成本，做成路由表，而不是只按靜態 benchmark 排行分流。"
+        },
+        {
+          "title": "GPT‑6.3 Astra 發布討論（HN）",
+          "category": "趨勢",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50857431",
+          "why_picked": "社區對「一分之差值不值 230k output token」的爭論，是成本敏感選型的真實樣本。",
+          "so_what": "如果你在做模型選型決策，把這類爭論轉成可測指標：同一 eval 集上比較 token 消耗與延遲，而不是聽取排行榜結論。持久化 reasoning 會顯著改變長任務的 token 曲線，要重新校準。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "items": [
         {
@@ -2047,152 +2108,6 @@
           "url": "https://www.huxiu.com/article/4904580.html",
           "why_picked": "社区对两家竞争态势的高热讨论",
           "so_what": "如果你在做Agent选型：别被单周舆论带节奏，用自己任务集跑 A/B（尤其长程 coding 与工具调用），比客户案例更能说明问题。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-12",
-      "items": [
-        {
-          "title": "阿里官宣 Qwen4 即将发布，Qwen4-Max 预览版已上线",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://m.ithome.com/html/1025301.htm",
-          "why_picked": "新一代国产旗舰模型进入发布窗口，官方明确点名 Coding 与 Agentic 能力进阶；预览版已可调用，是本周最值得实测的基础模型信号。",
-          "so_what": "如果你在做 Agent 系统：现在就把 Qwen4-Max 预览版挂到 OpenAI 兼容路由上跑 tool-call 与多轮任务回归集，对比现有主力模型的工具选择准确率与长上下文成本，别等 GA 才做迁移评估。"
-        },
-        {
-          "title": "Google 发布 Gemini Decisions API：单次前向打分，1000 个判断 150-250ms",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
-          "why_picked": "官方博客一手发布 gemini-decision-1：不再逐 token 生成，对 yes/no、多选、rubric 打分直接出概率与置信度，$0.10/1M 输入、输出 token 不计费，主打工具选择/策略校验/模型路由/上下文分级。",
-          "so_what": "如果你在做 Agent 权限控制或工具路由：把「该不该调这个工具」「是否越权」从 prompt 生成改成 Decisions API 的 no/choice 打分，用返回的 confidence 设阈值回退人工审核，延迟与成本都比再跑一次 chat 模型低一个量级。"
-        },
-        {
-          "title": "Claude 上线白板 / 表格 / 数据分析三件套，微软当日收跌 2.2%",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4064759599683206",
-          "why_picked": "11/10 Anthropic 发布 Whiteboards、Sheets、Data（Connectors 接入 Snowflake/BigQuery/Salesforce），白板支持圈选区域让模型按批注继续改，冲击办公软件叙事。",
-          "so_what": "如果你在做 agent 的 UI 层：Claude Whiteboards 把「圈选 + 批注」变成结构化意图输入，别再用纯文本框。给你的 canvas 编辑器加上区域选择，把 bounding box 与注释一起进 prompt，能显著减少指代歧义的重试轮次。"
-        },
-        {
-          "title": "AWS 在 Bedrock AgentCore 上线独立 Web Search API",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-web-search-api-on-amazon-bedrock-agentcore/",
-          "why_picked": "以前 Web Search 只能经 AgentCore Gateway 以 MCP 目标形式暴露，现在 AWS SDK/CLI 一次 IAM 签名调用即得排序结果+正文抽取+发布时间，无需先建资源。",
-          "so_what": "如果你在做 RAG 管线或自研 agent loop：可用 IAM 签名的 Web Search API 替换 Tavily/Serper 这类第三方搜索，省掉外部 key 与出海网络依赖，并把 retry/cache 收回自己的编排层。"
-        },
-        {
-          "title": "DeepSeek Harness 移动端 dsh-Go 十天近 2 万星",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/ccch1mneyyy/dsh-Go",
-          "why_picked": "22 岁非 CS 科班大四学生用 AI 写出的第二个开源项目，让 DSH 在安卓本机运行并可远程遥控电脑，3 小时破 1k star、现约 1.97 万，是「一切皆插件」生态样本。",
-          "so_what": "如果你在做 agent 的宿主端/壳层：dsh-Go 证明把 agent runtime 搬到手机（本机推理 + 远程控制桌面）是真实需求。评估你的 agent 是否该做成「可被远程客户端接入的 daemon + 薄客户端」，而不是绑定单一桌面 UI。"
-        },
-        {
-          "title": "HyperAgent：openJiuwen 提出 Agent 八项核心特征与 AgentOS 分层",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xxpy9VY7ig",
-          "why_picked": "把 Agent 定位为「软件程序 + 智能主体」二元属性，提出主动性/永续性/成长性/协作性/确定性/扩展性/开放性/经济性，配套 Persistent Agent 与事件驱动全双工交互。",
-          "so_what": "如果你在设计 agent 运行时：这份八项清单可以直接当架构 checklist——尤其「确定性」与「永续性」，对应你现在缺的 checkpoint/恢复与幂等重放机制，先补这两块再谈主动性。"
-        },
-        {
-          "title": "llm 0.37.2：修复 OpenAI API key 被泄露给第三方兼容端点的安全问题",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/11/llm/",
-          "why_picked": "Simon Willison 一手发布说明：经 extra-openai-models.yaml 配置的第三方端点，在 key 未存或 responses+chat_completions 混用两种情况下会把已配置的 OpenAI key 发出去。",
-          "so_what": "如果你在做多 provider 路由（尤其 OpenAI 兼容层）：立刻审自己那套 base_url 覆盖逻辑是否把主 provider 的 key 带到第三方端点——这类漏洞在自研 router 里一模一样存在，按同一 threat model 过一遍。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-11",
-      "items": [
-        {
-          "title": "Gemini 4 Carbon 正式开放 + Antigravity /swarm 群体 agent",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
-          "why_picked": "CursorBench 4.0/WANDR/AutomationBench 三项第一，成本低于次优 2 倍",
-          "so_what": "如果你在做多 agent 编排：Carbon 的 /swarm 把「深推理模型做架构+审计、快模型并行执行+对抗验证」写成官方模板，可直接照抄角色分工；评测优先看 CursorBench/Zapier AutomationBench 这类真实工作流榜单。"
-        },
-        {
-          "title": "Meta 发布 Muse Ember 轻量 agent 模型",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://research.meta.ai/blog/muse-ember",
-          "why_picked": "$0.10/$0.50，Artificial Analysis Pareto 前沿",
-          "so_what": "如果你在做 agent 路由或长流程工具调用：Ember 在 ≤200k prompt 档最便宜，超过 200k 涨到 $0.30/$1.50，应按上下文长度做动态路由。"
-        },
-        {
-          "title": "Claude Fable 5.2 发布（$8/$40 per M）",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
-          "why_picked": "同日第三款模型，定位长程重推理",
-          "so_what": "如果你在做成本敏感管线：重推理步骤（规划、debug、审计）留给 Fable 5.2，执行层换 Ember/Luna，按任务档位拆分压 per-task cost。"
-        },
-        {
-          "title": "Anthropic：声明代码归属可让模型主动重构",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/10/prompting-claude-fable-52/",
-          "why_picked": "合并重复代码成功率 <10% → ~50%",
-          "so_what": "如果你在做 coding agent 的 system prompt：加一句「This codebase is yours…」显著提升重构意愿，建议做成可开关的 prompt 变量。"
-        },
-        {
-          "title": "REMORY：1.9B 记忆模块挂在 compaction 摘要后",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/fudan-generative-vision/Remory",
-          "why_picked": "ASI-Bench 29.33，超 K2.7/V4-Pro 公开分",
-          "so_what": "如果你在做长会话 agent 的上下文压缩：REMORY 只在 compaction 后追加软记忆 token、基模冻结，可替代自研 summarizer。"
-        },
-        {
-          "title": "OpenAI 上线 Businesses in ChatGPT",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-businesses-chatgpt",
-          "why_picked": "商家侧数据进 ChatGPT 入口",
-          "so_what": "如果你在做面向商家的 agent 应用：商家数据可能成为新工具调用面，评估是否同步业务数据到该入口。"
-        },
-        {
-          "title": "OpenAI Q3 营收 100 亿美元",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8xxIMLaSLyw",
-          "why_picked": "单季营收里程碑",
-          "so_what": "如果你在做模型选型与长期依赖规划：价格战与配额政策会继续松动，保持 provider 抽象层。"
-        },
-        {
-          "title": "AWS：LangGraph + AgentCore Web Search 依赖巡检 agent",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/build-a-daily-dependency-watcher-with-langgraph-and-amazon-bedrock-agentcore-web-search/",
-          "why_picked": "官方参考实现，带签名引用",
-          "so_what": "如果你在做联网检索 agent：AgentCore Web Search 用现有 AWS 凭证签名返回带引用结果，可替代自建搜索 provider。"
-        },
-        {
-          "title": "meta/astryx 开源 agent-ready 设计系统",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/meta/astryx",
-          "why_picked": "单日 +3,108 star",
-          "so_what": "如果你在做 Agent UI：astryx 可作为生成式 UI 的组件底座。"
-        },
-        {
-          "title": "homeassistant-ai/ha-mcp",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/homeassistant-ai/ha-mcp",
-          "why_picked": "MCP 落地家用 IoT 控制面",
-          "so_what": "如果你在做 MCP server 设计：可参考其设备库到工具集与权限边界的抽象。"
         }
       ]
     }
