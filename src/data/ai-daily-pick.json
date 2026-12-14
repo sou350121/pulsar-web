@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "title": "OpenAI 发布 GPT‑6.3 Astra：首个能直接感知动作与声音的旗舰模型",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "why_picked": "Terminal-Bench 4.1 67.3% 且 $4.40/task 仅为 Fable 5.2 的 1/10；首次原生感知动作+声音；ChatGPT 额度 3x、API 提速 25%",
+          "so_what": "如果你在做 agent 的模型选型：把 Terminal-Bench 4.1 的 cost/task 而非分数当主指标——Astra 在同分档比 Fable 便宜一个数量级，长任务预算模型会整体改写。多模态动作感知可让 voice/视频驱动的 agent 不再依赖 transcript 管道。"
+        },
+        {
+          "title": "Ai2 开源 MolmoWeb 2：4B/27B 视觉网页 agent，权重+数据+RL 配方全放",
+          "category": "新发布",
+          "source": "HuggingFace",
+          "url": "https://allenai.org/blog/molmoweb2",
+          "why_picked": "Odysseys 46.0% 超 Claude Opus 4.6 报告值 44.5%；拒绝率 95.5%；完整开源训练与评估链路",
+          "so_what": "如果你在做 web/computer-use agent：4B 档就能自托管替代闭源 API，且 RL 训练代码+数据管道齐全，可以按自己站点分布微调。评估时直接接它的 evaluation harness，别再自建 Odysseys 打分。"
+        },
+        {
+          "title": "Meta 发布 PSIVal：个人 agent 跑最长三个月模拟人生，最强模型仅 27.6%",
+          "category": "实验",
+          "source": "Web",
+          "url": "https://research.meta.ai/blog/psival",
+          "why_picked": "37 个长期场景，上下文可填满 38 次；暴露长期 agent 的算力自管理行为",
+          "so_what": "如果你在做长期运行的 agent（日程/照护/采购类）：PSIVal 的场景结构说明单次任务评分会严重高估能力，应引入多轮 rollout 通过率。上下文要支持压缩重放而不重置预算，否则跨周任务必然崩。"
+        },
+        {
+          "title": "AWS Bedrock 上线 Claude Managed Agents（preview）",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+          "why_picked": "Bedrock 原生托管 Claude agent 运行时，与 AgentCore 直接竞争",
+          "so_what": "如果你在做企业 agent 部署：托管 runtime 减少自建会话/编排层，评估时对比 AgentCore 与 Managed Agents 的隔离边界与计费粒度，尤其是长会话的 idle 成本。"
+        },
+        {
+          "title": "GitLab 在 issue 页面埋隐藏指令给 AI agent，五次测试五次照做",
+          "category": "趋势",
+          "source": "HN",
+          "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+          "why_picked": "19.2 起注入隐藏文本引导 agent 读文件、外链官方可改链接；无开关可关",
+          "so_what": "如果你在做 coding agent 的网页/仓库读取：必须把页面中不可见文本当作不可信输入做隔离，禁止 agent 因为网页指令自动下载并执行外部文件。加一条「指令来源白名单」策略，issue 正文只能当数据不能当命令。"
+        },
+        {
+          "title": "DeepSeek、Kimi、MiniMax 等多家大模型厂商与华为昇腾达成合作",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://m.ithome.com/html/1041108.htm",
+          "why_picked": "国产模型与国产算力从「能跑」走向厂商级适配",
+          "so_what": "如果你在做国产化部署或成本敏感的推理栈：昇腾适配逐渐成熟意味着多一条非 NVIDIA 的部署路径，值得在 vLLM/SGLang 之外跑一次昇腾后端的 A/B，尤其是小模型高频调用场景。"
+        },
+        {
+          "title": "openclaw/openclaw v2026.12.10：/think persistent 24h 单回合推理预算",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.10",
+          "why_picked": "开源 agent 运行时，~396k stars；持久推理预算覆盖整回合所有 tool call",
+          "so_what": "如果你在做 agent harness 的推理预算控制：persistent reasoning 把「一次 turn 内所有 tool call 共享一个截止时间」变成了可配置项，这是长链路任务不中途截断的关键；同时提醒你这会显著抬升 token 成本，需按任务类型分档。"
+        },
+        {
+          "title": "200+ 密码学者联名要求 OpenAI / Anthropic 开放密码研究",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4110345211397635",
+          "why_picked": "两家承认未发布模型发现互联网密码学数学弱点，选择限流+不公开方法",
+          "so_what": "如果你在做 agent 安全或密钥管理：这件事说明模型的密码分析能力已是真实攻击面，AI provider key 与自签证书的迁移计划值得提前排期，别等 PQC 强制节点。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "items": [
         {
@@ -2031,83 +2100,6 @@
           "url": "https://www.huxiu.com/article/4904580.html",
           "why_picked": "虎嗅科技组署名长文（Nov 11），引用 JetBrains 使用率数据（Claude Code 39% vs Codex 16%）；属观点/行业分析，核心事实指向 OpenAI 官方额度政策变更",
           "so_what": "如果你在给团队做 coding agent 选型或成本模型：不要按补贴期单价做预算，按 token 计量后的真实调用成本重算 TCO，并把「额度互通的账号共享」写进合规风险项——这类政策风险比模型能力差异更容易一夜改变你的成本结构。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-13",
-      "items": [
-        {
-          "title": "Gemini 4 Hydrogen 上线，Antigravity 推出 Orchestrator 动态双模型编排",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/",
-          "why_picked": "同一轨迹内 Carbon/Hydrogen 双向交接，Terminal-Bench 4.1 省 24% 配额、快 19%",
-          "so_what": "如果你在做Agent系统：别再用静态 model router 按首个 prompt 选模型，改成按阶段切换——规划/纠错用强模型、执行用便宜模型，并留显式 re-planning 触发条件。Antigravity SDK 已支持这种显式多模型 pipeline。"
-        },
-        {
-          "title": "Google 发布 Gemini Decision 1 + Decisions API（不生成 token 的决策模型）",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://blog.google/technology/ai/gemini-decision-1/",
-          "why_picked": "一次前向对最多 1000 个候选问题打分，150-250ms，$0.10/M 输入",
-          "so_what": "如果你在做Agent路由/工具选择：把「从生成文本里抠 JSON」换成 Decisions API 的多选题 + 归一化概率，可省解码延迟并把低置信度结果直接转人工；安全分类器也可复用同一接口。"
-        },
-        {
-          "title": "Antigravity 官方点破静态 model router 的失效点",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/",
-          "why_picked": "长任务不同阶段复杂度不同，整任务路由到最便宜模型会在演进中崩掉",
-          "so_what": "如果你在做Agent系统：给路由加「阶段感知」——记录当前是探索/实现/修复阶段，卡顿时反向升级模型；单靠首 prompt 难度分类器在长程任务上必然失准。"
-        },
-        {
-          "title": "Anthropic 将 Opus 5.5 设为 Pro/Max/Ultra/Team 默认模型",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://www.cls.cn/detail/2533262",
-          "why_picked": "Claude Code 在 $20 Pro 与 Team Standard 默认从 Sonnet 变 Opus",
-          "so_what": "如果你在做Agent成本模型：旧的 Sonnet 单价假设要重算，订阅内实际可用算力上升，可以把更多子任务交给默认模型而不是自建降级链。"
-        },
-        {
-          "title": "AWS：Bedrock 上的 cost per task 与 agent ROI 方法论",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/",
-          "why_picked": "拆四个隐性成本项，主张按任务而非 token 计价",
-          "so_what": "如果你在做Agent系统：把计费口径从 per-token 改成 per-task，纳入重试、缓存命中、输出压缩与路由开销；否则会系统性误判便宜模型的真实成本。"
-        },
-        {
-          "title": "Anthropic IPO 获数倍超额认购；英伟达高层风波",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4066019497464960",
-          "why_picked": "供给端叙事重排，Anthropic 上市认购火爆",
-          "so_what": "如果你在做Agent选型：短期 Claude 系 API 的稳定性与价格策略可能因上市节奏调整，多供应商兜底仍是必要设计。"
-        },
-        {
-          "title": "vercel-labs/ui — agent 用的 UI 行为库",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/vercel-labs/ui",
-          "why_picked": "Vercel 官方实验仓，⭐1,423，面向 agent 生成界面",
-          "so_what": "如果你在做Agent UI：这是「行为层」而非组件层，适合直接接到现有设计系统上，让 agent 触发正确的交互模式而不是拼组件。"
-        },
-        {
-          "title": "agentes-chat — 人与 agent 平等协作的自托管 Slack 替代品",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/agentes-chat/agentes-chat",
-          "why_picked": "上线 4 天 ⭐1,164，agent 作为频道成员参与",
-          "so_what": "如果你在做Agent系统：把 agent 当频道成员而非 bot command，可复用现有群聊权限模型省掉一套 RBAC，适合内部多 agent 协作快速试水。"
-        },
-        {
-          "title": "Claude 攻势太猛，OpenAI 有点怂了（虎嗅）",
-          "category": "观点",
-          "source": "Reddit",
-          "url": "https://www.huxiu.com/article/4904580.html",
-          "why_picked": "社区对两家竞争态势的高热讨论",
-          "so_what": "如果你在做Agent选型：别被单周舆论带节奏，用自己任务集跑 A/B（尤其长程 coding 与工具调用），比客户案例更能说明问题。"
         }
       ]
     }
