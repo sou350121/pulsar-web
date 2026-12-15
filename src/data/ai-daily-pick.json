@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "title": "OpenAI 发布 Skydive：ChatGPT 桌面端语音+屏幕操控你的 Mac，computer use 提速 10×+",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://openai.com/index/meet-skydive/",
+          "why_picked": "computer use 从「聊天框里下单」变成常驻的桌面遥控器：看着屏幕实时 click/type，可中途打断改方向，还能在屏幕上画标注",
+          "so_what": "如果你在做 computer use agent：Skydive 说明速度与可打断性（用户随时插话、语音/文字切换）已经是一等公民体验，别再只拼成功率。建议给你的 agent 加屏幕 overlay 反馈（它现在做什么、要点哪里）+ ESC 双按即时停机，并把「边描述边开干」做成流式而非等完整指令。"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash-1214 发布：并行工具调用、长程 CUA，权重开源",
+          "category": "新发布",
+          "source": "HuggingFace",
+          "url": "https://api-docs.deepseek.com/news/news261214/",
+          "why_picked": "Web/App/API 同价上线，coding（DeepSWE v1.1）与长程（Terminal-Bench 4.1）的「效果-墙上时钟时间」帕累托前沿明显外移，开源模型在 agent 任务上追近数倍体量的对手",
+          "so_what": "如果你在做工具调用编排：这版靠并行 tool call 压缩端到端耗时，值得把同一任务在 harness 里做「串行 vs 并行」A/B 计时，不要只看分数。模型在 HF 开源（deepseek-ai/DeepSeek-V4.1-Flash-1214），自建 harness 可直接换权重本地复现 CUA 轨迹。"
+        },
+        {
+          "title": "Claude Code 2.1.347：MCP 长任务、MCP 服务器下发 Skills，三条 breaking 改动",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://code.claude.com/docs/en/changelog",
+          "why_picked": "MCP tasks（长跑工具调用）进入 subagent 与桌面端；skills 可由 MCP server 直接下发；Bash 允许规则不再覆盖 xargs 调用、CLAUDE_CONFIG_DIR 行为变更",
+          "so_what": "如果你在做 agent 权限控制：三件事立刻要改——(1) Bash(rm *) 类 allow 规则现在漏掉 xargs rm，必须补策略或改 ask；(2) CI 里若设了 CLAUDE_CONFIG_DIR，~/.claude 指令不再加载，需显式 @~/.claude/CLAUDE.md；(3) 长跑 tool call 可用 MCP tasks，否则用 CLAUDE_CODE_DISABLE_MCP_TASKS=1 关掉。"
+        },
+        {
+          "title": "Anthropic 为 TeraWulf 52.5 亿美元数据中心融资承担超额利息",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8yrlN4MS8ox",
+          "why_picked": "首个已知的「AI 算力客户替数据中心房东分担借贷成本」案例：TeraWulf 垃圾债收益率封顶约 8.6%，超出部分 Anthropic 兜底",
+          "so_what": "如果你在做 agent 成本预算：算力融资成本已经外溢到模型厂商的资产负债表，推理单价的长周期下行假设要打折。做多年度 agent 容量规划时，把「单价降幅」敏感性分析保留一个保守情景，别把下一年的降本全押在模型价格上。"
+        },
+        {
+          "title": "OpenAI 据悉计划最早 2027 年初 IPO（36氪 8点1氪）",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4111312497690112",
+          "why_picked": "与算力融资同一天的信号：一级市场开始为 AI 的资本开支重新定价",
+          "so_what": "如果你在做 agent 采购与供应商选择：把「单一模型供应商 lock-in」当成财务风险来治理——API 网关层做多模型路由、prompt/工具 schema 做可移植，才能在供应商定价变化时低成本切换。"
+        },
+        {
+          "title": "mksglu/context-mode  ⭐1,527 today / 40.3k total · JavaScript",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/mksglu/context-mode",
+          "why_picked": "把工具输出挡在 coding agent 上下文窗口外：本地 sandbox + SQLite FTS5 检索，宣称上下文字节少 99%，适配 Claude Code / Codex / Gemini CLI / Copilot CLI 等十余个 harness",
+          "so_what": "如果你在做 RAG/工具调用管线：这条是「先检索再进上下文」的极端做法，可作为你工具输出裁剪的对照组——把大段 tool 输出落 SQLite FTS5、只回检索片段，测一下 token 与任务成功率的同时变化。注意它要装到多个 harness，安全评估里要确认 sandbox 边界。"
+        },
+        {
+          "title": "heygen-com/hyperframes  ⭐1,514 today / 104k total · TypeScript",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "why_picked": "开源 AI 视频编辑器：写 HTML 就能渲染 MP4，用 Claude Code / Codex 直接改自己的素材；v0.10.44（12-14）加了 community skills 按需安装",
+          "so_what": "如果你在做 agent 的产物渲染：HyperFrames 把「agent 产 HTML → 渲染成视频」做成了可脚本化管线，可以作为 skills/artifact 的交付层，比让 agent 直接调剪辑软件 API 更稳。值得抽它的 render 入口接到你自己的 skill 里。"
+        },
+        {
+          "title": "NousResearch/hermes-agent v1.0.4：146 个 PR 打包，桌面端+CLI+Cloud 同步",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4",
+          "why_picked": "480 个非合并提交、1,353 个文件改动打包成一个 patch 版本；新增 Responses API 的 compaction_trigger 手动 /compress、配置写跨进程锁与 CAS",
+          "so_what": "如果你在做长跑 agent 的上下文管理：看它的 compaction_trigger 思路——把「何时压缩上下文」做成 API 可触发而非模型自己决定，并用跨进程锁 + compare-and-set 保护配置写入，这两点直接可抄进你自己的 runtime。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "items": [
         {
@@ -2031,75 +2100,6 @@
           "url": "https://simonwillison.net/2026/Nov/11/anthropic-ipo-roadshow/",
           "why_picked": "与同周「Claude 攻势猛、OpenAI 收缩」形成对照，定价与算力策略直接影响选型成本",
           "so_what": "如果你在做季度模型选型：把 Claude 与 OpenAI 的价格弹性风险写进成本模型，避免把单 provider 写死在 agent 核心链路，保留一层可切换的 gateway。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-14",
-      "items": [
-        {
-          "title": "Gemini 4 Hydrogen 发布：轻量档 AA 指数反超 Carbon/Argon，1M 上下文 $1.5/$7.5 每百万 token",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://deepmind.google/blog/introducing-gemini-4-hydrogen/",
-          "why_picked": "一手 DeepMind 官方博客（Nov 12，updated Nov 13）；正式基础模型发布，默认 high 思考 51 分超 Argon 50，xhigh 54",
-          "so_what": "如果你在做 agent 系统的模型路由：不要再按「旗舰=推理/小模型=闲聊」的旧假设分工，先把高频执行槽（写代码、跑测试、校验 diff）切到 Hydrogen，把长链路架构判断留给 Carbon/Argon；同时把 1M 上下文的输入成本假设改成 $1.5/1M 才能算对预算。"
-        },
-        {
-          "title": "OpenAI 上线 ChatGPT Wallet：agent 可代付，但每笔交易需生物识别确认",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-chatgpt-wallet",
-          "why_picked": "OpenAI 官方公告（Nov 13）+ Reuters 交叉验证；含 Visa/Mastercard/Amex 合作与 payment token 机制",
-          "so_what": "如果你在做 agent 权限控制或 tool calling 的支付类工具：别再自己存卡号，改用网络侧 payment token + 每笔人工确认（Face ID/指纹）的模式设计 HITL 闸门，并把「金额上限/品类/时间窗」做成可委派参数——这是 OpenAI 给出的最小可行授权模型。"
-        },
-        {
-          "title": "llama.cpp 与 ggml 同时发布 v1.0.0：API/ABI 破坏性改动今后走 major bump",
-          "category": "新发布",
-          "source": "HuggingFace",
-          "url": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
-          "why_picked": "ggml-org 官方博客（Nov 13）；3.5 年首次 1.0，明确语义化版本规则，直接影响所有本地推理下游",
-          "so_what": "如果你在做本地推理或私有化 agent 部署：现在可以按 libllama/libggml 的 1.x 契约锁版本升级，别再用 pin commit 的方式跟上游；把 quantization 与 backend 兼容矩阵纳入 CI，major bump 到来时才不会被 ABI 打穿。"
-        },
-        {
-          "title": "DeepMind AlphaProof Code：多 LLM agent 四周形式化验证 Signal 协议真实代码",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://deepmind.google/blog/introducing-alphaproof-code/",
-          "why_picked": "DeepMind 官方博客（Nov 10/11）；首个被形式化验证的广泛部署加密协议实现，含回插漏洞的反向验证",
-          "so_what": "如果你在做 agent 系统的可信性设计：这是「多 agent 分工 + 机器校验器裁决」的范本——生成归 agent，判断归 Lean 这类确定性检查器，人类只复核 1% 高风险区域；把它套到你的代码审查/迁移流水线，比纯 LLM 评审多一层不可篡改的通过条件。"
-        },
-        {
-          "title": "Claude Meetings 内测：Claude 作为可见参会者进视频会议，边开会边写文档/白板",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://claude.com/resources/articles/claude-meetings",
-          "why_picked": "Anthropic 官方产品页（Nov 13，HN 同日热帖）；agent 从「异步助手」进入实时会话场景",
-          "so_what": "如果你在做 agent 的工具调用与权限模型：这条给了「会议上下文 + 按需授权调用已连接工具」的具体交互范式——默认只读输出、调用前要用户批准；设计你的 agent 时把「提议→授权→执行」拆成三步，而不是一次性下发全部凭据。"
-        },
-        {
-          "title": "a16z 提出 B2A 经济：Agent 成为互联网主要用户，Shopify 来自 AI 的订单同比近 13 倍",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4066736981316486",
-          "why_picked": "a16z 原文《Welcome to the B2A Economy》经智东西/36氪转述（Nov 13）并给出可核验数据点；方向判断具备一手出处",
-          "so_what": "如果你在做 agent 产品的分发或埋点：把「可被 agent 发现并调用」当成新渠道，补 machine-readable 的定价/能力清单与幂等调用接口；同时区分人类与 agent 流量做归因，否则你的转化数据会被 agent 采买整段污染。"
-        },
-        {
-          "title": "腾讯混元 Hy Realtime：实时语音模型新增 Agentic 工具调用与唱歌能力",
-          "category": "实验",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8y2NUw9E4zK",
-          "why_picked": "腾讯混元官方发布，Readhub 收录（Nov 14，1 小时前）；已在元宝语音通话/腾讯客服上线，属于产品化而非论文",
-          "so_what": "如果你在做语音 agent 或客服自动化：把「实时语音」从 TTS 管道升级为带工具调用的全双工会话，重点测三件事——不完整输入的意图补全、自主决定是否联网搜索的触发阈值、以及工具调用延迟对打断（barge-in）体验的影响。"
-        },
-        {
-          "title": "虎嗅复盘 Codex 收缩：Tibo 淡出、额度重置补贴终结、11 月起封禁共享号",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.huxiu.com/article/4904580.html",
-          "why_picked": "虎嗅科技组署名长文（Nov 11），引用 JetBrains 使用率数据（Claude Code 39% vs Codex 16%）；属观点/行业分析，核心事实指向 OpenAI 官方额度政策变更",
-          "so_what": "如果你在给团队做 coding agent 选型或成本模型：不要按补贴期单价做预算，按 token 计量后的真实调用成本重算 TCO，并把「额度互通的账号共享」写进合规风险项——这类政策风险比模型能力差异更容易一夜改变你的成本结构。"
         }
       ]
     }
