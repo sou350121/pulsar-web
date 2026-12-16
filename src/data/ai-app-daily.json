@@ -1,132 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-15",
-      "config_version": 23,
-      "items": [
-        {
-          "title": "Claude Managed Agents 自托管私测：harness / 沙箱 / 凭证 / session 全进自家机房",
-          "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
-          "source": "claude.com",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "Anthropic",
-          "labels": [
-            "agent-runtime",
-            "self-hosted",
-            "security"
-          ],
-          "direction_note_prefix": "",
-          "why": "agent 控制面可整体落地本地，模型走自选网关；企业准入的最大阻塞点被拆掉"
-        },
-        {
-          "title": "Bedrock AgentCore 新一代 runtime 默认启用：会话从快照恢复，2 秒内启动",
-          "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/new-agentcore-runtime-default/",
-          "source": "aws.amazon.com",
-          "category": "基础设施",
-          "importance": "strategic",
-          "developer": "AWS",
-          "labels": [
-            "agent-runtime",
-            "sandbox",
-            "infra"
-          ],
-          "direction_note_prefix": "",
-          "why": "2GB 镜像启动 29.7s→<2s、空闲缩零后账单内存降 68%，长跑 agent 的单位成本模型改写"
-        },
-        {
-          "title": "OpenCode v2.3.0：子 agent 默认后台化，父会话不阻塞、空闲即回报",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.3.0",
-          "source": "github.com",
-          "category": "Agent 框架",
-          "importance": "actionable",
-          "developer": "anomalyco",
-          "labels": [
-            "coding-agent",
-            "multi-agent",
-            "tui"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "多 agent 从「等结果」变「并发排队回报」，开源 coding agent 的编排范式跟进"
-        },
-        {
-          "title": "llama.cpp / ggml 双发 v1.0.0：删 35 个废弃 API，llama-server 修 SSRF/CORS/MCP 工具取消",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0",
-          "source": "github.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "ggml-org",
-          "labels": [
-            "inference",
-            "self-hosted",
-            "security"
-          ],
-          "direction_note_prefix": "",
-          "why": "MCP 工具取消与 DNS rebinding 防护进 server，本地推理开始有稳定 ABI 与安全基线"
-        },
-        {
-          "title": "Alibaba 开源 open-code-review：规则层打底、LLM agent 只处理需上下文的判断",
-          "url": "https://github.com/alibaba/open-code-review",
-          "source": "github.com",
-          "category": "垂直应用",
-          "importance": "actionable",
-          "developer": "alibaba",
-          "labels": [
-            "code-review",
-            "agent",
-            "evals"
-          ],
-          "direction_note_prefix": "",
-          "why": "把「哪些判断该写成规则、哪些才调模型」显式拆开，反 LLM-only 审查路线"
-        },
-        {
-          "title": "openai/codex-security 独立成 CLI + TS SDK：扫描→验证→出补丁，接 Linear/Jira/GitHub",
-          "url": "https://github.com/openai/codex-security",
-          "source": "github.com",
-          "category": "API 包装器",
-          "importance": "actionable",
-          "developer": "openai",
-          "labels": [
-            "security",
-            "ci",
-            "sdk"
-          ],
-          "direction_note_prefix": "",
-          "why": "安全 agent 从聊天功能变成流水线产品，可导出 SARIF/JSON 进 CI 与工单系统"
-        },
-        {
-          "title": "MiniMax-H3-Image 开源：33.1B 单流 DiT，约 1600 万像素生成与编辑，权重已上 Hugging Face",
-          "url": "https://github.com/MiniMax-AI/MiniMax-H3-Image",
-          "source": "github.com",
-          "category": "模型发布",
-          "importance": "read-only",
-          "developer": "MiniMax-AI",
-          "labels": [
-            "open-weights",
-            "image-model",
-            "vllm"
-          ],
-          "direction_note_prefix": "",
-          "why": "官方宣传 0.87s 对应 2048² 画布，16MP 实为 3.84s；做本地图像 agent 前先看这条"
-        },
-        {
-          "title": "GitHub gh-aw v1.2.3：默认改为成本型模型路由，安全输出 job 与只读 agent job 彻底分离",
-          "url": "https://github.com/github/gh-aw/releases/tag/v1.2.3",
-          "source": "github.com",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "github",
-          "labels": [
-            "ci",
-            "agent",
-            "security"
-          ],
-          "direction_note_prefix": "",
-          "why": "「给 agent 写权限但不给整把 token」的参考实现；默认路由变更会悄悄改成本"
-        }
-      ]
-    },
-    {
       "date": "2026-11-16",
       "config_version": 24,
       "items": [
@@ -3283,6 +3157,117 @@
           ],
           "direction_note_prefix": "[evaluation]",
           "why": "官方定调「人类理解力」为治理目标，模型需可解释其答案，影响未来评测标准"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "config_version": 28,
+      "items": [
+        {
+          "title": "Gemini Decision 2：判定模型登顶 Artificial Analysis Decision Index，$0.10/1M 输入、0 输出成本",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "source": "Google DeepMind Blog",
+          "category": "模型发布",
+          "importance": "strategic",
+          "developer": "Google DeepMind",
+          "labels": [
+            "decision-model",
+            "routing",
+            "multimodal"
+          ],
+          "direction_note_prefix": "",
+          "why": "判定模型不进生成环节：毫秒级打分，可直接做 agent 路由与工具选择"
+        },
+        {
+          "title": "Bedrock AgentCore Policy 接入 Guardrails：自然语言写策略，编译成 Dogwood 运行时拦截工具输出",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+          "source": "AWS ML Blog",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "AWS",
+          "labels": [
+            "guardrails",
+            "policy",
+            "agentcore"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "护栏从模型调用层下沉到运行时，可中断流式输出、扣留或脱敏工具返回"
+        },
+        {
+          "title": "SageMaker AI optimizer 生成式 AI 在线监控：每 5 分钟抽样打分，LLM judge 或 Lambda 自评",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "source": "AWS ML Blog",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "AWS",
+          "labels": [
+            "evals",
+            "observability",
+            "llm-judge"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "生产流量逐条 trace 打分写 CloudWatch，HTTP 200 不再等于质量正常"
+        },
+        {
+          "title": "OpenAI 发布 Dynamic Weird Machine Programming：推理模型在实测目标上现场改 payload，NGINX HTTP/2 每次拿到代码执行",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "source": "OpenAI",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "OpenAI",
+          "labels": [
+            "security",
+            "agent-security",
+            "exploit"
+          ],
+          "direction_note_prefix": "",
+          "why": "“难被利用”的漏洞假设失效；agent 读堆内存后动态适配攻击路径"
+        },
+        {
+          "title": "OpenAI：agentic 产品已占企业输出 token 的 76%，前沿与普通公司差距 4.9×→8.1×",
+          "url": "https://openai.com/index/enterprise-ai-in-2027",
+          "source": "OpenAI",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "OpenAI",
+          "labels": [
+            "enterprise",
+            "adoption",
+            "agents"
+          ],
+          "direction_note_prefix": "",
+          "why": "企业差距加速分化：agent 用量从 3% 涨到 76%，半年翻倍"
+        },
+        {
+          "title": "Meesho 用 Codex SDK 搭 mReview：多个 agent 分工查 bug/安全/跨服务影响，低风险 PR 直接放行",
+          "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+          "source": "OpenAI Customer Stories",
+          "category": "垂直应用",
+          "importance": "actionable",
+          "developer": "Meesho",
+          "labels": [
+            "code-review",
+            "codex-sdk",
+            "agents"
+          ],
+          "direction_note_prefix": "",
+          "why": "可复制的 coding agent 落地：读上下文而非 diff，用评论采纳率验收"
+        },
+        {
+          "title": "NVIDIA Kumo-Labs TLP：把表格基础模型当编码器接进 LLM，列的文本描述就能替代示例行",
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "source": "Hugging Face Blog",
+          "category": "模型发布",
+          "importance": "read-only",
+          "developer": "NVIDIA",
+          "labels": [
+            "tabular",
+            "llm",
+            "in-context"
+          ],
+          "direction_note_prefix": "",
+          "why": "非结构化描述 + 表格混排终于有了可用的预测接口"
         }
       ]
     }

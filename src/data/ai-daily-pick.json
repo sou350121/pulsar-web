@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "title": "Gemini Agent 面向个人免费开放：美国/韩国/加拿大/澳洲首发，Gemini Live 70+ 语言同步上 agent 能力",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://blog.google/intl/ko-kr/company-news/technology/new-gemini-agent-kr/",
+          "why_picked": "Google 官方博客 12-14 发布：把「一个连续对话 + 后台任务 + 主动提醒」的个人 agent 免费推给 C 端，正面硬刚 OpenAI Skydive。",
+          "so_what": "如果你在做个人助理类 agent：Google 把「单一长对话 + 后台任务 + 主动推送」做成免费默认形态，靠一次性聊天窗口的产品逻辑要重新设计——重点转向后台任务队列、主动触发条件和跨会话记忆。"
+        },
+        {
+          "title": "Claude Code 上线语音对话（beta）+ MCP 事件订阅（beta）",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+          "why_picked": "官方 changelog 12-15：语音可在 web/桌面端操控云端和本地会话（Pro/Max/Ultra/Team beta）；MCP 事件订阅让 Claude 响应服务器事件（如 build 完成）。",
+          "so_what": "如果你在做 coding agent 编排：MCP 事件订阅（CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1，v2.1.345+）把「轮询等工具返回」换成事件驱动，长任务可以挂起等待 build/CI/webhook 事件再续跑，省 token 又降延迟——值得把现有 polling 循环改掉。"
+        },
+        {
+          "title": "OpenAI 发布 Dynamic Weird Machine Programming：推理模型现场读堆内存动态改 payload",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "why_picked": "OpenAI 官方 12-15：Aardvark/Codex Security 路线下，模型不再只写一次性 exploit，而是针对实测目标动态适配攻击路径，「难被利用」的漏洞假设失效。",
+          "so_what": "如果你在做 agent 沙箱与权限控制：模型已具备「看到失败就现场改写 payload」的 agentic 攻击能力，靠「漏洞难利用」做安全边界的假设不再成立，必须按运行时可达性做最小权限 + 出网白名单。"
+        },
+        {
+          "title": "AWS：用 Bedrock AgentCore 搭 human-in-the-loop 多 agent 工作流（亚马逊 FinTech 开银行账户实战）",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+          "why_picked": "12-15 AWS 官方博客：一个开户请求要 20+ 文档、5+ 审批方，靠 AgentCore 编排多 agent + 人工审批节点跑通合规流程。",
+          "so_what": "如果你在做业务流程 agent：这篇给出「agent 起草 → 人工审批 → agent 跟进」的状态机模板，可直接对照 LangGraph interrupt / Temporal signal 实现审批节点，别自己造审批持久化。"
+        },
+        {
+          "title": "OpenAI：agentic 产品已占企业输出 token 的 76%，前沿与普通公司差距 4.9×→8.1×",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://openai.com/index/enterprise-ai-in-2027",
+          "why_picked": "OpenAI 官方 12-15 数据：企业 agent 用量从 3% 涨到 76%，半年内头部与普通公司差距几乎翻倍。",
+          "so_what": "如果你在评估团队的 agent 投入：这不是「要不要上 agent」而是「跑多深」的问题——建议先量化自家 agent token 占比与自动化闭环率，和 76% 这个基准对齐，否则差距只会加速扩大。"
+        },
+        {
+          "title": "BitterSecurity/Decepticon  ⭐1,685 today / 16.0k total · Python",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "why_picked": "今日 GitHub Trending 第一：Autonomous Hacking Agent for Red Team，自主红队渗透 agent。",
+          "so_what": "如果你在做 agent 安全评估：红队 agent 已开源且日榜封顶，建议把它接进自己的 CI 做对抗性自测，同时给自己的 agent 加出网与文件系统隔离——别让它和红队 agent 共享可写环境。"
+        },
+        {
+          "title": "obra/superpowers  ⭐588 today / 338k total · Shell",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/obra/superpowers",
+          "why_picked": "agentic skills 框架 + 软件开发方法论，今日再上 Trending（12-15 已报 mksglu/context-mode 与 hyperframes）。",
+          "so_what": "如果你在给 coding agent 做技能库：superpowers 的「skills 目录 + 方法论」模板可以当公司内部 skill 规范的蓝本，先统一 skill 的触发条件、失败回退和验收标准再扩数量。"
+        },
+        {
+          "title": "walidboulanouar/freefall  ⭐6,603 total · Python（12-15 新建）",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "why_picked": "号称 OpenAI Skydive 的首个开源替代：语音 + 屏幕操控 macOS，可接任意模型。",
+          "so_what": "如果你在做 computer-use agent：Skydive 闭源、这个开源替代可接任意模型，适合当 computer-use 的本地基线做对照实验（尤其是屏幕截帧频率和动作延迟）。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "items": [
         {
@@ -2031,75 +2100,6 @@
           "url": "https://geoffstearns.com/blog/your-agent-will-pick-the-hackable-one/",
           "why_picked": "HN 讨论的核心不是合成器，而是「当 agent 替人买东西，可改造性会不会成为唯一卖点」。",
           "so_what": "如果你在做面向 agent 的产品定价：把「agent 可读、可改、可验证」当成一等产品特性，而不是文档补充。落地检查项包括机器可读规格、稳定的 API/MCP 端点、可编程配置入口——这三项缺一项，你的产品在 agent 比价里就会掉队。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-15",
-      "items": [
-        {
-          "title": "llama.cpp / ggml 同时发布 v1.0.0：稳定 API 契约",
-          "category": "新发布",
-          "source": "GitHub",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0",
-          "why_picked": "3.5 年来首个 major 版，改 ABI 就 bump major；NextN 投机解码进 llama.h，FP8 KV cache + MoE CPU 专家缓存，server 修 SSRF/CORS/DNS rebinding/MCP 取消",
-          "so_what": "如果你在做私有化部署或自建 inference gateway：现在可以按 semver pin libllama，把 35 个废弃 API 的迁移排进本季；MoE 场景先试 --moe-cache-size 配 CPU share 观察显存溢出率。"
-        },
-        {
-          "title": "OpenAI 上线 ChatGPT Wallet：agent 代付但拿不到卡号",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-chatgpt-wallet",
-          "why_picked": "与三大卡组织共建，每笔生物验证 + 支付 token 替代真实卡号，首发 dots",
-          "so_what": "如果你在做 agent 下单/付费流程：别再让 agent 持有原始支付凭证，改为「用户批准 → 换取单次 payment token」的两段式；同时检查你的风控是否会把 agent UA/IP 当机器人直接拒付。"
-        },
-        {
-          "title": "AgentCore runtime V2：快照预热把冷启动压到 2 秒",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/architecture-patterns-for-fast-session-startup-on-amazon-bedrock-agentcore-runtime/",
-          "why_picked": "启动一次 → 冻结 microVM 快照 → 每 session restore，冷启动不再随镜像体积增长",
-          "so_what": "如果你在做 serverless agent 宿主：把 init 全部搬到 app.run() 之前，重资源（大文件/CLI/浏览器）用 build hook 在快照期预热，聊天场景在用户打开窗口时预建 session。"
-        },
-        {
-          "title": "NeMo Switchyard 路由 coding agent，验收 cost per solved task",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/route-coding-agent-requests-to-the-right-model-on-amazon-bedrock-with-nvidia-nemo-switchyard/",
-          "why_picked": "按任务而非按 token 计成本，stage routing 读工具调用历史在两模型间切换",
-          "so_what": "如果你在做多模型成本优化：把评测指标从 $/1M tokens 换成「总成本 / 测试通过数」，先用 LiteLLM + Switchyard 插件做随机分流 A/B，再切 stage routing。"
-        },
-        {
-          "title": "Claude Meetings beta：Claude 作为可见参会者进入 Google Meet",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://support.claude.com/en/articles/12138966-release-notes",
-          "why_picked": "通话中实时记笔记并直接产出 doc/白板/幻灯片，Team+Enterprise 先开",
-          "so_what": "如果你在做会议/协作类 agent：这是「实时会议中产出 artifact」的现成范式，可参考其可见参与者 + 会后 artifact 的两段结构，而不是只做会后摘要。"
-        },
-        {
-          "title": "pydantic-ai v2.68.0：审批与反问回到 run 内",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.68.0",
-          "why_picked": "RequestInput 让 human-in-the-loop 成为 run 内一等公民；max_tokens 截断触发 ModelFallback 降级",
-          "so_what": "如果你在做需要人工审批的 agent：用 RequestInput 替代外部回调拼装审批流，按 answered_by 审计；把 fallback 链配在输出截断场景，避免 tool call JSON 被切坏后 silent 失败。"
-        },
-        {
-          "title": "AWS 开源 aws-emulator：本地跑云服务集成测试",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/aws/aws-emulator",
-          "why_picked": "官方 Rust 实现本地模拟器，前三周由 agent 集群写出 29,684 次 commit",
-          "so_what": "如果你在做依赖 S3/DynamoDB 的 pipeline 测试：可把集成测试切到本地 emulator，省 token 费和配额；同时留意 agent 大规模产码后的一致性风险，重点看错误路径测试。"
-        },
-        {
-          "title": "Anthropic IPO 路演启动，视频首次披露算力与商业模型",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/11/anthropic-ipo-roadshow/",
-          "why_picked": "与同周「Claude 攻势猛、OpenAI 收缩」形成对照，定价与算力策略直接影响选型成本",
-          "so_what": "如果你在做季度模型选型：把 Claude 与 OpenAI 的价格弹性风险写进成本模型，避免把单 provider 写死在 agent 核心链路，保留一层可切换的 gateway。"
         }
       ]
     }
