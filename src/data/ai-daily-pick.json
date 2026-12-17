@@ -1,6 +1,99 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-17",
+      "items": [
+        {
+          "title": "DeepSeek V4.1 Flash 1214 正式上线：agent 长任务 benchmark 大跳，API 调用与价格不变",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://api-docs.deepseek.com/updates/",
+          "why_picked": "官方 changelog 12-14：Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 0.1 11.3→46.5、OSWorld V2.1 74.9→83.3，NVIDIA+昇腾 950DT 联合训练，deepseek-flash 指向最新版。",
+          "so_what": "如果你在做 coding agent 或 computer-use agent：deepseek-flash 别名已经指向 1214 且价格不变，先复跑你的 Terminal-Bench/OSWorld 类内部任务，重点看并行 tool call 把往返轮次压下去后，端到端任务完成时间降了多少；若之前因长任务失败率高把 deepseek 排在 Sonnet 后面，这次可以重新排。"
+        },
+        {
+          "title": "FTC 与 Google 和解：Google 付 10 亿美元，学校可选退出 AI mode",
+          "category": "行业",
+          "source": "HN",
+          "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+          "why_picked": "12-16 路透；HN 553 分 / 222 评论，2026 年 AI 监管最大一笔罚款，焦点是 Gemini 在课堂的默认开启。",
+          "so_what": "如果你在做教育/面向未成年人的 agent 或 GenAI 产品：这单说明「默认开 AI、退出要用户自己找」的做法开始被罚，产品里要预置显式的 opt-out 开关与家长/学校层面的开关，并把默认值设为关闭。"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash 1214 上 Workers AI：552B MoE 多模态，激活 8B/16B，1M 上下文",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/",
+          "why_picked": "Cloudflare changelog 12-14：SWE-sweep 4.9→13.1，支持 vision、默认 high reasoning、并行 tool call，12-28 起 1017 别名自动切到 1214。",
+          "so_what": "如果你在自建推理：这个模型 prefill 激活 8B、decode 激活 16B 的设计说明它默认就为 agent 的长输入短输出做了优化，输入重、输出少的工作流（如代码仓库级检索+编辑）值得和同价位的 dense 模型对比测一次；注意默认 reasoning effort 是 high，想省钱要显式设 low 或 none。"
+        },
+        {
+          "title": "Requesty 编码基准：DeepSeek 1214 以 $0.13/任务并列第 4（87.6%），前 3 名贵 7.7–30 倍",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+          "why_picked": "129 道真实 Go 后端任务、同 harness 同机器对比：1214 解 113/129，比 1017 多 22 题，xhard +37 分，中位 22 轮 vs 26 轮。",
+          "so_what": "如果你在做 agent 成本优化：值得把「每解题成本」和「轮次」一起看——1214 每次调用写得更多但步数更少，token 花在输出而不是多轮往返上，如果你的 agent 是轮次受限或有超时预算的，可以试试把单轮输出上限放宽、轮次上限收紧。"
+        },
+        {
+          "title": "Weaviate 1.41：Namespace 共享集群隔离 + API key 过期 + Decision model 重排",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://weaviate.io/blog/weaviate-1-41-release",
+          "why_picked": "官方博客 12-15 发布：多租户隔离、key 到期、按条件是否成立而非相关性做重排、bounded rescoring 降量化检索成本。",
+          "so_what": "如果你在做 RAG 管线或多租户 agent 的记忆层：Namespace 让一个集群按团队/客户隔离且不用手动给 collection 加前缀或一租户一集群，配合 key 过期做权限回收；decision model 重排适合「满足条件才算命中」的过滤式检索，和按相似度的 rerank 是两回事。"
+        },
+        {
+          "title": "Fly.io Sprites 2.0 + datasette-agent-sandbox-sprites：给 agent 加沙箱代码执行",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+          "why_picked": "Simon Willison 12-15 实测：Datasette Agent 用临时 Sprite 跑 Python 做任意数据导入与清洗，SQL 表达不了时的通用出口。",
+          "so_what": "如果你在做有数据分析能力的 agent：把「执行代码」放在一次性沙箱里而不是主进程里 eval，是导入任意格式、清洗脏数据的唯一通用解；datasette-agent-sandbox 抽象层值得抄——后端可替换（Sprites 只是第一个）。"
+        },
+        {
+          "title": "pydantic-ai 2.82.0：DurableEngineSuite 公开，第三方持久化引擎可跑一致性套件",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.82.0",
+          "why_picked": "Release 12-16：DurableEngineSuite 公开、DynamicCapability(per_run_step=True)、run 级 user_id 归因、BackgroundTools 在 run span 下追踪。",
+          "so_what": "如果你在给 agent 接自研或第三方的持久化/断点续跑引擎：现在可以直接用它的 conformance 套件验你的引擎能力声明是否一致，不用自己攒测试；run 级 user_id 也让审计日志能落到具体终端用户。"
+        },
+        {
+          "title": "saadkamal/opensky — Skydive 开源替代，跨平台语音控桌面",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/saadkamal/opensky",
+          "why_picked": "12-14 创建，~2,900 stars；macOS/Windows/Linux，语音或文字操控桌面，可接 ChatGPT、Gemini Live，或 Ollama+Whisper 离线。",
+          "so_what": "如果你在做 computer-use agent：开源侧已经能跑本地/离线模型，适合拿它做「桌面操控」的低成本实验与评测，而不用付 Skydive 订阅；接 Ollama+Whisper 的路径也让你能在无外网环境下做隐私敏感自动化。"
+        },
+        {
+          "title": "walidboulanouar/freefall — 两日内 18.3k star 的 Skydive 开源替代",
+          "category": "趋势",
+          "source": "GitHub",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "why_picked": "12-15 创建，18,310 stars，Python；语音 + 屏幕控制。",
+          "so_what": "如果你在选 computer-use 的技术路线：两天内 freefall 18k、opensky 3k，说明桌面操控 agent 正在被开源快速商品化——现在开始把你的 UX 与评测 harness 建在可替换的后端上，别绑死某一个闭源 API。"
+        },
+        {
+          "title": "HN 热议：I don't want your goddamn Claude output（363 分 / 130 评论）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50927814",
+          "why_picked": "12-16 讨论：同事用 Claude 生成大段文字让「确认一下」，被指把验证成本转嫁给别人，引发对 agent 输出责任归属的争论。",
+          "so_what": "如果你的 agent 会把结果发给人审：生成物要带「我做了什么、依据哪条事实、你需要判断什么」的结构化摘要，而不是整段原始输出；把人工确认的负担设计成二选一或 diff，而不是「请读这三页并判断」。"
+        },
+        {
+          "title": "HN 热议：Own Your Phone Initiative（619 分 / 204 评论）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://www.ownyourphone.org/",
+          "why_picked": "12-16：银行与政务 App 拒绝非出厂系统手机，主张立法保护安装任意系统的权利。",
+          "so_what": "如果你在做手机端 agent 或移动自动化：平台与应用方正在收紧对非原厂环境、root、自定义 ROM 的检测，做 on-device agent 前先确认目标 App 的设备完整性检查策略，别把产品逻辑建在会被拒绝的假设上。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "items": [
         {
@@ -2015,91 +2108,6 @@
           "url": "https://github.com/vercel-labs/ui",
           "why_picked": "Agent + UI 方向官方行为库，5.3k star",
           "so_what": "如果你在做 agent builder 或生成式 UI：用行为而非组件描述界面，让 agent 输出在运行时自适应，减少固定 schema 的表达损失。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-16",
-      "items": [
-        {
-          "title": "李沐出任硅谷 Aimotion 联合创始人兼 CTO：把世界模型搬进商业博弈空间",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.pingwest.com/a/319556",
-          "why_picked": "顶级 AI 科学家的流向是产业周期风向标；这是「世界模型」第一次被明确定义为商业因果建模而非物理仿真，且直接服务于销售型 agent。",
-          "so_what": "如果你在做 Agent 长周期任务编排：这条给了个可迁移的建模思路——把「客户犹豫/竞品调价/政策变动」当成状态转移变量做沙盘推演，而不是让 LLM 每轮重新猜。落地动作是把长决策流程切成分支节点 + 因果先验，用离线模拟回放校验策略，再把最优路径交给 agent 执行。"
-        },
-        {
-          "title": "llama.cpp v1.0.0 与 ggml v1.0.0 同日发布：公开 C API 进入 semver 管理",
-          "category": "新发布",
-          "source": "GitHub",
-          "url": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
-          "why_picked": "3.5 年首次打 1.0，明确 MAJOR=破坏性 C API 变更，下游终于可以按版本号做兼容性判断。",
-          "so_what": "如果你在做本地推理或端侧部署：终于可以把 llama.cpp 钉进生产依赖而不用每天跟 upstream 漂移。建议现在就锁 1.0.x、把 include/ 下的头文件当契约做一层薄封装，并把升级策略写成「只接受 MINOR/PATCH，MAJOR 手动评审」。"
-        },
-        {
-          "title": "Vercel Workflow SDK 5：agent 事件日志全链路 AES-256-GCM 加密",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/blog/workflow-sdk-5",
-          "why_picked": "durable workflow 的 event log 天然存着模型上下文、工具调用结果和凭据——这是 agent 系统最被忽视的泄露面，官方给了零配置方案。",
-          "so_what": "如果你在做 Agent 状态持久化：event log 里的 step 参数和 tool 返回值是最脏的数据，别靠加密存储桶兜底。可行做法是每次 run 派生独立密钥（HKDF + deployment scope），让存储层只见密文，明文只在执行容器内解开，再给 observability 工具单独授权解密代理。"
-        },
-        {
-          "title": "Vercel AI Gateway 免费开放 Parallel Decisions",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/parallel-decisions-now-available-on-ai-gateway-for-free",
-          "why_picked": "路由与护栏判断长期被迫用「生成」来伪装「打分」，Decisions 类接口把这一层拆了出来，且免费。",
-          "so_what": "如果你在做 Agent 路由 / 护栏：把「这次该用哪个模型」「这个请求是否越界」从生成调用换成一次前向打分，延迟和成本都是数量级的差别。具体做法是先在网关层并发跑决策，仅对通过者发起生成请求，并把打分分数写入 trace 与 A/B 实验。"
-        },
-        {
-          "title": "Vercel Sandbox 冷启动 3.5s → 1.05s（首尔区域）",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/vercel-sandbox-starts-up-to-four-times-faster",
-          "why_picked": "agent 工具调用的真实延迟大头是沙箱冷启动，而不是模型首 token。",
-          "so_what": "如果你在做 Agent 工具调用沙箱：1 秒级启动让「每步一个新沙箱」从奢侈品变成默认做法，可换来的收益是爆炸半径隔离与跨任务无状态。建议把沙箱预热/区域亲和纳入调度策略，并重新测一遍多步任务的 p95。"
-        },
-        {
-          "title": "Your Agent Will Pick the Hackable One：可替换固件成为 agent 采购判据",
-          "category": "观点",
-          "source": "HN",
-          "url": "https://geoffstearns.com/blog/your-agent-will-pick-the-hackable-one/",
-          "why_picked": "一个具体案例（M-VAVE FM-1 开源 GPLv3 固件）推出一个非共识结论：AI 降低固件成本后，「可改造性」会变成硬件唯一护城河，而购买决策将由 agent 做出。",
-          "so_what": "如果你在做 Agent 电商采购 / 比价：硬件可改造性是新的结构化字段，别只存价格和规格。可行动作是把「是否有开源固件 / OTA 可替换 / 社区 MCP 支持」做成评分维度，并用 agent 去 GitHub 与论坛验证真伪，再让它生成采购理由。"
-        },
-        {
-          "title": "OpenAI 上线官方科学博客：公开 AI 辅助科研的方法与失败边界",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/index/our-new-blog-for-science",
-          "why_picked": "官方首次系统性地公开「怎么复核 AI 做科研」，并挂出 Navier–Stokes、拟黎曼假设等已有结果，战略意图明显。",
-          "so_what": "如果你在做 Agent 长链条推理验证：这套「结果 + 复核方法 + 已知局限」的三段式写法可直接照搬到你的 agent eval 报告。具体是把每步工具调用的可验证中间产物落盘，再让第二个 agent 只做核查，形成可审计轨迹。"
-        },
-        {
-          "title": "anthropics/skills 近 7 天 +5,860 stars",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/anthropics/skills",
-          "why_picked": "Agent Skills 仍是 agent harness 生态最大涨幅，且已捐给 Linux Foundation 的 AAIF，治理与供应商解绑。",
-          "so_what": "如果你在做 Agent 技能 / 工具包管理：Skills 已进入「生态标准»阶段，但社区分发意味着供应链风险。建议在 CI 里对每个引入的 skill 跑一次 NVIDIA/SkillSpector 类扫描 + 权限声明 diff，并把 skill 版本钉死到 commit。"
-        },
-        {
-          "title": "OpenJarvis 本周增速第一（13.9k → 15.6k，+12.4%）",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://ryanalberts.github.io/best-of-Agent-Harnesses/h/openjarvis/",
-          "why_picked": "在 Claude Code / Codex 这类闭源 CLI 主导的赛道里，自托管个人 agent runtime 仍能一周涨 12%，说明底盘层还没定局。",
-          "so_what": "如果你在做 Agent 运行时选型：现在有三条路——闭源 CLI、云托管 workflow、自托管 runtime。建议先用你的真实工具链跑同一个多步任务做对照，重点测「崩溃后续跑」与「沙箱隔离」两项，而不是看 benchmark 分数。"
-        },
-        {
-          "title": "M-VAVE FM-1 固件潮：设备该不该开放固件（HN 热议）",
-          "category": "趋势",
-          "source": "HN",
-          "url": "https://geoffstearns.com/blog/your-agent-will-pick-the-hackable-one/",
-          "why_picked": "HN 讨论的核心不是合成器，而是「当 agent 替人买东西，可改造性会不会成为唯一卖点」。",
-          "so_what": "如果你在做面向 agent 的产品定价：把「agent 可读、可改、可验证」当成一等产品特性，而不是文档补充。落地检查项包括机器可读规格、稳定的 API/MCP 端点、可编程配置入口——这三项缺一项，你的产品在 agent 比价里就会掉队。"
         }
       ]
     }
