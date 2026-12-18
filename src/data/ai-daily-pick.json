@@ -1,6 +1,91 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-18",
+      "items": [
+        {
+          "title": "Perplexity 开源 Hydra 1 Flash：321B MoE 多 agent 研究模型，MIT 许可，K=1→4 奖励 65.5%→80.6%",
+          "category": "新发布",
+          "source": "HuggingFace",
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+          "why_picked": "近期少见把「多 agent 协作」训进权重的开源模型：同策略 4 个 peer 经共享消息板异步协作，K 从 1 扩到 4 均值奖励 65.5%→80.6%、建模时延反而 97→69.3 分钟，并零样本泛化到 K=8/16。基座 GLM-5.3-Flash，MIT 许可，官方 harness 已同步放出。",
+          "so_what": "如果你在做 multi-agent 编排：别再把「多 agent」当 prompt 技巧。建议直接拉 MIT 权重 + 官方 harness，在你的研究/检索任务上跑 K=1/2/4/8 的成本-成功率曲线作为自研基线；即使不微调，它的 shared message board 协议也值得抄进 orchestrator。"
+        },
+        {
+          "title": "NVIDIA 开源 Nemotron 3.5 Decision + Switchyard：coding agent 模型交接点，API 花费降 44.2%",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "why_picked": "把「何时从贵模型切到便宜模型」训成一个小判定模型：Terminal-Bench 2.1 上 actor API 花费降 44.2%、解决率基本持平；DeepSWE 1.1 上 72.9% 的请求交给便宜模型却只占 15.4% 花费。做法是让 teacher LLM 标注每条轨迹的最早可交接点，再 on-policy 蒸馏。",
+          "so_what": "如果你在做长任务 coding agent 的成本控制：这给了一个比 pipeline 层粗路由更细的路子——每轮用 readiness score 决定 handoff。建议先拿开源判定模型在你自己的 SWE 任务上标数据，量出「平均多少轮后可降级」，把阈值当超参调，而不是手写 if-else。"
+        },
+        {
+          "title": "Vercel Agent Plugins 1.1：hooks.json 便携钩子跨客户端通用（Codex、Copilot、Antigravity、Grok Build、Kiro）",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+          "why_picked": "1.1 版把 hooks 打进插件：PostToolUse 等执行点可跑命令、向 agent 回传上下文，配合新加的 file.modify 等 portable tool profiles 抹平各家工具入参差异。此前 Agent Plugins 只统一了 skills + MCP 配置，现在连执行期检查也标准化了。",
+          "so_what": "如果你在维护跨 Claude Code/Codex/Copilot 的团队工程规范：这是第一次能用一份 hooks.json 覆盖 5 个客户端。建议把「改完文件必跑 linter」「提交前跑 eval」写成 PostToolUse hook 分发，别再为每个客户端维护一套 .claude/hooks 变体。"
+        },
+        {
+          "title": "火山引擎 Agent-Native Cloud：AgentKit 覆盖构建/运行/治理全流程，veStack 3.0 支持混合算力调度",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8ywfRGPPfGk",
+          "why_picked": "云厂商第一次把 agent 当第一类负载而不是「AI 应用」：AgentKit 管构建-运行-治理，veStack 3.0 做混合算力调度。国内 agent 基础设施的竞争点从「模型网关」转向「运行时 + 治理层」。",
+          "so_what": "如果你在做国内落地的 agent 平台选型：别只看 token 价格，重点对一下 AgentKit 的治理面（可观测性/权限/审计）能不能接上你现有的 Langfuse 或 pydantic-ai 链路。它的卖点是把 agent 运行时当 K8s 一样的托管原语，而不是便宜。"
+        },
+        {
+          "title": "Anthropic：Enterprise Frontier Safeguards 进 beta，基于 Claude 的产品可为客户提供零数据留存（ZDR）",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
+          "why_picked": "ZDR 从「Anthropic 直连客户」下放给「建在 Claude 上的第三方产品」，同时带自动化滥用监测。可用面覆盖 Claude Platform、AWS Bedrock、Claude on Google Cloud，Microsoft Foundry 在路上。",
+          "so_what": "如果你在做面向企业的 Claude 应用：合规清单里「数据留存」这条现在有官方路径了。建议提前读 EFS 配置文档，评估你的 prompt 与工具返回是否会进 Anthropic 存储，把 ZDR 写进 SLA 就能少一个采购阻塞。"
+        },
+        {
+          "title": "vLLM 给 Molmo 3 补上分割与无文本指向：自定义 grounding head 进推理引擎",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "why_picked": "AI2 把 grounding head 移植进 vLLM 主链路：视觉指向与 segmentation 不再要单独的模型服务，可以跟生成同引擎跑。多模态 agent 的「看-指-做」链条少一次网络跳转。",
+          "so_what": "如果你在搭多模态 agent 的推理栈：这意味「视觉定位 + 生成」可以在一个 vLLM 实例里合并部署，省掉一个独立 grounding 服务的运维与延迟。建议把 Molmo 3 的指向能力接进你的 GUI agent 动作链路当轻量选项。"
+        },
+        {
+          "title": "OpenAI Skydive 上线两天就被逆向：37 小时内冒出开源平替，freefall 两天 25.8k star",
+          "category": "行业",
+          "source": "GitHub",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "why_picked": "Skydive 12-15 才随 macOS Pro 推送（computer use 提速 10×+），12-16 社区就有了开源对标：freefall（Python，语音+屏幕，支持任意模型后端）两天冲到 25.8k star，opensky 也做了跨平台实现。闭源桌面 agent 的护城河只剩模型本身。",
+          "so_what": "如果你在做 computer-use / 桌面 agent 产品化：把 Skydive 当功能参照系，别当壁垒。建议拿 freefall 的语音-屏幕循环当免费基线去量你的延迟预算，并把「多模型后端可切换」写进架构——用户已经把不锁模型当默认预期。"
+        },
+        {
+          "title": "stardive：手机上跑的语音 iPhone 操控 agent（Swift），16 日新建已 240 star",
+          "category": "实验",
+          "source": "GitHub",
+          "url": "https://github.com/DanielOu1208/stardive",
+          "why_picked": "实时语音驱动、完全不依赖桌面端，直接在 iPhone 本机跑。computer-use 的最小硬件边界从「一台 Mac」压到「一部手机」。",
+          "so_what": "如果你在做端侧 agent：这条说明「端侧 + 语音 + 屏幕理解」三件套可以塞进手机。建议看它怎么做屏幕元素定位与动作确认（大概率走 Accessibility API 而非纯视觉），这直接决定你自己端侧 agent 的路线选型。"
+        },
+        {
+          "title": "xzx34/PaperDraw：给 Claude Code/Codex 用的论文图表绘制 harness，新建一天 617 star",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/xzx34/PaperDraw",
+          "why_picked": "把「发论文时画图」这件手工活交给 coding agent，由 agent 驱动生成论文 figure 与 table。科研工具链开始被 agent 化，这类窄而深的 harness 比通用 agent 更有信号。",
+          "so_what": "如果你在做科研/技术报告的自动化产出：这是一个可抄的模板——把「格式固定的交付物」封装成 agent harness，而不是让 agent 自由发挥。建议把你报告里的图表生成也抽成同形态 harness，固定输入输出 schema。"
+        },
+        {
+          "title": "GitHub 日榜被 agent 控制面霸榜：t3code（104k star）、mattpocock/skills（350.8k star）",
+          "category": "趋势",
+          "source": "GitHub",
+          "url": "https://github.com/mattpocock/skills",
+          "why_picked": "12-17 日榜里，agent 控制面（t3code 统一从任意电脑/手机管控 Claude Code、Codex）与工程技能包（mattpocock/skills 单日 +1,295）占掉前 20 的多个位置，纯模型类仓库反而少见。",
+          "so_what": "如果你在做 agent 工具链选型：注意力已从「模型」转到「控制面（谁管 agent）+ 技能资产（agent 会什么）」。建议优先投这两层——统一调度多 agent 的 console，以及你 .agents/skills 目录的版本管理。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "items": [
         {
@@ -2031,83 +2116,6 @@
           "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
           "why_picked": "官方合作公告，agent 进入国家级防御工作流",
           "so_what": "如果你在做企业级 agent 的安全评估：国家级防御场景会拉高审计日志、人工复核与最小权限要求，提前把 tool-call 白名单和可回滚日志做进架构，比事后补合规便宜。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-17",
-      "items": [
-        {
-          "title": "Claude Code Projects 升级为多 agent 协调者，支持线程 fork 与主动汇报",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8y6UHpB5rIK",
-          "why_picked": "主动型 Agent 落到产品交互层：协调者线程、通知规则、分享链接",
-          "so_what": "如果你在做 Agent 编排系统：把长任务拆成可 fork 的子线程 + 显式进度事件，比单线程长对话更贴近 Claude Code 的做法，可对照你的 task 状态机设计。"
-        },
-        {
-          "title": "OpenAI 免费开放前沿模型给 20 万名学术研究者（Pro 降为 Plus）",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
-          "why_picked": "一手公告 + 能力档位变化",
-          "so_what": "如果你在做研究型 agent pipeline：注意配额档位从 Pro 降到 Plus，长上下文与深度推理额度需重测，必要时用 API 或开源模型兜底关键实验。"
-        },
-        {
-          "title": "DeepSeek 应用与网页端实施限额：长对话与日额度双受限",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://m.ithome.com/html/1027597.htm",
-          "why_picked": "算力承压下免费长上下文退坡的信号",
-          "so_what": "如果你在做依赖免费长上下文的 RAG/Agent 原型：立刻加一层 quota 感知与降级（摘要压缩/切分重组），别把免费无限上下文当架构前提。"
-        },
-        {
-          "title": "OpenAI 与 TensorWave 签六年算力协议，457MW 专用容量",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8y6lm9mk5Or",
-          "why_picked": "推理侧供给结构变化",
-          "so_what": "如果你在做 inference 成本规划：头部算力被多年锁定，价格战空间受限，多 provider 路由与缓存命中率比价差更值得优化。"
-        },
-        {
-          "title": "OpenAI 实证研究：1800 名科学家如何用 ChatGPT",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://openai.com/index/science-at-the-frontier",
-          "why_picked": "一手数据，非营销文章",
-          "so_what": "如果你在做科研/分析类 agent：数据显示效率提升明显但新发现不足，赢点在文献处理与流程自动化，产品定位建议后移一步。"
-        },
-        {
-          "title": "Hy4 Flash 上架 Vercel AI Gateway，首期五折",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/hy4-flash-now-available-on-ai-gateway-for-50-off",
-          "why_picked": "新模型低成本试跑通道",
-          "so_what": "如果你在做多模型路由：用 Gateway 对同 prompt 做 A/B 与成本基准，先在边缘任务（分类、摘要、tool 选择）替换测试。"
-        },
-        {
-          "title": "工程 Agent 上下文压缩：每次工具返回后重算预算再落新窗口",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://juejin.cn/post/7706048012132352009",
-          "why_picked": "可直接抄的 harness 压缩顺序",
-          "so_what": "如果你在做 tool calling 循环：预算检查放在压缩之前、压缩时保留事实而非摘要，可降低长任务关键参数被抹掉的事故率。"
-        },
-        {
-          "title": "wangzan101/Mika — 端侧 Android AI Agent，操作 App 与网页",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/wangzan101/Mika",
-          "why_picked": "8.8k star，mobile agent 执行层",
-          "so_what": "如果你在做 UI 自动化 agent：端侧直接操作 App 比截图+VLM 更省 token，可借鉴其可访问性树/意图驱动路径设计工具接口。"
-        },
-        {
-          "title": "vercel-labs/ui — 给 agent 用的 UI 行为库",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/vercel-labs/ui",
-          "why_picked": "Agent + UI 方向官方行为库，5.3k star",
-          "so_what": "如果你在做 agent builder 或生成式 UI：用行为而非组件描述界面，让 agent 输出在运行时自适应，减少固定 schema 的表达损失。"
         }
       ]
     }

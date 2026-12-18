@@ -1,130 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-17",
-      "config_version": 24,
-      "items": [
-        {
-          "title": "Making open models work for long-horizon agentic workloads",
-          "url": "https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads",
-          "source": "Together AI Blog",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Together AI / Ollama",
-          "labels": [
-            "prefix-cache",
-            "agentic",
-            "inference"
-          ],
-          "direction_note_prefix": "",
-          "why": "agent 每轮全量重发，保住 prefix cache 决定长会话成本"
-        },
-        {
-          "title": "How we make Together AI easy for coding agents to use",
-          "url": "https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai",
-          "source": "Together AI Blog",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Together AI",
-          "labels": [
-            "evals",
-            "coding-agent",
-            "docs"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "改 docs/skills/报错文案把 agent 任务完成率 75%→97%"
-        },
-        {
-          "title": "Agents are users, so your software needs evals",
-          "url": "https://vercel.com/blog/agent-evals",
-          "source": "Vercel Blog",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Vercel",
-          "labels": [
-            "evals",
-            "agent-ui",
-            "testing"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "提出 agentic 测试金字塔：确定性/单轮/E2E 分层"
-        },
-        {
-          "title": "Build memory-aware AI agents with Agentic Retrieve on Amazon Bedrock Managed Knowledge Base",
-          "url": "https://aws.amazon.com/blogs/machine-learning/build-memory-aware-ai-agents-with-agentic-retrieve-on-amazon-bedrock-managed-knowledge-base/",
-          "source": "AWS ML Blog",
-          "category": "RAG 工具链",
-          "importance": "actionable",
-          "developer": "AWS",
-          "labels": [
-            "rag",
-            "memory",
-            "bedrock"
-          ],
-          "direction_note_prefix": "[RAG]",
-          "why": "长时记忆检索并入单次 AgenticRetrieveStream 调用"
-        },
-        {
-          "title": "Taxonomy of multi-agent design patterns, anti-patterns, and lessons from manufacturing",
-          "url": "https://aws.amazon.com/blogs/machine-learning/taxonomy-of-multi-agent-design-patterns-anti-patterns-and-lessons-from-manufacturing/",
-          "source": "AWS ML Blog",
-          "category": "Agent 框架",
-          "importance": "read-only",
-          "developer": "AWS",
-          "labels": [
-            "multi-agent",
-            "architecture"
-          ],
-          "direction_note_prefix": "",
-          "why": "多 agent 是分布式系统问题，给出何时才该上多 agent"
-        },
-        {
-          "title": "How Duco transforms financial data automation with Amazon Bedrock AgentCore",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-duco-transforms-financial-data-automation-with-amazon-bedrock-agentcore/",
-          "source": "AWS ML Blog",
-          "category": "垂直应用",
-          "importance": "read-only",
-          "developer": "Duco / AWS",
-          "labels": [
-            "agentcore",
-            "mcp",
-            "isolation"
-          ],
-          "direction_note_prefix": "",
-          "why": "一级银行案例：租户隔离 + MCP skills 架构实操心法"
-        },
-        {
-          "title": "AI Gateway now supports Private Inference",
-          "url": "https://vercel.com/changelog/ai-gateway-now-supports-private-inference",
-          "source": "Vercel Changelog",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Vercel",
-          "labels": [
-            "gateway",
-            "privacy"
-          ],
-          "direction_note_prefix": "",
-          "why": "网关层加私有推理，敏感数据不出托管链路"
-        },
-        {
-          "title": "Last year we built megakernels. This year we deleted them: The road to Together Compiler",
-          "url": "https://www.together.ai/blog/road-to-together-compiler",
-          "source": "Together AI Blog",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "Together AI",
-          "labels": [
-            "inference",
-            "kernel",
-            "compiler"
-          ],
-          "direction_note_prefix": "",
-          "why": "AI agent 重写融合 GPU kernel，B200 上超手写 28%"
-        }
-      ]
-    },
-    {
       "date": "2026-11-18",
       "config_version": 24,
       "items": [
@@ -3310,6 +3186,115 @@
           ],
           "direction_note_prefix": "",
           "why": "自主修复分级的真实落地样本：按资产固定定价，权限白名单由客户定"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "config_version": 28,
+      "items": [
+        {
+          "title": "NVIDIA Switchyard + Nemotron 3.5 Decision：给 coding agent 做「模型交接点」判定，API 开销降 44.2%",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "source": "hf-blog",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "NVIDIA",
+          "labels": [
+            "model-routing",
+            "coding-agent",
+            "cost"
+          ],
+          "direction_note_prefix": "",
+          "why": "用判定模型决定何时切便宜模型，成本降四成"
+        },
+        {
+          "title": "Vercel Workflow SDK 支持每次运行无限事件：QuickJS 运行时快照还原状态，取消 25,000 事件上限",
+          "url": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+          "source": "blog-vercel",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "Vercel",
+          "labels": [
+            "workflow",
+            "durable-execution",
+            "runtime"
+          ],
+          "direction_note_prefix": "",
+          "why": "agent 长会话不再撞事件日志天花板"
+        },
+        {
+          "title": "Vercel AI Gateway Audited ZDR 上线：路由与故障转移只走有独立零保留审计的供应商",
+          "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+          "source": "blog-vercel",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "Vercel",
+          "labels": [
+            "gateway",
+            "security",
+            "compliance"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "把数据保留承诺变成可审计的路由约束"
+        },
+        {
+          "title": "Hugging Face 绘制 AI 评估生态图谱：谁能拿到前沿模型、谁能拿到评估经费",
+          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+          "source": "hf-blog",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "Hugging Face / EvalEval",
+          "labels": [
+            "evaluation",
+            "policy"
+          ],
+          "direction_note_prefix": "",
+          "why": "第三方评估的准入与资源格局首次量化"
+        },
+        {
+          "title": "AI2 为 Molmo 3 给 vLLM 补上分割与无文本指向：自定义 grounding head 进推理引擎",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "source": "hf-blog",
+          "category": "基础设施",
+          "importance": "read-only",
+          "developer": "AllenAI",
+          "labels": [
+            "vllm",
+            "multimodal",
+            "inference"
+          ],
+          "direction_note_prefix": "[RAG]",
+          "why": "视觉指向/分割模型进推理引擎的移植实录"
+        },
+        {
+          "title": "DeepSeek 语音助手功能上线：iOS 灵动岛 / 安卓灵动胶囊接入，可切换四种音色",
+          "url": "https://m.ithome.com/html/1043783.htm",
+          "source": "tophub-ithome",
+          "category": "模型发布",
+          "importance": "read-only",
+          "developer": "DeepSeek",
+          "labels": [
+            "voice",
+            "consumer"
+          ],
+          "direction_note_prefix": "",
+          "why": "消费端语音入口补齐，暂无量产 API 说明"
+        },
+        {
+          "title": "火山引擎打造 Agent-Native Cloud：AgentKit 覆盖构建/运行/治理全流程，veStack 3.0 支持混合算力调度",
+          "url": "https://readhub.cn/topic/8ywfRGPPfGk",
+          "source": "tophub-readhub",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "火山引擎",
+          "labels": [
+            "agent-platform",
+            "cloud",
+            "governance"
+          ],
+          "direction_note_prefix": "",
+          "why": "云厂商把 agent 当第一类负载，补齐治理层"
         }
       ]
     }
