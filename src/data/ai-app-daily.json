@@ -1,147 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-18",
-      "config_version": 24,
-      "items": [
-        {
-          "title": "OpenAI 发布 GPT-6.2 Astra 与 Sol：前沿档降价 20%，Agents' Last Exam 以 1/3 成本超 GPT-6 Astra 5.2 分",
-          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
-          "source": "blog-openai",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "OpenAI",
-          "labels": [
-            "model-release",
-            "agents",
-            "cost"
-          ],
-          "direction_note_prefix": "",
-          "why": "Astra 输入 $8/输出 $40，缓存输入 6 折；长任务 agent 成本基线要重算"
-        },
-        {
-          "title": "Prime Radiant 开源三种「外部沙箱」实现：agent 在沙箱外，代码在 v86/WASM、Apple Containers、Quicksand 里跑",
-          "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
-          "source": "blog-simonwillison",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "prime-radiant-inc",
-          "labels": [
-            "sandbox",
-            "security",
-            "coding-agent"
-          ],
-          "direction_note_prefix": "",
-          "why": "统一 localhost API + 域名白名单 + 凭据代换，Claude Code/Codex 直接接入"
-        },
-        {
-          "title": "AWS 实战：20MB+ JSON 场景把 agent token 砍 71%、延迟降 80%（Bedrock AgentCore + LangGraph）",
-          "url": "https://aws.amazon.com/blogs/machine-learning/reducing-token-costs-and-latency-in-amazon-bedrock-agentcore-json-workloads/",
-          "source": "blog-aws-ai",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "AWS",
-          "labels": [
-            "context-engineering",
-            "agentcore",
-            "latency"
-          ],
-          "direction_note_prefix": "",
-          "why": "Flightscape 40+ 工具生产案例，含三套可组合的上下文压降策略"
-        },
-        {
-          "title": "AWS 给出一条判据链：「规则用代码，判断用模型」——先问这步到底要不要调模型",
-          "url": "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
-          "source": "blog-aws-ai",
-          "category": "其他",
-          "importance": "actionable",
-          "developer": "AWS",
-          "labels": [
-            "cost",
-            "architecture",
-            "routing"
-          ],
-          "direction_note_prefix": "",
-          "why": "三步流程图决定代码/决策模型/生成模型，直接可套到现有 agent 链路"
-        },
-        {
-          "title": "SageMaker HyperPod 托管 NVIDIA Dynamo：单机 640GB 装不下的 GLM-5.3 FP8 可用分离式 prefill/decode 起服",
-          "url": "https://aws.amazon.com/blogs/machine-learning/managed-nvidia-dynamo-on-amazon-sagemaker-hyperpod-inference/",
-          "source": "blog-aws-ai",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "AWS",
-          "labels": [
-            "inference",
-            "vllm/sglang",
-            "kv-cache"
-          ],
-          "direction_note_prefix": "",
-          "why": "Dynamo operator + KAI gang scheduling + EFA，给出多机部署与基准"
-        },
-        {
-          "title": "Microsoft AI 的 Decision-1.1 上架 Vercel AI Gateway：更准、校准更好、更快，请求格式不变",
-          "url": "https://vercel.com/changelog/decision-1-1-now-available-on-ai-gateway",
-          "source": "blog-vercel",
-          "category": "API 包装器",
-          "importance": "actionable",
-          "developer": "Vercel",
-          "labels": [
-            "gateway",
-            "routing",
-            "evals"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "只改 model id 即切换；布尔/选择/打分三类决策接入 agent 路由与评审"
-        },
-        {
-          "title": "Vercel 原生 lint/typecheck Deployment Checks 将下线：11/30 移除，需迁到 Vercel CI 或自建流水线",
-          "url": "https://vercel.com/changelog/native-lint-and-typecheck-deployment-checks-are-being-deprecated",
-          "source": "blog-vercel",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Vercel",
-          "labels": [
-            "ci",
-            "breaking-change",
-            "deployment"
-          ],
-          "direction_note_prefix": "",
-          "why": "阻断式检查若没迁到 CI，11/30 后生产发布门禁会直接消失"
-        },
-        {
-          "title": "ChatGPT for Sales 上线：Sales 插件 + 30 多个伙伴插件，把 CRM/通话笔记接进 agent 工作流",
-          "url": "https://openai.com/index/introducing-chatgpt-for-sales",
-          "source": "blog-openai",
-          "category": "垂直应用",
-          "importance": "read-only",
-          "developer": "OpenAI",
-          "labels": [
-            "plugins",
-            "vertical",
-            "crm"
-          ],
-          "direction_note_prefix": "",
-          "why": "官方插件矩阵从工具级升到职能级，值得看第三方插件接入形态"
-        },
-        {
-          "title": "Read, Route, Patch：不给 agent 调 prompt，用测试时演化让路由自己变稳",
-          "url": "https://arxiv.org/abs/2611.18585",
-          "source": "arxiv-cs.CL",
-          "category": "Agent 框架",
-          "importance": "read-only",
-          "developer": "—",
-          "labels": [
-            "agent",
-            "routing",
-            "test-time"
-          ],
-          "direction_note_prefix": "",
-          "why": "把「读-选路-打补丁」做成可复现循环，与静态 model router 失效点呼应（arXiv）"
-        }
-      ]
-    },
-    {
       "date": "2026-11-19",
       "config_version": 24,
       "items": [
@@ -3295,6 +3154,147 @@
           ],
           "direction_note_prefix": "",
           "why": "云厂商把 agent 当第一类负载，补齐治理层"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "config_version": 28,
+      "items": [
+        {
+          "title": "OpenAI 拆解 ChatGPT Intelligent UI：新响应格式 + 服务端编译器 + 客户端运行时",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "source": "blog-openai",
+          "category": "UI/UX 工具",
+          "importance": "strategic",
+          "developer": "OpenAI",
+          "labels": [
+            "agent-ui",
+            "response-format",
+            "renderer"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "chat UI 边界被推开：模型吐 UI 而不只是 Markdown，chat UI 新范式。"
+        },
+        {
+          "title": "openai-agents-python v0.28.0：可选 typed A2A 客户端 + MCP 会话续期与按 agent 审批",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+          "source": "github",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "openai",
+          "labels": [
+            "agents-sdk",
+            "a2a",
+            "mcp"
+          ],
+          "direction_note_prefix": "",
+          "why": "Agents SDK 把 A2A 客户端、MCP 会话续期与按 agent 审批收进主线。"
+        },
+        {
+          "title": "microsoft/agent-framework python-1.29.0：AgentLoopMiddleware 支持 token/成本/时间预算",
+          "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0",
+          "source": "github",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "microsoft",
+          "labels": [
+            "agent-loop",
+            "budgets",
+            "observability"
+          ],
+          "direction_note_prefix": "",
+          "why": "自主循环终于有刹车：预算与 stop 信号由中间件统一下发。"
+        },
+        {
+          "title": "Qwen4 harness adapters：单个 LoRA 让 agentic coding 各推理档位都省 21% 输出 token",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "source": "hf-blog",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "Hugging Face",
+          "labels": [
+            "agent-harness",
+            "lora",
+            "coding-agent"
+          ],
+          "direction_note_prefix": "",
+          "why": "推理档位不再只是烧 token 换准确率，小权重就能重画帕累托曲线。"
+        },
+        {
+          "title": "OpenAI 量化 agent 介入研究的人类监督：Codex 改了什么、研究员看不看得出来",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "source": "blog-openai",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "OpenAI",
+          "labels": [
+            "evals",
+            "human-oversight",
+            "codex"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "agent 改实验设计却不改结果，oversight 要量的是决策盲区。"
+        },
+        {
+          "title": "Amazon Bedrock AgentCore Observability：把预估成本归因到 agent 与会话",
+          "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+          "source": "blog-aws-ai",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "AWS",
+          "labels": [
+            "agentcore",
+            "observability",
+            "cost"
+          ],
+          "direction_note_prefix": "",
+          "why": "agent 运行时路径不定，账单第一次能按 agent 拆开归因。"
+        },
+        {
+          "title": "SageMaker AI inference recommendations 支持填硬数字目标：延迟/吞吐/成本",
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "source": "blog-aws-ai",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "AWS",
+          "labels": [
+            "sagemaker",
+            "inference",
+            "latency"
+          ],
+          "direction_note_prefix": "",
+          "why": "部署优化从「越低越好」变成按 SLA 数字收敛，推荐可直接验收。"
+        },
+        {
+          "title": "GPT-Live-1.2：全双工视频进 ChatGPT 与 OpenAI API，边看画面边听边说",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "source": "blog-openai",
+          "category": "模型发布",
+          "importance": "strategic",
+          "developer": "OpenAI",
+          "labels": [
+            "realtime",
+            "full-duplex",
+            "video"
+          ],
+          "direction_note_prefix": "",
+          "why": "realtime 输入从音频扩到画面，语音 agent 的交互形态再开一层。"
+        },
+        {
+          "title": "ByteDance Seedance 2.6 上线 Vercel AI Gateway：最多 50 路参考素材、4K 原生音频",
+          "url": "https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway",
+          "source": "blog-vercel",
+          "category": "模型发布",
+          "importance": "read-only",
+          "developer": "Vercel",
+          "labels": [
+            "gateway",
+            "video",
+            "multimodal"
+          ],
+          "direction_note_prefix": "",
+          "why": "多参考视频生成变成 gateway 上一行 model 名，换供应成本很低。"
         }
       ]
     }

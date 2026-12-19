@@ -1,6 +1,67 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-19",
+      "items": [
+        {
+          "title": "Gemini Helium 上线：默认档追平 Hydrogen 智能分，输出 token 少 40%，$1.5/$7.5，1M 上下文",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "why_picked": "Gemini 系列新主力模型，编程 xhigh 档最快 2 倍、中档成本降 20-30%，同时进入 Gemini API、AI Studio 与 Antigravity。",
+          "so_what": "如果你在做子 agent 并行编排：把高频工具调用/子任务路由到 Helium，把最难的推理留给前沿模型，用 Artificial Analysis v5.1 xhigh=55 / Zapier AutomationBench 52.0% 两张表做路由切分依据；默认档即省 40% 输出 token，对长上下文 1M 的 agent 循环成本影响明显。"
+        },
+        {
+          "title": "Anthropic 发布 Claude Conjectures：Claude agent 集群产出数百条可验证生物学猜想，设 1 亿美元验证基金",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://www.anthropic.com/conjectures",
+          "why_picked": "agent 首次以「提出科学猜想 → 公开目录 → 资助人类实验验证」的完整闭环落地，Conjectures 每条含具体主张、证据与后续实验建议。",
+          "so_what": "如果你在做 Agent 权限控制或长周期研究 agent：这套「agent 产出 + 人类实验裁决」的闭环可以照抄成 eval 设计——把 agent 的假设写成可证伪条目（claim/evidence/experiment），再用外部实验或评测集做裁决，避免 agent 自评自嗨。"
+        },
+        {
+          "title": "Anthropic 开源 Rattle 语言（Rust 风格 + 依赖类型）：从源码一路验证到 x86 可执行文件字节",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/anthropics/rattle",
+          "why_picked": "官方仓库显示 Apache-2.0、2026-12-17 首次提交；README 明确 research preview 且不接受贡献，目标编译比 Rust 快 10 倍且自带验证后端。",
+          "so_what": "如果你在做代码执行沙箱：Rattle 的 requires/ensures 契约 + 验证后端给出了「LLM 写的代码如何可验证」的参照物，短期别上生产（官方明说未做安全审计），但可用它的 contract 标注方式去设计 agent 产码的验收检查点。"
+        },
+        {
+          "title": "hn、Reddit 热议：Gemini Helium 与 Claude Conjectures 两个 Anthropic/Google 动作同日霸榜",
+          "category": "趋势",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50953587",
+          "why_picked": "HN 当日 Gemini Helium 589 分、Claude Conjectures 663 分、Anthropic Rattle 555 分，讨论焦点从「谁更强」转向成本/验证/agent 规模化。",
+          "so_what": "如果你在做模型选型：不要只看榜单，把 HN 提及的 KradleBench 多 agent 长时程测试与实际成本一并纳入，Helium 在延迟敏感场景最优但被认为弱于 Opus 5.5 高端推理，路由要按任务长度分层。"
+        },
+        {
+          "title": "huizhi-ai/AI-IAM：给 AI agent 做 OAuth 2.0 + 多租户 RBAC + 可审计 MCP Gateway（MIT，Java）",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/huizhi-ai/AI-IAM",
+          "why_picked": "新建仓库两天 754 star；明确定义「人类会话 aud=portal 一律被 AI/MCP 网关拒绝、需 token exchange」，并自带 APISIX forward-auth 与 sk_live_ 单受众密钥。",
+          "so_what": "如果你在做 Agent 权限控制：直接映射它的三个设计——agent 作为 first-class principal 带 delegator/maxScopes、token exchange 求交 live RBAC、MCP tools/list 按 scope 过滤 + 调用审计，比你自定义静态 API key 更容易通过安全评审。"
+        },
+        {
+          "title": "Huxiu 观察：SaaS 内测用 GPT-6.3 两个月重构八年核心产品，自研化正在吃掉外购软件",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://www.huxiu.com/article/4913843.html",
+          "why_picked": "引用 IncQuery/Third Bridge 对 183 家企业的调查：21% 已用 AI 自研软件替换部分外购软件，首因是定制化（56%）而非成本。",
+          "so_what": "如果你在评估是否自建 agent 工具链：把「定制化 56% / 集成差 41% / 成本 38%」当采购决策权重表——外购+ai 编码组合方案要优先解决集成与定制，不要只算订阅费。"
+        },
+        {
+          "title": "llm-openai-via-codex 0.1a1：用 Codex/ChatGPT 订阅额度在 LLM CLI 里调 OpenAI 模型",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+          "why_picked": "Simon Willison 当天发布并修好兼容最新 LLM 的插件，支持 reasoning_effort=none/low/medium/high/xhigh/max。",
+          "so_what": "如果你在做 LLM 调用网关：这是一条不需要 API key、走既有 Codex 会话计费的旁路，可用于评测/基准的对照通道；注意别把个人订阅额度当生产额度，否则限流会打进你的 agent 重试链。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "items": [
         {
@@ -2063,59 +2124,6 @@
           "url": "https://www.36kr.com/p/4074882886751112",
           "why_picked": "前沿实验室进入资本市场叙事，同日被 OpenAI GPT-6.2 抢发狙击",
           "so_what": "如果你在做模型选型：IPO 后定价与开放度变数增大，建议在 provider 抽象层保留至少两家可切换的 frontier 模型（含 Gemini 4 Neon），把 prompt/工具 schema 做成厂商无关格式，避免被单一定价锁死。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-18",
-      "items": [
-        {
-          "title": "GPT‑6.2 Astra / Sol 正式发布：Astra 降价 20%、缓存输入降 60%",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-          "why_picked": "OpenAI 官方发布新前沿模型，Agents' Last Exam 新高且单任务成本不到前代三分之一",
-          "so_what": "如果你在做长跑 agentic 会话：把 6.2 Astra 的 $0.40/M 缓存输入价代入你的 prompt 缓存命中率重算 TCO，并把高价值硬任务路由到 Astra、日常循环留在 Sol（$2/$10），因为 Astra 在 FrontierCode 2.0 只比 Sol 高约 0.5 分却贵约 5 倍。"
-        },
-        {
-          "title": "Anthropic IPO 文件：Claude Mythos 三天完成模型到 AMD MI355X 移植，自主编写近 100% kernel",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-says-claude-mythos-slashed-software-work-to-onboard-amd-gpus-from-up-to-12-months-to-around-three-days-writing-almost-100-percent-of-kernels-autonomously-chips-away-at-nvidias-cuda-moat",
-          "why_picked": "一手来源为 Anthropic IPO 投资人材料，CUDA 护城河首次有可量化裂缝",
-          "so_what": "如果你在做跨硬件推理部署：把「kernel 移植」从半年人力项目改判为可评估的 agent 任务，先在小算子集上跑 Mythos 类 coding agent 的 PoC，再按 8–12% 性能差评估 AMD MI355X 的单位成本替代收益。"
-        },
-        {
-          "title": "微软 Ignite 发布 MAI Realtime 1：首个语音对语音模型，$0.01/分钟",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://microsoft.ai/news/introducing-mai-realtime-1/",
-          "why_picked": "微软首款 S2S 模型且接口对齐 OpenAI Realtime API",
-          "so_what": "如果你在做语音 agent：按 OpenAI Realtime API 兼容层抽象你的语音通道，MAI Realtime 1 的 $0.01/音频分钟可作为降本候选；注意它是限邀预览且难回合转交独立推理引擎按 token 计费，成本要按「语音分钟 + 推理 token」两段估。"
-        },
-        {
-          "title": "Simon Willison 实测 GPT‑6.2 并同步发布 LLM 0.38",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/",
-          "why_picked": "同日一手实测 + 官方定价拆解，可直接作为模型选型依据",
-          "so_what": "如果你在做模型选型：LLM 0.38 已支持 gpt-6.2-astra/sol，可直接用同一 prompt 集在 CLI 内做 A/B；注意 6.2 系列在同提示下 3D/视觉 demo 仍落后 Fable 5.2 与 Gemini 4 Carbon，多模态任务别只看价格。"
-        },
-        {
-          "title": "Datasette Lite 用 service worker + Pyodide 完整重写，可在浏览器跑完整服务端 Python 应用",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/17/datasette-lite/",
-          "why_picked": "把服务端 Python 应用搬进静态页面，为 agent 审阅界面提供零后端方案",
-          "so_what": "如果你在做 agent 的数据审阅/回放 UI：可以把 Datasette 查询界面以 Wasm 形式随静态站发布，agent 产出写入 SQLite 后前端直接查，省掉一套鉴权后端。"
-        },
-        {
-          "title": "OpenAI 与 NATO 及盟国网络机构合作强化网络防御",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
-          "why_picked": "官方合作公告，agent 进入国家级防御工作流",
-          "so_what": "如果你在做企业级 agent 的安全评估：国家级防御场景会拉高审计日志、人工复核与最小权限要求，提前把 tool-call 白名单和可回滚日志做进架构，比事后补合规便宜。"
         }
       ]
     }
