@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-20",
+      "items": [
+        {
+          "title": "OpenAI 首份公益影响报告：ChatGPT 周活 12 亿，九成以上免费用",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://openai.com/index/pbc-impact-report-2026/",
+          "why_picked": "首次以公共利益公司(PBC)身份披露年度影响报告：周活 12 亿(截至 2026-10)、覆盖 180 个国家/地区、近 150 种语言、90%+ 免费；OpenAI 称今年曾因安全考量暂停训练并压住发布。",
+          "so_what": "如果你在做 Agent 产品的商业化/合规叙事：这份报告给了你一套可复用的指标口径（周活、语言覆盖、免费占比），建议对照自己产品的留存与可及性数据，把安全卡点写进 roadmap 而不是事后补。"
+        },
+        {
+          "title": "Muse Glimmer 1.5：30B 稠密多模态模型，单张消费级 GPU 本地跑 agent",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "why_picked": "同架构延续 1.0，性能号称追平百亿级参数；Agents AA-Briefcase Elo 1547、DeepSWE v1.1 74.1、Terminal-Bench Science 18.1，均超 Muse 1.0 数倍。同步开源 muse-inference 与两档量化+DFlash-2 drafters，支持 llama.cpp/ExecuTorch/vLLM/SGLang。",
+          "so_what": "如果你在做本地或边缘 agent：30B dense 能在单卡跑，配 muse-inference + DFlash-2 投机解码值得直接压测——可把 coding/terminal 类子任务从云端 API 下沉到本地，成本与延迟一并降。"
+        },
+        {
+          "title": "OpenAI GPT-Live-1.2：原生全双工视频，ChatGPT 语音可边听边说边看",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "why_picked": "GPT-Live 1 的全双工音频架构扩展到视频；成为 Plus/Pro/Business/Enterprise 默认语音模型，iOS/Android 支持实时视频与屏幕共享，API 开放全双工视频，新增 10 个 API 音色（含中文）。",
+          "so_what": "如果你在做实时语音 agent：现在 API 里有了全双工音视频，语音管线可省掉自建 VAD+视觉拼接的胶水；建议先测「视频输入时的打断/抢占」行为，这是旧 turn-based 方案最容易崩的地方。"
+        },
+        {
+          "title": "OpenAI 披露 ChatGPT「Intelligent UI」架构：模型直接输出可交互界面",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "why_picked": "回答格式从 Markdown 升级为可交互 UI：模型决定用户看到什么、如何交互；配套新的服务端编译器 + 客户端运行时 + 平台原生渲染器，是 ChatGPT 响应系统上线以来最大改动之一。",
+          "so_what": "如果你在做 chat UI / agent 前端：这印证「agent 输出即 UI」方向——建议评估把 tool result 从纯文本改成可渲染 schema（带交互描述），比堆 markdown 表格的可操作性强一个量级。"
+        },
+        {
+          "title": "HN 热帖：Maciej Cegłowski 谈「亲手用 AI 写代码的人 vs 只看文字的人」认知鸿沟",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+          "why_picked": "Simon Willison 摘录：真正用 AI 写代码、处理数据的人都被说服了，只做文字对话的人则截然分歧——一个关于 AI coding 认知差异的观察。",
+          "so_what": "如果你在做团队 agent 推广：这条是「用过 vs 没用过」的采纳分水岭证据——推广时别只发 demo，给一个 30 分钟的真实任务（跑数据/修 bug）比十场分享有用。"
+        },
+        {
+          "title": "Bndrwe/bob ⭐1,210 · Python · MIT（12-18 新建）",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Bndrwe/bob",
+          "why_picked": "给 AI agent 用的 3D 建模/打光/路径追踪：单个 1.08MB 文件、零依赖，两天破 1200 star。",
+          "so_what": "如果你在做 agent 工具链：零依赖单文件正是 agent sandbox 的理想形态——可直接内嵌进容器执行环境，无需 pip 解析网络；建议看它怎么把 3D 场景序列化成 agent 可读写格式。"
+        },
+        {
+          "title": "tt-a1i/html-canvas ⭐107 · JavaScript · MIT（12-19 新建）",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/tt-a1i/html-canvas",
+          "why_picked": "本地画布并排比较多个交互式 HTML 原型，带钉住批注直接回给 coding agent。",
+          "so_what": "如果你在做「模型生成 UI → 人评审」闭环：这个思路可直接接进你的 eval 管线——把多轮生成的 HTML 并排渲染，批注数据结构化后回灌给 agent，比纯文本 diff 反馈有效。"
+        },
+        {
+          "title": "HN 热议：Muse Glimmer 1.5（741 分 / 228 评论）",
+          "category": "趋势",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50957517",
+          "why_picked": "741 分 228 评论，HN 当日最热；同页还出现「Muse Glimmer 1.5 的 chat template 会在午夜让 prompt cache 失效」与 Unsloth 量化两条跟进帖，争论集中在本地 30B 能否替代云端 coding agent、量化后 tool-call 掉点。",
+          "so_what": "如果你在做 agent 部署选型：本地化前先核 chat template 版本与 prompt cache 兼容性——模板一变整批前缀缓存失效，成本会翻倍；建议把模板 hash 纳入你的缓存 key。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "items": [
         {
@@ -2071,59 +2140,6 @@
           "url": "https://readhub.cn/topic/8yBVreP5SWs",
           "why_picked": "二手来源（未经一手项目页核验）：聚焦提示注入检测等开发者刚需小模型，累计下载约 5.5 万次，总花费约 1030 美元",
           "so_what": "如果你在做自动化训练/发布流水线：这条的价值在成本口径——千美元级即可跑完数个 1.4-5.7 亿参数微调；建议先搭可复现的训练配方模板 + 自动发布门槛，再让 agent 接管选题"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-19",
-      "items": [
-        {
-          "title": "Google 发布 Gemini 4 Neon：$3/$15，100 万上下文",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-          "why_picked": "AA 智能指数 61 分第 3，Agent Arena 可操控性第 2，为长跑 agent 定位",
-          "so_what": "如果你在做 orchestrator / 多轮 tool-call agent：100 万上下文 + cached input 打 95%（$0.15/M）意味着可以把完整轨迹留在上下文里重放，不必急着上 RAG 摘要；先按 xhigh thinking 档抽 20 条历史轨迹做可操控性回归，看中途纠偏是否真的少一次重跑。"
-        },
-        {
-          "title": "Google Labs 推出 Stitch Loop：常驻产品 agent，改完自动开 PR",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/",
-          "why_picked": "从单次任务 agent 转向 24/7 loop + 指标反馈 + 人工 merge gating",
-          "so_what": "如果你在做长跑 agent 的权限控制：Stitch Loop 把 Suggestions→Solutions→Build→Reflect 做成可审计四段式，180+ 集成与自定义 MCP 并存；建议照抄它的 Reflect 段——目标达成后继续监控指标下滑，并保持 PR-only 写权限，别让 agent 直推主干。"
-        },
-        {
-          "title": "Prime Radiant 开源三种 coding agent 外部沙箱（v86/WASM、Apple Containers、Quicksand）",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://blog.primeradiant.com/external-sandboxes-for-coding-agents/",
-          "why_picked": "零依赖 npx 起沙箱，代理做凭据替换，密钥永不进沙箱",
-          "so_what": "如果你在给 Claude Code / Codex 加执行边界：直接 npx external-sandbox-v86 --mount-rw 只挂项目目录，默认无网、按 host 白名单开代理，并把 API key 放在代理层替换；比自建 Docker 更轻，同一协议可复用到 Codex 和 Pi。"
-        },
-        {
-          "title": "Daniel Stenberg：Rust 重写 agent 刷 18.5 万行，curl 同期合了 200 个 bugfix",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/",
-          "why_picked": "对「全自动重写/自动修复」叙事的直接反证，一手维护者发言",
-          "so_what": "如果你在评估 agent 自动改代码的 ROI：把指标从「产出代码行数」换成「合入的 bugfix 数 / 漏洞修复数」，并对 agent PR 单独统计回滚率；拿内部一个老模块做 3 周对照实验，再决定是否扩大自动提交权限。"
-        },
-        {
-          "title": "OpenAI：coding agent 加速科研是「锯齿前沿」，表现极不均匀",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
-          "why_picked": "官方对 agent 提速科研的量化与盲区界定，关联递归自我改进",
-          "so_what": "如果你在做科研/分析类 agent：按任务类型拆评分而不是看总分——提速集中在可验证、可迭代的子任务；先把 eval 集按「可自动验证与否」分层，再决定哪些环节交给 agent 自主运行。"
-        },
-        {
-          "title": "Anthropic 即将 IPO：5300 人、人均约 3 亿，亚马逊+谷歌持约 28%",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4074882886751112",
-          "why_picked": "前沿实验室进入资本市场叙事，同日被 OpenAI GPT-6.2 抢发狙击",
-          "so_what": "如果你在做模型选型：IPO 后定价与开放度变数增大，建议在 provider 抽象层保留至少两家可切换的 frontier 模型（含 Gemini 4 Neon），把 prompt/工具 schema 做成厂商无关格式，避免被单一定价锁死。"
         }
       ]
     }

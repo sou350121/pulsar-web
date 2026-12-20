@@ -1,116 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-19",
-      "config_version": 24,
-      "items": [
-        {
-          "title": "Google Stitch Loop：常驻产品 agent，接代码库 + 线上指标，改完自动开 PR",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/",
-          "source": "blog.google",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "Google Labs",
-          "labels": [
-            "agent-ui",
-            "long-running-agent",
-            "mcp"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "agent 从「会话」转「值班」：默认三循环盯安全/延迟/可访问性（Nov 18 首发）"
-        },
-        {
-          "title": "Gemini 4 Neon 发布：101 万上下文，$3/$15，主打长跑 agent 与 orchestrator 角色",
-          "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
-          "source": "blog.deepmind",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "Google DeepMind",
-          "labels": [
-            "model-release",
-            "agentic",
-            "orchestration"
-          ],
-          "direction_note_prefix": "",
-          "why": "可当高频编排者调度 Hydrogen 子 agent，缓存输入打 95% 折"
-        },
-        {
-          "title": "GPT-6.2 Astra / Sol 发布：Agents' Last Exam 78.3%，单任务成本仅 Claude Fable 5.2 的约 5%",
-          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-          "source": "blog.openai",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "OpenAI",
-          "labels": [
-            "model-release",
-            "agent-cost"
-          ],
-          "direction_note_prefix": "",
-          "why": "agent 长任务的单任务成本曲线再下一档，选型基准要重算（续报：价格/评测细节）"
-        },
-        {
-          "title": "Airbnb 把 coding agent 的模型选择指标换成「cost per task」，并给出 CloudWatch 排查信号清单",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/",
-          "source": "aws.amazon.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "AWS / Airbnb",
-          "labels": [
-            "observability",
-            "evals",
-            "cost"
-          ],
-          "direction_note_prefix": "",
-          "why": "上线前用自建任务跑 eval 出分+单价，上线后用 InvocationLatency 等指标回查"
-        },
-        {
-          "title": "Exa 在 Inferentia2 / Trainium2 上把 embedding 吞吐提 50%，拿 agentic workflow 驱动调优",
-          "url": "https://aws.amazon.com/blogs/machine-learning/exa-boosts-embedding-throughput-by-50-to-index-billions-of-documents-on-aws-ai-chips/",
-          "source": "aws.amazon.com",
-          "category": "RAG 工具链",
-          "importance": "actionable",
-          "developer": "Exa / AWS",
-          "labels": [
-            "rag",
-            "embedding",
-            "inference-cost"
-          ],
-          "direction_note_prefix": "[RAG]",
-          "why": "300 亿文档回填场景的真实单位经济学拆解，非 NVIDIA 路线可直接参考"
-        },
-        {
-          "title": "SageMaker JumpStart Model Leaderboard 上线：AWS 自跑 benchmark + 同样负载测成本，70+ 开源模型同表比较",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-sagemaker-jumpstart-model-leaderboard/",
-          "source": "aws.amazon.com",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "AWS",
-          "labels": [
-            "evals",
-            "benchmark",
-            "model-selection"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "治「各家跑分口径不一」：BBH/GPQA-D/MMLU-Pro 同口径 + 部署实测延迟与成本"
-        },
-        {
-          "title": "RAW 论文：用同一个模型「有时拒答有时不拒」做自然实验，量出拒答让 3–17pp 用户不再回来",
-          "url": "https://arxiv.org/abs/2611.21641",
-          "source": "arxiv-cs.CL",
-          "category": "其他",
-          "importance": "read-only",
-          "developer": "Pavel Kireyev (HEC Paris)",
-          "labels": [
-            "evaluation",
-            "guardrail",
-            "user-retention"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "guardrail 第一次有可量化的用户留存代价：15 个部署模型、两个真实日志（arXiv）"
-        }
-      ]
-    },
-    {
       "date": "2026-11-20",
       "config_version": 24,
       "items": [
@@ -3295,6 +3185,72 @@
           ],
           "direction_note_prefix": "",
           "why": "多参考视频生成变成 gateway 上一行 model 名，换供应成本很低。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "config_version": 28,
+      "items": [
+        {
+          "title": "Google Cloud 开源 SpannerCG：代码图谱 MCP，coding agent token 最多降 50%、工具调用降 65%",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "source": "blog-googlecloud",
+          "category": "RAG 工具链",
+          "importance": "strategic",
+          "developer": "Google",
+          "labels": [
+            "mcp",
+            "code-graph",
+            "coding-agent"
+          ],
+          "direction_note_prefix": "[RAG]",
+          "why": "把仓库索成 Spanner 图，agent 查图替代 grep，一次建图全团队复利。"
+        },
+        {
+          "title": "Meta Muse Glimmer 1.5 上 Vercel AI Gateway：30B dense、1M 上下文、视频成原生输入",
+          "url": "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway",
+          "source": "blog-vercel",
+          "category": "模型发布",
+          "importance": "actionable",
+          "developer": "Meta",
+          "labels": [
+            "gateway",
+            "open-weight",
+            "tool-calling"
+          ],
+          "direction_note_prefix": "",
+          "why": "131K→1M 上下文，推理链更短、工具调用更少，agentic 任务直接换档。"
+        },
+        {
+          "title": "OpenAI 首份公共利益影响报告：周活 12 亿，承认两度暂停训练并扣发 GPT-6.1 Astra",
+          "url": "https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf",
+          "source": "blog-openai",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "OpenAI",
+          "labels": [
+            "governance",
+            "safety",
+            "transparency"
+          ],
+          "direction_note_prefix": "",
+          "why": "首度量化 RSI：agent 无人干预完成研发任务从 3 月 23% 升到 10 月 46%。"
+        },
+        {
+          "title": "Anthropic 收紧 Claude 的 AI 研究防护：下一个 Opus 起屏蔽预训练研究，训练期就限制能力",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "source": "anthropic-news",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "Anthropic",
+          "labels": [
+            "safety",
+            "rsi",
+            "policy"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "从提示词拦截转向权重侧限制：预训练研究直接 block，算力乘数被卡住。"
         }
       ]
     }
