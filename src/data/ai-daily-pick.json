@@ -1,6 +1,83 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-22",
+      "items": [
+        {
+          "title": "Claude Opus 5.6 / Sonnet 5.6 上线：同价大升级，Sonnet 5.6 成为 claude.ai 免费档默认模型",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "why_picked": "Opus 5.6 FrontierCode 2.0 57.6% / Terminal-Bench 4.1 73.0% / AA Intelligence 65，全面压过 GPT-6.3 Astra 与 Gemini 4 Neon；同日上线 Amazon Bedrock 与 Claude Platform。代价是更严格护栏：LLM 预训练研究、生物、网络安全、密码学部分请求会被重定向到旧模型",
+          "so_what": "如果你在做 Agent 系统：先把 eval 集跑一遍再切模型——Opus 5.6 在 Terminal-Bench 4.1 领先但 cybersecurity/预训练相关请求会被护栏拦截重定向，编码 agent 的失败重试逻辑要考虑这种 silent redirect；纯对话/高并发场景直接换 Sonnet 5.6，免费档已是它，成本与延迟都更友好。"
+        },
+        {
+          "title": "OpenAI 发布 GPT-6.2 Cyber：只看二进制就能找漏洞并打补丁，面向 Daybreak 白名单",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "why_picked": "今天同步放出 System Card；ExploitBench Plus 上超过 GPT-6.3 Astra、Gemini Titanium、Claude Mythos 5.2，并称早期版本在一个主流移动 OS 里挖出多个漏洞、与 6.3 Astra 各自在 DeepBinary 找到价值超百万美元的 Windows 内核漏洞。同时对所有 Daybreak Red 开放 6.3 Astra 并放宽拒绝率",
+          "so_what": "如果你在做 Agent 系统的安全边界：这是「模型能力越界」的最新样本——同一个模型在白名单里放开拒绝率就能自主挖洞打补丁。你的 agent 工具链如果要接入代码修复/漏洞扫描类 MCP 工具，需要显式做权限分级（谁能触发写操作、谁能看凭据），并假设上游模型不会替你兜底。"
+        },
+        {
+          "title": "commontraces 上线：把 coding agent 的真实会话以 CC0 捐给开源社区（HN 336 分）",
+          "category": "工具",
+          "source": "HN",
+          "url": "https://commontraces.org/",
+          "why_picked": "闭源实验室有海量真实 agent 会话，开源模型几乎没有；CLI 本地脱敏后上传，CC0 公共领域，HuggingFace trace 格式。HN 讨论里已出现「30 条 trace 就 107MB」「脱敏是否可信」「会不会被拿去做蒸馏」的争论",
+          "so_what": "如果你在做 RAG/Agent 训练数据管线：这是目前唯一的公开 coding agent 轨迹来源，但体积（~3MB/条）和脱敏可靠度都是硬问题。别直接把这批 trace 塞进你的向量库——先按任务类型打标签、单独存放，并假设对方上传的会话里可能混着密钥与私有仓库内容。"
+        },
+        {
+          "title": "OpenAI GPT-Ada（Voyager 计划首个模型）：帮物理学家拿下 M 理论与标准模型的老问题",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "why_picked": "两篇新 preprint 的物理学家用 GPT-Ada 推进了几十年悬而未决的问题：M 理论里最简的加速宇宙模型、以及实时模拟标准模型的推进。这是 OpenAI 首次公布 Voyager 计划的模型，HN 321 分 / 149 评论；讨论集中在「新计划命名」和「人类是否深度参与」",
+          "so_what": "如果你在做 Agent 系统的领域应用：注意模式——不是通用 chat，而是「新项目名 + 少数深度合作者 + 论文级交付」的品牌化科研产品线。你的 agent 产品如果要卖到科研团队，交付形态应是可复现的推导/实验记录，而不是对话框；同时要能回答「人类介入了几步」。"
+        },
+        {
+          "title": "DeepSeek Harness 0.3.0-rc.4：官方开源 agent harness，一切皆插件",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/deepseek-ai/deepseek-harness",
+          "why_picked": "MIT，298k stars，本周 +3,311；模型适配器、工具注册表、会话日志、沙箱、审批策略、agent loop 全是可从配置替换的 Cordis 插件，同一棵插件树可启动 Web UI / headless / 桌面 / SDK server / ACP server。开发者预览，官方明说会有 breaking change",
+          "so_what": "如果你在做 Agent 系统：这是目前把「沙箱 + 审批策略」做成可替换插件最彻底的开源实现，适合当你自研 agent 的参考架构。但它是 dev preview、破坏性改动频繁——按 vendor 方式把 dsh 锁版本隔离在独立服务里，别让它的插件接口侵入你的业务代码。"
+        },
+        {
+          "title": "OpenJarvis：Stanford Hazy Research 的本地优先个人 agent runtime，本周 +1,256 star",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/open-jarvis/OpenJarvis",
+          "why_picked": "23.2k star、Apache-2.0：把设备端推理（内置 Ollama）、agent 执行、记忆、学习当作共享原语，支持按需/定时/常驻 agent，评测同时计能耗、延迟与美元；云端模型只用来调一次本地配置，运行期全在本机",
+          "so_what": "如果你在做 Agent 系统的成本与隐私设计：它把「能耗/延迟/美元」和准确率放进同一个评测口径，这个做法值得抄进你的 eval 报告。要做本地化 agent，可直接借它的资源感知调度思路，而不是自己拍脑袋定 token 预算。"
+        },
+        {
+          "title": "HN 热议：Ask HN「那这些改进都去哪了？」（285 分 / 358 评论）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50993690",
+          "why_picked": "发帖人说公司天天用 coding agent 修 bug、重构、造内部工具，但市面上消费级产品一年来几乎没变；高赞回帖认为是「回归自持软件」——不再需要 SaaS，本地工具被 vibe-code 出来。核心争论：编码从来不是瓶颈，对改变的抵触和点子缺失才是",
+          "so_what": "如果你在做 Agent 系统的产品定位：这条 HN 帖就是需求侧信号——企业内部效率涨了但产品没变，说明价值在「自持工具」而非 SaaS 替换。做 agent 产品别只卷模型调用的智能，要提供把个人流程固化成团队资产的路径（这正是你可以对照自己 pipeline 的地方）。"
+        },
+        {
+          "title": "HN 热议：Opus 5.6 / Sonnet 5.6 发布（916 分 / 1,081 评论）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=50995718",
+          "why_picked": "热评主语不是 benchmark 而是护栏：Anthropic 从下一代 Opus 起封禁 LLM 预训练研究，社区出现 MITNC-1.0「MIT + NO CLAUDE」许可（据 Simon Willison 称已有 1.1 万个仓库出现）；还有人质疑「模型能力越标越高、限制越来越多」",
+          "so_what": "如果你在做 Agent 系统的模型选择与合规：这条要注意上层政策变动风险——用 Claude 做研究型 agent 可能被预训练/密码学类护栏拦下并重定向。建议在模型路由层留一个可切换的 provider 抽象，并记录每次被重定向的请求，别让研究管线被单一供应商的策略变化卡死。"
+        },
+        {
+          "title": "Datasette Files（Datasette Advent Day 21）：给 Datasette 加文件存储与批量导入",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/21/datasette-files/",
+          "why_picked": "文件内容存 BLOB 表 / 文件系统 / 对象存储（datasette-files-s3 插件），可挂到已有行，或把一批上传文件自动填成一张表；支持 Datasette Lite 浏览器预览。同期还有 datasette-lite Web Component（Advent Day 20）",
+          "so_what": "如果你在做 RAG 管线：它提供了一个把非结构化文件与 SQLite 行绑定的轻量做法，比另起一套向量库更适合做 evaluation/审计用的语料台账。可以先把它当作数据归档层，向量化另做索引，避免把原文和索引混在一处。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "items": [
         {
@@ -2010,136 +2087,6 @@
           "url": "https://9to5mac.com/2026/11/20/signal-now-blocks-screenshots-on-iphone-to-stop-siri-ai-from-seeing-chats/",
           "why_picked": "AI 助手「读屏」能力首次遭遇平台级反制，移动端 computer-use agent 的边界被重画",
           "so_what": "如果你在做移动端 computer-use / 屏幕理解 agent：截图路径正被通讯类 App 主动关掉。短期准备 fallback（无障碍树 + API），长期默认「屏幕内容不可信、可能缺失」。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-21",
-      "items": [
-        {
-          "title": "Anthropic 纳斯达克上市（ANT）：发行价 83 美元，首日收 97.17 美元，市值破 2 万亿美元",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4077305556259712",
-          "why_picked": "史上最大 IPO，募资 813 亿美元；AI 定价权从私有融资转进公开市场，此后每次模型发布都会被财报节奏绑定",
-          "so_what": "如果你在做 Agent 系统：Anthropic 估值锚定后，Claude 系 API 的价格与配额会更多受季度财报约束，先把模型层做成可切换（Anthropic/OpenAI/Gemini 三路适配 + 统一 prompt 缓存策略），别把业务押在单一供应商的折扣上。"
-        },
-        {
-          "title": "DeepSeek 千亿级融资落地：募资 1000-1055 亿元、投后约 6155 亿元，梁文锋仍持股 67.42%",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://m.ithome.com/html/1030199.htm",
-          "why_picked": "工商变更已落地，31 家合伙人横跨腾讯、宁德时代、中移动与芯片/终端厂商，算力与场景一次配齐",
-          "so_what": "如果你在做 Agent 系统：国产开源权重路线的资金与算力底座被补齐，值得把 DeepSeek 系权重纳入你的自托管候选，先用 vLLM/SGLang 跑一套私有推理基准，对比 API 的每 token 成本再决定网关路由权重。"
-        },
-        {
-          "title": "OpenAI 推出 MedChemBench：99 题药物化学多模态推理基准，GPT-6.2 Astra 超高推理得 84.5%",
-          "category": "实验",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-medchembench/",
-          "why_picked": "官方一手发布；同系列模型从 GPT-5.6 Sol 58.2% 拉到 84.5%，但筛选化合物与预测数值性质仍是弱项——说明「结构理解」和「数值外推」是两个能力维度",
-          "so_what": "如果你在做 Agent 系统：做领域 agent 时别只测一个总分，按「结构解析 / 证据解读 / 数值预测」拆成子项评估，否则上线后最脆的那一环会被单一指标掩盖。可直接借它的 99 题构造方式做自己的领域 eval 集。"
-        },
-        {
-          "title": "中石油共享运营万人后台跑 18 个 Agent：知识型 / 流程型 / 数据型三类分工，与火山引擎共建智能体中台",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yDzpI7QYLH",
-          "why_picked": "大型央企生产级落地样本：不是单个 copilot，而是按任务形态分三类 agent + 统一开发运营中台",
-          "so_what": "如果你在做 Agent 系统：这套「知识/流程/数据三类分工」可以直接借进企业架构——检索型走 RAG、流程型走状态机 + 审批 hook、数据型走 SQL/工具调用；同时把 agent 台账、调用审计、可追溯性放到中台层统一做，而不是每个 agent 各写一套。"
-        },
-        {
-          "title": "vercel/eve 升到 eve@1.3.0：新增 eve/solid 绑定，自定义 skill scope 解析器可感知当前 turn 与父会话",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/vercel/eve/releases",
-          "why_picked": "GitHub 官方 release（2026-11-20）；React/Vue/Svelte 之后再补 Solid，agent 框架的前端绑定层已基本收敛",
-          "so_what": "如果你在做 Agent 系统：skill scope 解析器拿到 turn 与 parent session，意味着可以按单轮上下文动态收窄工具权限——在 eve 里把高权限 skill 只挂到特定 turn 类型上，比全局注册后再用 prompt 限制更可靠。"
-        },
-        {
-          "title": "NVIDIA OpenShell v0.1.9：通配网络策略不再默认放行私网 IP，Go SDK 迁移到独立仓库",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/NVIDIA/OpenShell/releases",
-          "why_picked": "agent 运行时沙箱的安全默认值收紧；仓库已 21.8k 星、仍在日更",
-          "so_what": "如果你在做 Agent 系统：升级到 v0.1.9 会打破依赖「通配 endpoint 顺带访问内网」的策略，先 grep 你的 policy 文件把 *.internal / 10.x 显式列出；Go 侧同步改 import 到 ai-openshell/sdk-go，否则下个 minor 会编译失败。"
-        },
-        {
-          "title": "Simon Willison 转载：Levent Alpöge 称与 Claude 合作发现黎曼猜想证明",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
-          "why_picked": "社区当日高热；无论证明最终是否成立，这是「LLM 参与形式化数学」被公开宣称的最激进一例",
-          "so_what": "如果你在做 Agent 系统：遇到模型给出「重大结论」时，别把自然语言断言当结果——把它接到 Lean/Coq 之类可机检的后端跑一遍，agent 的输出应当落成可验证 artifact，而不是一段自信的文字。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-20",
-      "items": [
-        {
-          "title": "OpenAI 突袭发布 GPT-6.2 Astra / Sol",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-          "why_picked": "Astra 在 Agents' Last Exam 比 GPT-6 Astra 高 5.2 分、成本不到 1/3；API 输入/输出降 20%，缓存输入 $0.40/M。AA 智能指数升至第 2，但 Coding Agent Index 与前代持平、Sol 反降 3 分",
-          "so_what": "如果你在做长链路 Agent 系统：先用 Agents' Last Exam / Terminal-Bench-Science 复测你自己的评测集，别只看综合分——Coding Agent Index 零提升说明写代码场景要单独验证；缓存输入降到 $0.40/M 意味着多轮 agent 会话的提示缓存策略值得重算成本模型"
-        },
-        {
-          "title": "Anthropic 登陆纳斯达克，首日市值破 2 万亿美元",
-          "category": "行业",
-          "source": "HN",
-          "url": "https://www.reuters.com/business/finance/anthropics-historic-debut-put-ais-promise-peril-wall-st-test-2026-11-19/",
-          "why_picked": "超过 SpaceX 成为史上最大 IPO，同日富时罗素宣布快速纳入指数",
-          "so_what": "如果你在做 Agent 产品的供应商选型：模型提供方的资本结构变化会直接影响长期价格承诺与 API 稳定性承诺，建议在供应商风险表里加上财务与上市状态一行，并对单一模型商依赖做多源抽象层"
-        },
-        {
-          "title": "Claude 解出两个黑洞/量子引力悬而未决问题",
-          "category": "实验",
-          "source": "Web",
-          "url": "https://www.anthropic.com/research/claude-black-hole-physics",
-          "why_picked": "补完物理学家 20 多年前搭好却从未算通的推导，并给出全息对偶检验方法的精确极限",
-          "so_what": "如果你在做科研向 Agent：这条的复用价值在方法论——长推导要拆成可中断的子任务 + 可验证的中间断言，而不是一次性长输出；建议在 RAG 管线外再挂一个符号/数值校验工具层"
-        },
-        {
-          "title": "OpenAI Codex Security Plugin + PR scans 演示上线",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://openai.com/business/learn/codex-security-plugin-demo",
-          "why_picked": "把安全扫描直接嵌入 PR 工作流，agent 在提交前扫 diff 产出可审阅结论",
-          "so_what": "如果你在做代码评审 Agent：参考它把安全扫描拆成 PR 提交前钩子，而不是事后审查；action 建议是在 CI 里加 diff 级扫描 + 引用行号的结论输出，减少下游人工定位成本"
-        },
-        {
-          "title": "OpenAI Performance Factory：Codex 驱动的自我性能优化流水线",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-          "why_picked": "用 Codex agent 自动定位并修复 ChatGPT 性能瓶颈，官方公开内部流水线工作方式",
-          "so_what": "如果你在做 Agent 可观测性：它示范了'benchmark 漂移 → agent 定位 → 自动修复'的闭环，可以借鉴做你自己的服务性能流水线；关键是先建设可回放的性能基线与回归门槛，否则 agent 的修复无法验证"
-        },
-        {
-          "title": "OpenAI 的 WebRTC 问题仍未解决",
-          "category": "观点",
-          "source": "HN",
-          "url": "https://moq.dev/blog/webrtc-is-still-the-problem/",
-          "why_picked": "HN 90 分热议，实时语音 agent 的传输层仍是薄弱环节",
-          "so_what": "如果你在做语音 Agent：WebRTC 的抖动缓冲与重连策略必须先设计，否则多轮语音会话在弱网下会断；建议评估 MoQ 类替代传输或准备降级到单向流，别默认 WebRTC 是稳的"
-        },
-        {
-          "title": "onlook-dev/onlook：真实代码库上的设计画布（开源、自带 agent）",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/onlook-dev/onlook/",
-          "why_picked": "Launch HN（YC W25），Apache 2.0、local-first，接已有 Claude Code / Codex 账号，MCP 接上下文",
-          "so_what": "如果你在做 Agent + UI 方向：它的'不绑模型、BYO agent + MCP 上下文 + worktree 安全副本'架构值得直接参考；行动建议是把设计态编辑实现为独立 worktree 上的 diff，避免 agent 线程直接污染工作目录"
-        },
-        {
-          "title": "Claude 驱动的智能体 Horizon 7 周自主产出 38 个小模型",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yBVreP5SWs",
-          "why_picked": "二手来源（未经一手项目页核验）：聚焦提示注入检测等开发者刚需小模型，累计下载约 5.5 万次，总花费约 1030 美元",
-          "so_what": "如果你在做自动化训练/发布流水线：这条的价值在成本口径——千美元级即可跑完数个 1.4-5.7 亿参数微调；建议先搭可复现的训练配方模板 + 自动发布门槛，再让 agent 接管选题"
         }
       ]
     }

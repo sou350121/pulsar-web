@@ -1,90 +1,74 @@
 {
-  "last_check": "2026-12-21",
+  "last_check": "2026-12-22",
   "metrics": {
     "vla_papers_scanned": {
-      "streak": 0,
+      "streak": 1,
       "alerted_at_streak": 0,
-      "last_value": 1677,
-      "baseline": 737.43,
-      "ratio": 2.274,
+      "last_value": 423,
+      "baseline": 1205.71,
+      "ratio": 0.351,
       "sustained_degradation": false,
-      "streak_before_day": 2,
-      "evaluated_on": "2026-12-21"
+      "streak_before_day": 0,
+      "evaluated_on": "2026-12-22"
     },
     "vla_final_in_report": {
-      "streak": 0,
+      "streak": 1,
       "alerted_at_streak": 0,
-      "last_value": 30,
-      "baseline": 9.29,
-      "ratio": 3.231,
+      "last_value": 0,
+      "baseline": 24.57,
+      "ratio": 0.0,
       "sustained_degradation": false,
-      "streak_before_day": 2,
-      "evaluated_on": "2026-12-21"
+      "streak_before_day": 0,
+      "evaluated_on": "2026-12-22"
     },
     "vla_sources_active": {
       "streak": 0,
       "alerted_at_streak": 0,
-      "last_value": 16,
-      "baseline": 13.14,
-      "ratio": 1.217,
+      "last_value": 12,
+      "baseline": 14.43,
+      "ratio": 0.832,
       "sustained_degradation": false,
       "streak_before_day": 0,
-      "evaluated_on": "2026-12-21"
+      "evaluated_on": "2026-12-22"
     },
     "aiapp_items_report": {
-      "streak": 2,
+      "streak": 0,
       "alerted_at_streak": 0,
-      "last_value": 2,
-      "baseline": 6.86,
-      "ratio": 0.292,
+      "last_value": 5,
+      "baseline": 6.43,
+      "ratio": 0.778,
       "sustained_degradation": false,
-      "streak_before_day": 1,
-      "evaluated_on": "2026-12-21"
+      "streak_before_day": 2,
+      "evaluated_on": "2026-12-22"
     },
     "vla_upstream_count": {
-      "streak": 2,
+      "streak": 0,
       "alerted_at_streak": 0,
-      "last_value": 35,
-      "baseline": 53.29,
-      "ratio": 0.657,
+      "last_value": 42,
+      "baseline": 51.71,
+      "ratio": 0.812,
       "sustained_degradation": false,
-      "streak_before_day": 1,
-      "evaluated_on": "2026-12-18"
+      "streak_before_day": 2,
+      "evaluated_on": "2026-12-22"
     },
     "aiapp_items_scanned": {
-      "streak": 2,
+      "streak": 3,
       "alerted_at_streak": 0,
-      "streak_before_day": 1,
-      "evaluated_on": "2026-12-21",
-      "last_value": 261,
-      "baseline": 1876.29,
-      "ratio": 0.139,
+      "streak_before_day": 2,
+      "evaluated_on": "2026-12-22",
+      "last_value": 350,
+      "baseline": 1876.86,
+      "ratio": 0.186,
       "sustained_degradation": false
     }
   },
   "last_remediation": {
-    "vla_final_in_report": "2026-12-20",
+    "vla_final_in_report": "2026-12-22",
     "vla_papers_scanned": "2026-11-30",
     "aiapp_items_report": "2026-12-21",
-    "aiapp_items_scanned": "2026-12-18"
+    "aiapp_items_scanned": "2026-12-22"
   },
   "remediation_log": [
-    {
-      "date": "2026-11-28",
-      "key": "aiapp_items_report",
-      "label": "AI 過濾重跑",
-      "script": "/home/admin/clawd/scripts/prep-ai-app-rss-filtered.py",
-      "ok": true,
-      "detail": "[filter] domain cap: dropped 91 items (max 3 per domain)\n{\"ok\": true, \"date\": \"2026-11-28\", \"output\": \"/home/admin/clawd/memory/ai-app-rss-filtered-2026-11-28.json\", \"total_before\": 350, \"after\": 9, \""
-    },
-    {
-      "date": "2026-11-28",
-      "key": "aiapp_items_scanned",
-      "label": "AI RSS 重跑",
-      "script": "/home/admin/clawd/scripts/ai-app-rss-collect.py",
-      "ok": true,
-      "detail": "[progress] ai-app-rss-collect start: 2026-11-28\n[progress] already collected, skip"
-    },
     {
       "date": "2026-11-29",
       "key": "vla_papers_scanned",
@@ -308,6 +292,22 @@
       "script": "/home/admin/clawd/scripts/prep-ai-app-rss-filtered.py",
       "ok": true,
       "detail": "[filter] domain cap: dropped 3 items (max 3 per domain)\n{\"ok\": true, \"date\": \"2026-12-21\", \"output\": \"/home/admin/clawd/memory/ai-app-rss-filtered-2026-12-21.json\", \"total_before\": 261, \"after\": 8, \"t"
+    },
+    {
+      "date": "2026-12-22",
+      "key": "vla_final_in_report",
+      "label": "VLA 評級重跑",
+      "script": "/home/admin/clawd/scripts/rate-vla-daily.py",
+      "ok": false,
+      "detail": "usage: rate-vla-daily.py [-h] --papers-file PAPERS_FILE\n                         [--output-file OUTPUT_FILE] [--date DATE]\nrate-vla-daily.py: error: the following arguments are required: --papers-file"
+    },
+    {
+      "date": "2026-12-22",
+      "key": "aiapp_items_scanned",
+      "label": "AI RSS 重跑",
+      "script": "/home/admin/clawd/scripts/ai-app-rss-collect.py",
+      "ok": true,
+      "detail": "[progress] ai-app-rss-collect start: 2026-12-22\n[progress] already collected, skip"
     }
   ],
   "drift_active": true
