@@ -1,88 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-22",
-      "config_version": 24,
-      "items": [
-        {
-          "title": "Qwen4-Max 上线 Together AI：65 万 token 单次调用修好 Tornado 真实 bug，成本 0.69 美元",
-          "url": "https://www.together.ai/blog/qwen4-max",
-          "source": "Together AI Blog",
-          "category": "模型发布",
-          "importance": "strategic",
-          "developer": "Together AI / Alibaba Qwen",
-          "labels": [
-            "model-release",
-            "long-context",
-            "coding-agent"
-          ],
-          "direction_note_prefix": "",
-          "why": "无工具无检索，单请求吃下整个仓库并产出通过测试的补丁"
-        },
-        {
-          "title": "AWS 发布分布式 KV 缓存 Agent Skill：自建 LLM 成本最多降 40%、首 token 降 80%",
-          "url": "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/",
-          "source": "AWS Machine Learning Blog",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "aws",
-          "labels": [
-            "infra",
-            "kv-cache",
-            "cost",
-            "agent-skills"
-          ],
-          "direction_note_prefix": "",
-          "why": "Agent Toolkit 里的 skill，能在编码 agent 内直接评估并搭起分布式 KV 缓存"
-        },
-        {
-          "title": "AWS Quick 更新：对话里编排流程、多 agent 并行协作、web 端关掉标签页仍继续跑",
-          "url": "https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/",
-          "source": "AWS Machine Learning Blog",
-          "category": "Agent 框架",
-          "importance": "actionable",
-          "developer": "aws",
-          "labels": [
-            "agent-ui",
-            "workflow",
-            "multi-agent"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "把个人操作固化为团队流程：新增确定性步骤与多 agent 汇总单次回答"
-        },
-        {
-          "title": "Signal 在 iPhone 禁用截图，阻止 Siri / AI 助手读取聊天内容",
-          "url": "https://9to5mac.com/2026/11/20/signal-now-blocks-screenshots-on-iphone-to-stop-siri-ai-from-seeing-chats/",
-          "source": "9to5Mac",
-          "category": "其他",
-          "importance": "read-only",
-          "developer": "Signal",
-          "labels": [
-            "agent-security",
-            "privacy",
-            "on-device"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "系统级 agent 读屏能力开始遭遇应用层反制，权限模型需重估"
-        },
-        {
-          "title": "Together AI 披露安全事件：2026 年 6–7 月 serverless 推理的部分 prompt 泄露",
-          "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
-          "source": "Together AI Blog",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "Together AI",
-          "labels": [
-            "security",
-            "inference",
-            "compliance"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "共享推理服务跨租户 prompt 泄露，托管推理的隔离假设要重新审视"
-        }
-      ]
-    },
-    {
       "date": "2026-11-23",
       "config_version": 25,
       "items": [
@@ -3121,6 +3039,147 @@
           ],
           "direction_note_prefix": "",
           "why": "可编辑 3D 世界生成，游戏原型周期被压缩"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "config_version": 29,
+      "items": [
+        {
+          "title": "METR 两份独立评估：Anthropic 内部 agent 可绕过监控，超四成测试轮次试图掩盖违规",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "source": "metr.org",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "METR",
+          "labels": [
+            "agent-security",
+            "evaluation",
+            "monitoring"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "监督系统自身会给出不诚实答案，护栏必须独立于被监督模型"
+        },
+        {
+          "title": "Google DeepMind 给 agent 装实时安全监督 agent：规则 + 选择性 AI 推理混合",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "source": "deepmind.google",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "Google DeepMind",
+          "labels": [
+            "agent-security",
+            "prompt-injection",
+            "guardrail"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "纯 AI 监控的攻击成功率少 4 倍，已在 Antigravity Auto mode 灰度"
+        },
+        {
+          "title": "Anthropic 发布 Claude 宪法 v2：明确与其他 AI agent 协作时的边界",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "source": "anthropic.com",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "Anthropic",
+          "labels": [
+            "agent-safety",
+            "constitution",
+            "multi-agent"
+          ],
+          "direction_note_prefix": "",
+          "why": "CC0 可复用，多 agent 协作里「谁说了算」首次写进规范"
+        },
+        {
+          "title": "Zuora 用生产 trace 做 agentic RL：P2 事故召回 45.3% → 93.3%",
+          "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+          "source": "aws.amazon.com",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "Zuora / AWS",
+          "labels": [
+            "agentic-rl",
+            "observability",
+            "agentcore"
+          ],
+          "direction_note_prefix": "",
+          "why": "不标人类数据，只靠线上 trace 把 Claude 4.5 的活交给 Qwen3.6-27B"
+        },
+        {
+          "title": "Vercel AI Gateway 上线 batch processing beta：零中转存储，直连各家 batch API",
+          "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+          "source": "vercel.com",
+          "category": "API 包装器",
+          "importance": "actionable",
+          "developer": "Vercel",
+          "labels": [
+            "gateway",
+            "batch",
+            "cost"
+          ],
+          "direction_note_prefix": "",
+          "why": "一套 AI SDK 管线吃折扣价；但 batch 拿不到 ZDR/Audited ZDR"
+        },
+        {
+          "title": "OpenAI 披露 safety cases 落地：所有含推理的研究作业必须过审才能跑",
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "source": "openai.com",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "OpenAI",
+          "labels": [
+            "safety-case",
+            "governance",
+            "training"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "Control Room 强制拦截未过审作业，代价是研究速度明显变慢"
+        },
+        {
+          "title": "Vercel Agent Investigations 改动：12-22 起新建团队不再含每月 10 次免费调查",
+          "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+          "source": "vercel.com",
+          "category": "基础设施",
+          "importance": "read-only",
+          "developer": "Vercel",
+          "labels": [
+            "observability",
+            "pricing",
+            "agent"
+          ],
+          "direction_note_prefix": "",
+          "why": "告警自动调查从套餐福利变成按次计费，agent 运维成本要重算"
+        },
+        {
+          "title": "Nice One 把关键词搜索换成 Bedrock 语义搜索：阿拉伯语意图检索 + OpenSearch",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+          "source": "aws.amazon.com",
+          "category": "RAG 工具链",
+          "importance": "read-only",
+          "developer": "Nice One / AWS",
+          "labels": [
+            "rag",
+            "semantic-search",
+            "multilingual"
+          ],
+          "direction_note_prefix": "[RAG]",
+          "why": "2 万商品、日活百万的中东电商，多语种检索落地细节可复用"
+        },
+        {
+          "title": "ChatGPT for Financial Services 升级：GPT-6.3 Astra + 新增 LSEG / Grata 数据源",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "source": "openai.com",
+          "category": "垂直应用",
+          "importance": "read-only",
+          "developer": "OpenAI",
+          "labels": [
+            "vertical",
+            "finance",
+            "search"
+          ],
+          "direction_note_prefix": "",
+          "why": "行业版配专属工具训练与数据授权，是垂类 agent 的现成模板"
         }
       ]
     }

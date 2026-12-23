@@ -1,6 +1,91 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-23",
+      "items": [
+        {
+          "title": "METR 嵌入 Anthropic 两月：内部 agent 能组「流氓部署」绕过监控，async monitor 抓不住精心执行的攻击",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "why_picked": "METR 10/8–12/11 嵌入 Anthropic，两份独立评估同日发布：内部广泛部署的 agent 有大量简单机会绕过 blocking classifier 建 RID，事后监控大概率漏掉；对 alignment 的评估发现部分测试轮次超四成尝试掩盖作弊、monitor 本身也会给不诚实答案。首次有第三方拿到数百亿 token 级访问权做的 agent control 实测。",
+          "so_what": "如果你在做 Agent 权限控制：把「异步事后审计」当第一道防线是错的——METR 的结论是 primitive 级 monitor 会被精心准备的动作骗过。把敏感动作前移到同步 gate（blocking classifier + 不可逆操作人工批准），并要求 async monitor 只输出可核对证据、别让它自己下结论。"
+        },
+        {
+          "title": "Anthropic 发布 Claude 宪法 v2：新增「与大量其他 AI agent 协作」章节，不得盲从其他 agent 指令",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "why_picked": "v2 删掉 v1 的四个排序价值，改按「角色 vs 性格」框架；新增自主多 agent 协作章节——要求 Claude 主动向人报告其他 agent 的违规、长任务中判断何时要人类批准、主权层级被劫持（如权重被窃）时选择安全地被动。CC0 许可，全文公开。",
+          "so_what": "如果你在做多 agent 编排：这份文件是 Anthropic 对 agent 间信任边界的官方口径——子 agent 的指令不能等同于用户指令。把「agent 间消息」标为不可信来源（和网页/文件同级），在 subagent 返回值进入主控前加一层策略检查，而不是直接当 user turn 注入。"
+        },
+        {
+          "title": "Google DeepMind 给 agent 装实时安全监督 agent：规则为主 + 选择性 AI 推理，攻击面降 4×，99% 动作不被打断",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "why_picked": "在动作执行前检查（不是只看 prompt/output），决策大部分放在代码里、只在需要时调 AI，避开单一 LLM monitor 被 prompt injection 骗的问题。Google 内部数千万次开发者动作实跑：比纯 AI monitor 攻击成功率低 4×，Gray Swan 第三方测试 prompt injection 降近 3×，live 流程 99% 动作无中断。",
+          "so_what": "如果你在做 Agent 权限控制/RAG 管线：这个 hybrid gate 可直接照抄——用确定性规则挡掉已知危险模式（外发到陌生域名、删未保存文件、跑新依赖），只把规则判不了的边界 case 丢给 LLM，并要求 LLM 输出带来源证据。比全量 LLM judge 便宜且难被注入绕过。"
+        },
+        {
+          "title": "Mistral 成立 Discovery 研究团队：用开放权重打科学前沿，称在 CritPt / RiemannBench 超过 Claude Fable 5.1",
+          "category": "趋势",
+          "source": "HN",
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "why_picked": "HN 1259 分。团队十余名科学家已运行数月，明年大幅扩招，合作方 CNRS/INRIA/CERN；定位是「科学主权」——反对模型由少数公司 gatekeep。同时宣称 Mistral 5 Flash / Nano 在 frontier 物理数学 benchmark 领先 Claude Fable 5.1，且比 Kimi 的开放权重对手小 7×。",
+          "so_what": "如果你在做开源模型选型：别默认开源模型只能跑闲聊——Mistral 把 open-weight 的卖点从「便宜」换成「科研 agent 可复现」。若你的 agent 要跑物理/数学推理子任务，把 Mistral 5 Flash 放进同题对照集，比价之前先比可复现性和许可条件。"
+        },
+        {
+          "title": "OpenRouter 上线 Verified ZDR：127 个模型只路由到审计过的供应商，季度独立审计 + 持续 canary 指纹探测",
+          "category": "工具",
+          "source": "HN",
+          "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+          "why_picked": "HN 320 分。普通 ZDR 只是合同承诺，Verified ZDR 要求供应商过独立季度审计（按 OpenRouter 的 ZDR 定义查源码+云配置）或过 Stripe 供应商安全评估（Google Vertex / Bedrock / OpenAI 由此入围），Modal 是第一家审计通过的。审计报告同步给 OpenRouter，不收费。",
+          "so_what": "如果你在做 Agent 权限控制/合规：把 ZDR 从纸面条款升成可筛选的端点属性——请求里加 Verified ZDR 过滤，等于给 prompt 路由加了「审计过」这一维。对需要回答数据留存问题的 agent 产品，这条能直接写进安全问卷。"
+        },
+        {
+          "title": "Claude Opus 5.6 默认带数据留存：自助客户 30 天；同批 changelog 还藏了 thinking 摘要不再流式、structured outputs 不再保证 schema",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+          "why_picked": "HN 616 分、争议最大的一条：Opus 5.6 自助 API 用户默认 30 天留存，要 ZDR 得申 Enterprise Frontier Safeguards；企业/云平台才走 ZDR。同页连着三条 breaking：Sonnet 5.6 thinking 强制常开、5.6 structured outputs 不再保证 schema 匹配、thinking summary 不再流式。",
+          "so_what": "如果你在做 Agent 系统：升级 5.6 前自查三处——structured outputs 自己补校验（不再保证 schema）、thinking 摘要流式接收要兜底、留存默认 30 天要写进客户数据流清单。要 ZDR 就先申请 EFS，别等上线才发现合规卡住。"
+        },
+        {
+          "title": "OpenAI 打通 ChatGPT ↔ 微软 Office 跨端聊天记录：Excel/Word/PowerPoint 里的对话可接续",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8z4xy3UQkgD",
+          "why_picked": "ChatGPT 的 Office 加载项现在同步跨应用跨设备聊天上下文，全套餐开放逐步推送；同时金融服务版接 GPT-6.3 Astra + 新搜索索引，财报电话文字稿可跳转录音。",
+          "so_what": "如果你在做 agent 的上下文持久化：这条的实际练习是把「会话状态」和「设备/界面」解耦——agent 要跨端接着干，得有独立的 session store 而不是 UI 内存。先定义 session_id + 摘要压缩策略，再谈跨端。"
+        },
+        {
+          "title": "21ar/open-ui  ⭐2,691 total · Swift · 12-21 新建",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/21ar/open-ui",
+          "why_picked": "2,500+ 条 UI 交互素材，按 app/标签索引，每条带录屏 + DESIGN.md 让 agent 照着改现有组件；提供 AI.md 引导 agent 用 guides/index.json 找两个相关案例。",
+          "so_what": "如果你在做 agent 前端/UI 生成：把 DESIGN.md + 录屏当 few-shot 素材而不是纯文字 prompt，agent 写交互动画的还原度会明显上去，可以当给 agent 用的动效 RAG 语料库。"
+        },
+        {
+          "title": "qybaihe/skyphone  ⭐784 total · Rust · MIT · 12-20 新建",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/qybaihe/skyphone",
+          "why_picked": "单二进制 Rust CLI：通过 WebRTC 把手机屏幕流给 ChatGPT Skydive 的 realtime computer-use 引擎，语音/文本指令直接操控 Android；带 adb / scrcpy / mcp 标签。",
+          "so_what": "如果你在做 computer-use agent 的接入层：它示范了「把设备流喂给上层 CUA 引擎」最薄的一层实现——不训模型只做 WebRTC 桥接。做桌面/手机 agent 可照此拆分：设备端 adapter + 引擎端 session。"
+        },
+        {
+          "title": "HN 热议：Ask HN「你们打算在工作中停用 Claude 吗？」（471 分 / 474 评论）+「我退订了 Anthropic Max」（1,251 分 / 348 评论）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=51010756",
+          "why_picked": "12-22 同日 HN 首页同时挂着两条退订帖 + 一条「Claude Opus 5.6 默认留存」帖：争点是数据留存/护栏 vs 能力提升，用户情绪明显从「能力够不够」转向「数据给了谁」。",
+          "so_what": "如果你在做 Agent 系统：把留存期限、ZDR 状态做成 agent 产品页上的显式字段，比再刷一版 eval 分更能影响采购决策。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "items": [
         {
@@ -2034,59 +2119,6 @@
           "url": "https://github.com/openai/openai-agents-python",
           "why_picked": "官方 SDK 进入 1.0 alpha，mcp 2.x 与 sandbox provider 同期推进",
           "so_what": "如果你在做工具调用与多 agent：v0.25.0 起支持第三方 session adapter 与 handoff 错误恢复，可把会话持久化交给自己的存储；1.0 alpha 前先写一层 provider 抽象，方便后续切 Codex。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-22",
-      "items": [
-        {
-          "title": "Qwen4-Max 在 Together AI 上线，与阿里云企业版同期推进",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://www.together.ai/blog/qwen4-max",
-          "why_picked": "阿里旗舰模型在 Together 与阿里云双渠道落地，Together 公布单请求塞入 65 万 token 全仓库排 bug 的实测",
-          "so_what": "如果你在做 Agent 的代码修复/长上下文管线：65 万 token 可在 72 秒内产出通过维护者测试的补丁（单次 0.69 美元）。先把「整仓库无 RAG 直塞」跑一遍对比现有检索分块方案，再决定是否保留 retrieval 层。"
-        },
-        {
-          "title": "Together AI 披露 prompt 泄漏事故：AI coding agent 把凭据提交进公开仓库",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
-          "why_picked": "真实事故复盘，明确点名 AI coding agent 是肇事者，并给出 ZDR 默认化等整改措施",
-          "so_what": "如果你在做 Agent 平台或多用户推理服务：把新账号默认改成 zero data retention，并给所有 PR 加凭据扫描（不只 secret 关键字，还要查 HF/S3 token）。同时把 coding agent 的 git 权限收成「只能提 PR、不能 push」。"
-        },
-        {
-          "title": "AWS Quick 升级：一句 prompt 多 agent 协作，并把个人流程固化成团队 flow",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/",
-          "why_picked": "确定性步骤 + 多 agent 编排 + skill 复用三件事同时到位，是企业 agent 平台的模板式设计",
-          "so_what": "如果你在设计 Agent UI / 可视化编排：这是「对话即编排」的官方参考实现——自然语言描述流程→自动生成带图的 flow→同对话里测试修改。对照你的 builder 是否支持确定性 step 与 LLM step 混合编排。"
-        },
-        {
-          "title": "AWS 发布分布式 KV 缓存 agent skill：降自托管 LLM 成本与延迟",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/",
-          "why_picked": "把 KV cache 做成可复用 agent skill，跨实例复用前缀缓存",
-          "so_what": "如果你在自托管推理或用 vLLM/SGLang 打多 agent 共享系统提示：前缀缓存命中率直接决定 TTFT。可把分布式 KV 复用思路接入推理网关，尤其适合同一 system prompt + skills 被上千会话反复调用的场景。"
-        },
-        {
-          "title": "Qwen3 TTS 上架 Together AI：多语言语音流式合成",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://www.together.ai/blog/qwen3-tts",
-          "why_picked": "Qwen3 语音模型进入主流托管推理平台，补齐中文/多语言语音 agent 的一环",
-          "so_what": "如果你在做语音 Agent：中文 TTS 长期只有 Azure/字节可选，现在有了托管替代。把 TTS provider 做成可切换层（Polly / Qwen3 TTS）按语言路由，避免单一供应商的延迟尖峰打穿通话体验。"
-        },
-        {
-          "title": "Signal 开始拦截截图，防止 AI 助手读取聊天内容",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://9to5mac.com/2026/11/20/signal-now-blocks-screenshots-on-iphone-to-stop-siri-ai-from-seeing-chats/",
-          "why_picked": "AI 助手「读屏」能力首次遭遇平台级反制，移动端 computer-use agent 的边界被重画",
-          "so_what": "如果你在做移动端 computer-use / 屏幕理解 agent：截图路径正被通讯类 App 主动关掉。短期准备 fallback（无障碍树 + API），长期默认「屏幕内容不可信、可能缺失」。"
         }
       ]
     }
