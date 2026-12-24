@@ -1,6 +1,91 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-24",
+      "items": [
+        {
+          "title": "智谱开源 GLM-5.4 权重：754B Loop Transformer，商用审查门槛降到 10 亿美元线",
+          "category": "新发布",
+          "source": "HuggingFace",
+          "url": "https://huggingface.co/zai-org/GLM-5.4",
+          "why_picked": "11-23 发布、12-07 开 API，12-23 才补齐权重（Hugging Face / ModelScope，SGLang / vLLM / Transformers 原生支持）。同日商用协议收紧：对外提供模型 API 或微调服务、连续 12 个月营收超 10 亿美元者，商用前须过智谱安全审查（上代门槛 100 亿美元）。HN 329 分。",
+          "so_what": "如果你在跑私有化编码 agent：GLM-5.4 现在可以当 Claude 的本地替代，vLLM 有现成 recipe；Loop Transformer 按需求门控，1M 上下文下多一轮循环只多一个滑窗 KV，显存增幅比 GLM-5.3 可控。但如果你的收入模型是转卖 API / 做微调服务且营收过 10 亿美元线，得预留安全审查的时间，别等上线才处理。"
+        },
+        {
+          "title": "Kimi K3.2 Flash：月之暗面首个 Flash 模型，1M 上下文 + 原生视频输入，$0.30/$1.20",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+          "why_picked": "K3 家族首个主打速度与成本的小模型，官方直接把它定位成 K3.1 Pro 的 parallel subagent；APEX-Agents 76.2、AutomationBench-AA 76.0，缓存输入 $0.006/M（比未缓存省 98%）。HN 927 分 / 161 评论。",
+          "so_what": "如果你在做多 agent 编排：官方设计意图就是「K3.1 Pro 规划 + K3.2 Flash 执行」，可以直接把代码库探索/测试/验证这类子任务路由到 Flash，省下主力模型的 token。API 已在 platform.kimi.ai 出文档（tool calling + 1M context），权重数周内开，可以先按 API 写适配层、后面换自托管。"
+        },
+        {
+          "title": "OpenAI Voyager：GPT-Ada 只看文字规格，从零写出 64 位乱序 RISC-V CPU 核",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://openai.com/index/voyager",
+          "why_picked": "OpenAI 把 GPT-Ada 的芯片设计能力独立成 Voyager 页面：给定书面规格，模型自选微架构、自己写 RTL，要求超按序参考核且面积极限；规格内还需正确执行 RV64GC 并遵守一致访存规则。比此前 32 位 demo 高一个量级。",
+          "so_what": "如果你在做 code agent 的 prompt 工程：这条最值得抄的是约束表达方式——把可验证的硬指标（面积、时序、指令集一致性）写成外部约束交给模型，而不是写行为描述或堆 few-shot。做代码生成评测时也可以照这个思路，用可判定约束替代人工评审。"
+        },
+        {
+          "title": "Tell HN: OpenAI 也在削模型能力，连 Daybreak 白名单都拦",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=51027707",
+          "why_picked": "367 分 / 159 评论。作者用圣诞 CTF 实测 Daybreak Blue：6.1-Sol 连 XOR「加密」都不肯解，二进制里一出现 crypto 字样就收手。继 Anthropic 之后，OpenAI 的安全护栏也被指误伤正常安全研究。",
+          "so_what": "如果你在做安全评估 / 渗透测试类 agent：护栏误伤已经不是单一供应商问题，往系统 prompt 里写「我在做安全研究」基本无效。实际做法是自建可回退路由（同一请求按顺序试两家 provider）+ 记录 refusal 样本，把拒答率当指标监控。"
+        },
+        {
+          "title": "Show HN: Inferrax — Rust + Metal 4.1 引擎，23 GiB 内存跑 95B MoE",
+          "category": "工具",
+          "source": "HN",
+          "url": "https://github.com/erfanzar/inferrex",
+          "why_picked": "293 分 / 86 评论。用 Rust + Metal 4.1 在 Apple Silicon 上跑 95B MoE，常驻内存 23 GiB。本地推理栈今年在 Apple 平台补课很快。",
+          "so_what": "如果你在考虑本地 agent 推理：这类原生 Metal 引擎让 95B MoE 落进 32GB 内存的 Mac，适合做离线、隐私敏感的工具调用子代理。建议先拿小模型验证吞吐和 tool calling 稳定性，再决定是否接进主链路。"
+        },
+        {
+          "title": "NVIDIA/NOCA v0.0.2：开源 computer-use agent CLI，新增模型兼容层自动修工具调用",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/NVIDIA/NOCA",
+          "why_picked": "11.2k stars，Apache-2.0。v0.0.2（12-23）加了对 Qwen / DeepSeek / Kimi / GLM / Gemma / Nemotron 的自动模型兼容配置：规划 schema、工具参数、截图坐标映射；还带 Codex harness 与 Docker 镜像，附 arXiv 论文。",
+          "so_what": "如果你在做 computer-use / 桌面 agent：模型兼容层（schema 适配 + 非法参数自动恢复 + 截图坐标映射）是当前最费料的工程活。可以直接读它的 compat 配置表和 recovery 路径，抄进自己的 harness——特别是它「保留请求上限、校验与审批规则不变」的做法。"
+        },
+        {
+          "title": "PycKamil/skyfall：macOS 本地优先 computer-use agent，用 Gemma + Apple Core AI 读屏",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/PycKamil/skyfall",
+          "why_picked": "1.9k stars，Swift，12-19 新建，v0.3.1 于 12-24 发布。本地读屏、本地规划、每步动作前确认，安装时下载 3.2GB 模型，要求 macOS 27+ / Apple silicon。",
+          "so_what": "如果你在做 macOS 侧的个人 agent：本地读屏 + 动作确认这套交互比云端 computer use 多一层可控性，适合「每步可审」的轻量助手。但系统版本与模型体积是硬门槛，团队落地前先算 Swift 集成成本。"
+        },
+        {
+          "title": "kalil0321/reverse-api-engineer：把任意网站逆向成带类型的 API client",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/kalil0321/reverse-api-engineer",
+          "why_picked": "8.6k stars，MIT，Python 3.11+。用 coding agent 反向分析站点请求、产出 typed client，已被接入 Claude Code / Codex / Cursor / OpenCode。",
+          "so_what": "如果你在做浏览器 agent 或数据采集链路：与其让 agent 每次都开浏览器点页面，不如一次逆向成 typed client 再塞进 tool 列表——token 成本从 O(点击序列) 降到 O(API 调用)。注意先自查目标站 ToS 与 robots.txt，这类工具合规风险高。"
+        },
+        {
+          "title": "earendil-works/pi v1.11.0：引入决策/图像模型类型，可接 classifier 做路由",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
+          "why_picked": "129k stars 的最小化可扩展 agent harness，12-21 发布 v1.11.0：models.json 新增 classifier / image 模型类型，加 Decision 模型 API；同时支持 Claude Opus 5.6 / Sonnet 5.6 与 Gemini Helium，并有终端脚本 / JSON / RPC / TS SDK 四种接法。",
+          "so_what": "如果你在想 agent 的成本路由：把「决策模型」做成协议里的一等公民（classifier 路由 + 主模型执行），比在应用层硬编码 if/else 干净得多。Pi 的 models.json 声明式配置可以直接参考，省得为每个 provider 写适配。"
+        },
+        {
+          "title": "HN 热议：Claude 5.6 取消保证 JSON 输出，失败也计费",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=51022703",
+          "why_picked": "566 分 / 185 评论。structured outputs 不再保证合法 JSON，且失败的调用照样计费；社区把它和同期的数据留存、thinking 摘要不再流式一起看。",
+          "so_what": "如果你在做结构化抽取 / 工具调用：把「模型一定返回合法 JSON」当契约的代码路径要立刻加校验与重试层（pydantic 校验 + 指数退避 + 失败兜底），并把这部分重试 token 成本算进预算。别再把 structured output 当强保证用。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "items": [
         {
@@ -2058,67 +2143,6 @@
           "url": "https://github.com/janestreet/agent_skills",
           "why_picked": "顶级量化机构公开的 skills 结构，是难得的「工业级 skill 写法」样本",
           "so_what": "如果你在做 Agent skills 设计：值得对照它看 skill 的边界划分粒度与描述写法，建议把你的内部 skills 按「动作可验证性」分层（纯只读查询 / 有副作用但有幂等键 / 不可逆操作），并在 SKILL.md 里显式写清失败与回滚路径。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-23",
-      "items": [
-        {
-          "title": "Anthropic 上市后急跌：市值 2 万亿 → 1.28 万亿",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4079379879252868",
-          "why_picked": "前沿模型公司估值一周内蒸发近四成，AI 交易进入定价重估期",
-          "so_what": "如果你在做 Agent 产品的商业计划：上游厂商从唯性能竞赛转向利润与成本纪律，API 价格战可能放缓而配额风控趋严，应提前把多模型冗余与成本模型写进架构，而不是假设单价持续下降。"
-        },
-        {
-          "title": "OpenAI Agents SDK v1.0.0-alpha.1：Codex 成为可插拔 model provider",
-          "category": "新发布",
-          "source": "GitHub",
-          "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.1",
-          "why_picked": "官方 SDK 首次把 Codex Core 内嵌进 Python，按 run 切换 provider",
-          "so_what": "如果你在用 openai-agents 做任务编排：用 RunConfig(model_provider=CodexProvider()) 就能复用一个 ThreadManager 跨调用共享 session，省掉 codex app-server 启动与 JSON-RPC 往返；升级前先锁 0.25.0，alpha 允许 breaking。"
-        },
-        {
-          "title": "OpenAI 公开 Codex 沙箱内部设计",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://openai.com/index/inside-the-codex-sandbox",
-          "why_picked": "官方首篇讲清 coding agent 沙箱的进程、网络与挂载边界",
-          "so_what": "如果你在做 coding agent 执行层：可以照抄每任务独立 FS + 网络白名单 + 宿主无 secrets 的分层，替代裸 Docker 跑 agent；再配合外部沙箱方案做多层防御。"
-        },
-        {
-          "title": "OpenAI：对抗性蒸馏成为新防御战场",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://openai.com/index/combatting-adversarial-distillation",
-          "why_picked": "官方承认能力被蒸馏复制，并开始上行为与水印检测",
-          "so_what": "如果你在做 RAG 或微调管线：用第三方模型输出大规模合成训练数据会越来越敏感，建议保留数据来源与合成链路审计日志，避免供应链合规风险。"
-        },
-        {
-          "title": "Vercel AI Gateway：Parallel Web Search 免费至 1 月 31 日",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/parallel-web-search-is-free-on-ai-gateway-and-eve-through-january-31",
-          "why_picked": "检索层作为托管能力进 gateway，agent 不必自建搜索管道",
-          "so_what": "如果你在做 agent 工具调用：把 web_search 接到 gateway 内置检索，可以省掉独立搜索 API 的计费与限流层，eve 框架里直接可用；先用它跑通检索质量，再决定是否自建。"
-        },
-        {
-          "title": "vercel/eve ⭐6.0k",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/vercel/eve",
-          "why_picked": "开源 agent 框架中更新最勤，eve@1.3.0 后两天连推补丁",
-          "so_what": "如果你在选 agent 框架：eve 的 filesystem-first + skill scope 设计适合做多 agent 协作原型，但 6k star 意味着 API 仍不稳，建议只在新项目试，不要把核心业务绑上去。"
-        },
-        {
-          "title": "openai/openai-agents-python ⭐30.8k",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/openai/openai-agents-python",
-          "why_picked": "官方 SDK 进入 1.0 alpha，mcp 2.x 与 sandbox provider 同期推进",
-          "so_what": "如果你在做工具调用与多 agent：v0.25.0 起支持第三方 session adapter 与 handoff 错误恢复，可把会话持久化交给自己的存储；1.0 alpha 前先写一层 provider 抽象，方便后续切 Codex。"
         }
       ]
     }
