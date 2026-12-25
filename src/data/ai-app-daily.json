@@ -1,102 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-24",
-      "config_version": 25,
-      "items": [
-        {
-          "title": "Anthropic 发布 Claude Ship 测试版：PR Steward 修 CI、Claude Approvals 按仓库策略自动放行合并",
-          "url": "https://claude.com/resources/articles/introducing-claude-ship",
-          "source": "claude.com",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "Anthropic",
-          "labels": [
-            "coding-agent",
-            "code-review",
-            "agent-ui"
-          ],
-          "direction_note_prefix": "",
-          "why": "从「写代码」延伸到「审→修→放行」，agent 首次接管合并决策"
-        },
-        {
-          "title": "OpenAI 与思科开源 Shirudo：Codex 生成 eBPF shield，不重启就打补丁前的热修",
-          "url": "https://openai.com/index/introducing-shirudo",
-          "source": "openai.com",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "OpenAI / Cisco",
-          "labels": [
-            "security",
-            "ebpf",
-            "coding-agent"
-          ],
-          "direction_note_prefix": "",
-          "why": "agent 输出物从「代码/文本」变成可直接加载的内核保护程序"
-        },
-        {
-          "title": "Vercel AI Gateway 推 Audited ZDR：Baseten/Modal/Wafer 由第三方审计实测不落盘",
-          "url": "https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway",
-          "source": "vercel.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "Vercel",
-          "labels": [
-            "gateway",
-            "security",
-            "compliance"
-          ],
-          "direction_note_prefix": "",
-          "why": "「零留存」从合同自述变成可查审计报告，企业选型多一条硬指标"
-        },
-        {
-          "title": "Vercel AI Gateway 新增 canary ZDR 审计：投放独有 URL 抓「推理路径外读取 prompt」",
-          "url": "https://vercel.com/changelog/ai-gateway-now-runs-canary-zdr-audits",
-          "source": "vercel.com",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "Vercel",
-          "labels": [
-            "gateway",
-            "observability",
-            "security"
-          ],
-          "direction_note_prefix": "",
-          "why": "一次性审计 → 持续探测，ZDR 有了运行时监测手段"
-        },
-        {
-          "title": "Vercel AI Gateway 支持 extraction models：ScaleDown Extract-1 直接按字段结构化抽取",
-          "url": "https://vercel.com/changelog/ai-gateway-now-supports-extraction-models",
-          "source": "vercel.com",
-          "category": "API 包装器",
-          "importance": "actionable",
-          "developer": "Vercel / ScaleDown",
-          "labels": [
-            "gateway",
-            "structured-output",
-            "extraction"
-          ],
-          "direction_note_prefix": "",
-          "why": "发票/合同抽取不用再自己拼 prompt+校验，带置信度与 offset"
-        },
-        {
-          "title": "Hugging Face：如何构建并长期维护一个 agentic evaluation（三纪元方法论）",
-          "url": "https://huggingface.co/blog/agentic-evals",
-          "source": "huggingface.co",
-          "category": "其他",
-          "importance": "read-only",
-          "developer": "Hugging Face",
-          "labels": [
-            "evals",
-            "benchmark",
-            "traces"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "把 eval 从「答案对不对」推到「轨迹与多 agent 产出」，附八步流程"
-        }
-      ]
-    },
-    {
       "date": "2026-11-25",
       "config_version": 25,
       "items": [
@@ -3151,6 +3055,70 @@
           ],
           "direction_note_prefix": "",
           "why": "全双工替代回合制，桌面协作延迟可压到交互实时（arXiv）"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "config_version": 29,
+      "items": [
+        {
+          "title": "Amazon Bedrock AgentCore 第三方 guardrails 正式 GA：五家安全厂商检测结果直接进 AgentCore policy",
+          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+          "source": "aws.amazon.com",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "AWS",
+          "labels": [
+            "guardrails",
+            "agent-policy",
+            "gateway"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "把已有安全厂商接进 gateway 统一放行/拒绝，agent 护栏不再各写各的"
+        },
+        {
+          "title": "Vercel Labs 开源 vgpu：给 agent 用的 WebGPU 库，无 GPU 的沙箱里也能渲染 shader 并自检像素",
+          "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+          "source": "vercel.com",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "Vercel Labs",
+          "labels": [
+            "agent-tooling",
+            "webgpu",
+            "verification"
+          ],
+          "direction_note_prefix": "",
+          "why": "让 coding agent 自己看渲染结果修 shader，视觉产出第一次可自动验收"
+        },
+        {
+          "title": "claude-agent-acp v0.120.0：客户端可中止 monitor 任务，会话协议补上监控生命周期",
+          "url": "https://github.com/agentclientprotocol/claude-agent-acp/releases/tag/v0.120.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "read-only",
+          "developer": "agentclientprotocol",
+          "labels": [
+            "acp",
+            "agent-protocol"
+          ],
+          "direction_note_prefix": "",
+          "why": "ACP 补齐长时监控任务的控制面，多客户端接入 agent 会话更可治理"
+        },
+        {
+          "title": "NousResearch hermes-agent v1.1.1：修 Hermes Mobile 对 v1.1.0 gateway 的登录，并汇总 45 个 PR",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "read-only",
+          "developer": "NousResearch",
+          "labels": [
+            "agent-harness",
+            "desktop"
+          ],
+          "direction_note_prefix": "",
+          "why": "开源 agent harness 进入补丁节奏，桌面/移动多端共用同一 gateway"
         }
       ]
     }
