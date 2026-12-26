@@ -1,102 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-25",
-      "config_version": 25,
-      "items": [
-        {
-          "title": "pydantic-ai v2.74.0：把 computer tool 契约并入核心，ComputerTool 成为原生工具",
-          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.74.0",
-          "source": "github.com",
-          "category": "Agent 框架",
-          "importance": "actionable",
-          "developer": "pydantic",
-          "labels": [
-            "agent",
-            "computer-use",
-            "sdk"
-          ],
-          "direction_note_prefix": "",
-          "why": "computer_use 进核心，agent 的屏幕操作工具不再各自造轮子"
-        },
-        {
-          "title": "OpenAI Agents SDK v0.26.0 与 v1.0.0-alpha.2：跨 worker 恢复中断会话与待审批",
-          "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.2",
-          "source": "github.com",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "openai",
-          "labels": [
-            "agent",
-            "checkpoint",
-            "sdk"
-          ],
-          "direction_note_prefix": "",
-          "why": "长跑 agent 的检查点格式已改，读端必须先升级"
-        },
-        {
-          "title": "Microsoft Foundry Ignite 2026：Insights 直连 Agent Optimizer，多轮评估 GA",
-          "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/",
-          "source": "devblogs.microsoft.com",
-          "category": "基础设施",
-          "importance": "strategic",
-          "developer": "microsoft",
-          "labels": [
-            "evals",
-            "agent",
-            "observability"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "trace 里的失败样本自动变成可测优化项"
-        },
-        {
-          "title": "Vercel Sandbox 全部切换 Managed Images：universal 镜像内置 Claude Code 与 Pi",
-          "url": "https://vercel.com/changelog/all-sandbox-runtimes-now-use-vercel-managed-images",
-          "source": "vercel.com",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "vercel",
-          "labels": [
-            "sandbox",
-            "runtime",
-            "agent"
-          ],
-          "direction_note_prefix": "",
-          "why": "沙箱镜像 nightly 滚动含 coding agent，可复现需 pin digest"
-        },
-        {
-          "title": "Anthropic 66 家客户访谈：coding agent 正把软件能力带给非技术岗",
-          "url": "https://www.anthropic.com/research/working-with-ai",
-          "source": "anthropic.com",
-          "category": "其他",
-          "importance": "read-only",
-          "developer": "anthropic",
-          "labels": [
-            "agent",
-            "enterprise",
-            "economics"
-          ],
-          "direction_note_prefix": "",
-          "why": "企业侧瓶颈从写码转到 code review 与审批"
-        },
-        {
-          "title": "iFood 用编码 agent 铺 15000 个仓库：单次推理 0.04 美元，漏洞修复翻倍",
-          "url": "https://openai.com/business/customer-stories/ifood",
-          "source": "openai.com",
-          "category": "垂直应用",
-          "importance": "actionable",
-          "developer": "openai",
-          "labels": [
-            "coding-agent",
-            "cost",
-            "platform"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "异步 agent 平台化的成本与验收口径可直接照抄"
-        }
-      ]
-    },
-    {
       "date": "2026-11-26",
       "config_version": 25,
       "items": [
@@ -3119,6 +3023,117 @@
           ],
           "direction_note_prefix": "",
           "why": "开源 agent harness 进入补丁节奏，桌面/移动多端共用同一 gateway"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "config_version": 29,
+      "items": [
+        {
+          "title": "Vercel AI Gateway 上架 Kimi K3.2 Flash：1M 上下文、比 K3.1 Pro 便宜 85%+",
+          "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+          "source": "vercel.com",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "Vercel",
+          "labels": [
+            "gateway",
+            "model-routing",
+            "cost"
+          ],
+          "direction_note_prefix": "",
+          "why": "统一 API 一键接入，含自动 fallback 与费用追踪"
+        },
+        {
+          "title": "OpenAI Agents SDK Python 0.30.0：initial guardrail 输入格式可配置，修好 resumed handoff",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "openai",
+          "labels": [
+            "agent-harness",
+            "guardrails",
+            "durable-execution"
+          ],
+          "direction_note_prefix": "",
+          "why": "长任务恢复与入口护栏可控，直接关系生产稳定性"
+        },
+        {
+          "title": "vercel/eve eve@1.28.0：MCP 发现 SEP-2640 skills、OpenTelemetry 内置导出、沙箱网络 proxy 规则",
+          "url": "https://github.com/vercel/eve/releases/tag/eve%401.28.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "vercel",
+          "labels": [
+            "agent-runtime",
+            "mcp",
+            "observability",
+            "sandbox"
+          ],
+          "direction_note_prefix": "",
+          "why": "开源 agent 运行时补齐技能发现、OTel 与网络策略"
+        },
+        {
+          "title": "PraisonAI v4.10.0：工具不重复执行、整轮硬超时、预算熔断（默认 $1.00）",
+          "url": "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.10.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "MervinPraison",
+          "labels": [
+            "agent-framework",
+            "cost-control",
+            "reliability"
+          ],
+          "direction_note_prefix": "",
+          "why": "把成本上限与超时做成框架默认，减少失控运行"
+        },
+        {
+          "title": "PeerEval：用「同行评审」给 LLM 排名的开放工具包与榜单（PRD Peer Rank）",
+          "url": "https://arxiv.org/abs/2612.39779",
+          "source": "arxiv.org",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "—",
+          "labels": [
+            "evaluation",
+            "benchmark",
+            "leaderboard"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "按评审者自身受评质量加权，削弱单一裁判偏好（arXiv）"
+        },
+        {
+          "title": "HandyMem：写入路径零 LLM 调用的端侧对话记忆（Android / iPhone / Pi 5 全跑通）",
+          "url": "https://arxiv.org/abs/2612.39825",
+          "source": "arxiv.org",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "—",
+          "labels": [
+            "agent-memory",
+            "on-device",
+            "retrieval"
+          ],
+          "direction_note_prefix": "[RAG]",
+          "why": "规则+交叉编码器替代 LLM 写记忆，手机端内存与电省下（arXiv）"
+        },
+        {
+          "title": "36氪：大厂集体关停 Agent——AI 智能体进入淘汰赛",
+          "url": "https://www.36kr.com/p/4126520917091072",
+          "source": "36kr.com",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "—",
+          "labels": [
+            "market",
+            "agent-product"
+          ],
+          "direction_note_prefix": "",
+          "why": "消费级 agent 产品退潮信号，与周末供给荒同期"
         }
       ]
     }

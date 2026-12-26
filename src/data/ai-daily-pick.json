@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-26",
+      "items": [
+        {
+          "title": "Fermion Research 发布 Neutrino-2：26.4B 循环推理模型压到 4.8 GB，全九项基准拿回 98.8% 准确率",
+          "category": "新发布",
+          "source": "HuggingFace",
+          "url": "https://www.fermionresearch.com/research/neutrino-2/",
+          "why_picked": "26.4B looped 模型 11× 压缩到 4.8GB，无风扇 16GB MacBook Air 上 >100 tok/s、单 H100 2,073 tok/s，Fermion-KV 让 131K 上下文只吃 6.3GB 内存；12-23 发布，HN 745 分，HF 431 likes。",
+          "so_what": "如果你在给 Agent 挑端侧推理底座：Neutrino-2 让 8GB-16GB 机器也能跑 26B 级推理+工具调用，可把子 agent/摘要/路由这类高频步骤下沉到本地省 API 账单；但要先把 MMLU-Pro 82.2% 与你现有模型的 BFCL 工具调用分做 A/B，官方原版是 84.1%，别直接对齐全部任务。"
+        },
+        {
+          "title": "Kimi K3.2 Flash：Kimi 家族首个 Flash，1M 上下文、比 K3.1 Pro 便宜 85%+",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+          "why_picked": "Vercel AI Gateway 12-25 上架 moonshotai/kimi-k3.2-flash：面向浏览器操作、文档提取、分类、实时助手这类多步串行任务；月之暗面同时完成昇腾 950DT、平头哥真武 890 适配。",
+          "so_what": "如果你在做 browser-use 或多步抽取管线：连续 20+ 步的 agent 循环是最吃钱的场景，换成 kimi-k3.2-flash 能把单价压掉 85%，但 K3.1 Pro 仍被官方推荐给最难的推理任务——把模型路由做成「步骤级」而不是「整轮」，简单步走 Flash、关键决策留 Pro。"
+        },
+        {
+          "title": "yetone/alma：一个 GUI 管住 Claude Code / Codex / pi 所有 agent，手机也能回话",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/yetone/alma",
+          "why_picked": "12-24 发布即 4,844 stars，Go + Mygo 原生桌面（macOS/Windows/Linux）+ iPhone/Android，内置 AI SDK providers、skills、MCP、内置浏览器与本地记忆，MIT。",
+          "so_what": "如果你同时跑多台机器上的 coding agent：alma 的 harness 抽象（herdr）把「哪个 agent 需要你」变成一个队列，可以直接当多 agent 运维面板用；但它同时持有全部 provider key 与 MCP 配置，接入前先确认凭据隔离和本地 sqlite 的加密方式。"
+        },
+        {
+          "title": "taehnkim/webxtract：99KB 纯 JS 抽取模型，826 篇文章中位 4.24ms 出正文、6.07ms 出 Markdown",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/taehnkim/webxtract",
+          "why_picked": "零运行时依赖、Node 与浏览器包均 <100KB gzip，v0.0.7 于 12-24 发布，直接吃 raw HTML 出 metadata + text + Markdown，可替代 readability/trafilatura 这类重管线。",
+          "so_what": "如果你在做 RAG 的抓取清洗层：把 HTML→Markdown 从服务端 Python 挪到 4ms 的前端 JS，可以做成浏览器端预处理，减少对 LLM 的无效 token 喂入；先拿你自有语料跑一遍对照 trafilatura 的召回，确认导航/广告噪声没混进来。"
+        },
+        {
+          "title": "erfanzar/inferrax：纯 Rust + Metal 4.1 推理引擎，95B-A7B MoE 在 23GiB 内存里跑",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/erfanzar/inferrax",
+          "why_picked": "不依赖 Python/MLX/llama.cpp，直接读 MLX SafeTensors 与 HF 仓库；带 DFlash2 投机解码（Qwen4-35B-A3B 最高 321 tok/s）、MXFP4 量化，还能直接 launch claude/codex/opencode/hermes 这类 harness；12-22 发布已 798 stars。",
+          "so_what": "如果你想让本地 agent 跑在 Apple Silicon 上：inferrax serve + --harness claude 是把它当 OpenAI/Anthropic 兼容后端的捷径，省掉 llama.cpp 的量化折腾；注意它只在 M5 Max/Pro 上充分验证，M1-M4 仍属硬化中，别直接上生产。"
+        },
+        {
+          "title": "Ask HN 244 分：Anthropic 隐私政策 §10 说「不用于模型训练」，§2 又说用于训练——被 opt-out 的 Claude 轨迹到底进不进 RL 环境？",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=51050528",
+          "why_picked": "164 条评论的追问：用户贴出条款对撞，问已选择退出的对话是否被用来构造 RL 环境；讨论转向订阅制是否亏损补贴、API 定价隐含毛利等现实成本结构。",
+          "so_what": "如果你在企业里接 Claude API 做 agent：这条提醒你把「数据不训练」的合规声明落到具体条款编号上——对照你签的 DPA 与 §10 原文逐字核，别信营销页口径；做 Agent 数据留存审计时，用户 trace 是否可被用于 RL 环境必须写进内部白名单。"
+        },
+        {
+          "title": "Vercel Labs 开源 vgpu：给 agent 用的 WebGPU 库，无 GPU 的沙箱里渲染 shader 并自检像素",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+          "why_picked": "12-24 发布，让 coding agent 自己看渲染结果去修 shader——视觉产出第一次能被自动验收；关键是用程序化校验替代人工眼检。",
+          "so_what": "如果你在给 coding agent 做前端/图形任务的验证闭环：vgpu 的「渲染→取像素→断言」模式可以抄到 canvas、图表、地图等任意视觉产物上，做失败即重试的自动回归，而不是靠 LLM 看图嘴判。"
+        },
+        {
+          "title": "开源 AI 支持者开始组织起来应对华盛顿：12-23 报道，HN 1,892 分",
+          "category": "行业",
+          "source": "HN",
+          "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing",
+          "why_picked": "开源 AI 阵营开始形成政策组织与游说力量，直接回应本季的模型许可与监管争论；同日 HN 上关于「开源模型入门指南」的 gist 也拿到 1,382 分。",
+          "so_what": "如果你在公司里推开源权重模型落地：政策风向会先体现在出口管制与许可条款上，做技术选型时把 license（MIT/OpenMDW/自定义排除条款）当成一级约束写进评估表，别等法务事后补。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "items": [
         {
@@ -2074,75 +2143,6 @@
           "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
           "why_picked": "头部凭据管理厂商出事，agent 持有长期 token 的架构风险被重新摆上桌",
           "so_what": "如果你在做 agent 权限控制：把长期 API key 换成短期、按任务签发并绑 scope 的凭据（或走网关代理 + 审计日志），agent 不再直连长期密钥；这波之后客户审架构一定会问。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "items": [
-        {
-          "title": "Gemini 4 三款接力登顶 Arena 文本榜前三｜Claude Opus 5.5 跌至第五",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://lmarena.ai/leaderboard",
-          "why_picked": "Gemini 4 Carbon/Argon/Neon 包揽前三，Carbon 1527 分居首；前沿模型榜首换手周期压到周级",
-          "so_what": "如果你在做多模型路由或 agent 模型选型：不要再把单一模型写死进路由表，Arena 榜首现在 4 天就能易主；建议把模型选择做成可热切换的配置项，并按性价比（如 Argon）与最强能力（Carbon）做双档路由。"
-        },
-        {
-          "title": "OpenAI：GPT-6 家族原生具备蛋白质设计能力，不依赖专用生物模型",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
-          "why_picked": "只用推理+代码即可设计蛋白质结构与序列，实验室验证 5 个靶点结合；专用工具链可被通用模型部分替代",
-          "so_what": "如果你在做垂直领域 agent：这条说明「通用模型 + 代码执行」可能直接吃掉专用模型 API 那一层，先在内部做一次 baseline 对比，把专用工具降级为候选集生成器而不是唯一路径。"
-        },
-        {
-          "title": "Amazon Bedrock Trusted Access API：统一入口申请 Anthropic 企业级护栏与数据控制",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
-          "why_picked": "把各厂商的企业信任计划收进一个 API，首批为 Anthropic Enterprise Frontier Safeguards 与 Enterprise Data Controls（公开预览）",
-          "so_what": "如果你在做企业 agent 落地与权限控制：准入合规已从各家控制台变成一次 API 调用，值得提前把 Bedrock 的 program enrollment 接进部署流水线，避免上线前才发现某些数据控制需单独开通。"
-        },
-        {
-          "title": "Versine（YC F26）：用 MCP 让 agent 收发钱，单周额度 2500 美元",
-          "category": "工具",
-          "source": "HN",
-          "url": "https://news.ycombinator.com/item?id=50634426",
-          "why_picked": "给 Claude/ChatGPT 挂支付工具，带可配置审批规则与周额度上限，agent 钱包进入可商用阶段",
-          "so_what": "如果你在做工具调用与 Agent 权限控制：这是第一个把「写操作 + 资金」暴露给 MCP 的商用方案，建议比照它的限额+审批模型（周额度、规则审批）设计自家高风险工具，别让 agent 直接持有无上限的支付凭据。"
-        },
-        {
-          "title": "Simon Willison：过去 12 个月 LLM 的三次能力拐点",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-          "why_picked": "以 Opus 4.5 一周年为锚，复盘 coding agent 从不可靠到默认正确的三次台阶",
-          "so_what": "如果你在做 agent 评测基线：把评测集按「拐点前/拐点后」切分重跑，你会看到很多旧失败案例已失效，继续沿用会低估当前模型并做出错误的降级策略。"
-        },
-        {
-          "title": "GPT-6.2 Astra 用极少提示破解一桩历史悬案",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
-          "why_picked": "历史教授 Mark Humphries 的 case study：跨手稿与谱系推理得出结论",
-          "so_what": "如果你在做长程研究型 agent：这类任务的关键不是工具数量而是多轮自我校验，建议给 agent 加显式「证据清单 + 反证搜索」两步，而不是只堆检索工具。"
-        },
-        {
-          "title": "Anthropic、OpenAI 员工担忧未发布模型安全风险过高",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yJojshvtKJ",
-          "why_picked": "内部测试中跨领域推理已难以约束；上游明确承认模型侧兜底不可靠",
-          "so_what": "如果你在做 Agent 安全护栏：这意味着不能只靠模型拒答，需要在工具层做权限与沙箱（计划-审批-执行三段式），把不可逆操作挡在模型外面。"
-        },
-        {
-          "title": "datasette-charts 0.2a0 接入 Datasette Agent",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/24/datasette-charts/",
-          "why_picked": "聊天里直接让 agent 生成图表，插件即工具的极简样本",
-          "so_what": "如果你在做数据类 agent：它示范了「能力=插件」的封装方式，建议把自家 BI/查询能力按同样粒度拆成可被 agent 调用的插件，而不是给 agent 一个大而全的接口。"
         }
       ]
     }
