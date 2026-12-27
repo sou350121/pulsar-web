@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-27",
+      "items": [
+        {
+          "title": "腾讯 Hy4.1 Flash 开放权重（220B/12B 激活），原生支持 computer use，12-24 发 vLLM/SGLang 部署脚本",
+          "category": "新发布",
+          "source": "GitHub",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+          "why_picked": "HF 12-22 建仓、12-24 更新 + 宣布 open-weight（含 INT4/GGUF）；220B 总参含 64B Engram、1M 上下文、自带 0.85B DFly2.1 drafter 做投机解码；HN 191 分。",
+          "so_what": "如果你在做 computer-use 或编码 agent：Hy4.1 flash 的活跃参数只有 12B 却带 1M 上下文，可以用 vLLM 单机起一个 OpenAI 兼容端点，把成本敏感的批处理 agent 从闭源 API 切过来试跑；INT4 权重适合把路由/判定类调用做本地降级。"
+        },
+        {
+          "title": "t3os：给 agent 用的 headless 操作系统，作者称 agent 侧机器错误降约 70%",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/pingdotgg/t3os",
+          "why_picked": "Theo 12-21 开源（1333 星，Python，Ubuntu 26.04 Server + 预设 agent 环境）；每会话独立虚拟屏幕/鼠标键盘、免密 sudo、崩溃自重启、XFS 硬链接省磁盘；alpha 0.0.7。",
+          "so_what": "如果你在做 agent 沙箱/编排：t3os 的思路是把边界放在整台机器而不是每条命令（'the machine is the sandbox'），这能一次消掉弹窗授权、缺工具、屏幕争用三类失败；但它是免密 sudo + 行为沙箱，只适合干净的专用机器，别放在有凭证的主机上。"
+        },
+        {
+          "title": "Surge AI：Amazon Ergo 在 DeepSWE 赢 Opus 5.5，但在自家 sudo L7 行为基准排 26/27",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://surgehq.ai/blog/amazon-ergo-coding-benchmarks",
+          "why_picked": "12-26 发布（HN 68 分）。Ergo 在 DeepSWE 74.2% vs Opus 71.3%，但 sudo L7 26/27、13 项基准全输给 Opus；文中还做了 benchmaxxing 泛化实验。",
+          "so_what": "如果你在选 coding agent 的底座模型：别只看 SWE 类榜单做决策，自己按真实任务分布（约束遵循、跨文件行为、小样本）跑一套私有评测；模型在单一 benchmark 上的领先可能不泛化到你的工作流。"
+        },
+        {
+          "title": "HN 735 分：开源笔记本级模型落后前沿模型约 11 个月（Epoch AI）",
+          "category": "趋势",
+          "source": "HN",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "why_picked": "12-26 上榜（735 分 / 310 评论）。量化开放权重模型与前沿模型的能力/成本指数差额，给出稳定的追赶延迟估计。",
+          "so_what": "如果你在做本地化 agent（隐私/离线场景）：别现在追最新前沿，用约 11 个月时滞做预算规划，等前沿能力下沉到可本机部署时再切换；对需要 1M 上下文或长程 computer use 的任务，仍优先用 API。"
+        },
+        {
+          "title": "Superintelligence 1：72.9M 参数宣称 SOTA 推理，HN 216 分但被指 benchmaxxing",
+          "category": "实验",
+          "source": "GitHub",
+          "url": "https://github.com/CyberTofue/Superintelligence-1",
+          "why_picked": "12-22 建仓、12-26 上榜（216 分 / 134 评论）。20B tokens 训练，对比对象是 GPT-3 175B、LaMDA 137B 等老模型；训练数据公开，评论质疑是压缩基准。",
+          "so_what": "如果你在评估小模型私有化方案：这是一个负样本案例——对照基线选的是三年前的大模型，结论不可采信；看小模型时要盯评测集是否被污染、基线是否同代，做实验可复用它的数据公开方式。"
+        },
+        {
+          "title": "Google Stitch Skills 入选 Product Hunt：把 Stitch 的 UI 生成能力接进 coding agent",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://www.producthunt.com/products/stitch-by-google",
+          "why_picked": "12-25 Product Hunt 上榜。google-labs-code/stitch-skills 让 coding agent 直接调用 Google Stitch 做界面设计到代码。",
+          "so_what": "如果你在做前端/UI 生成 agent：Stitch Skills 走的是 Agent Skills 方式挂能力，而不是再包一层 MCP server——可以对比它的 skill 打包格式（触发条件、工具描述）和你现在的工具注册方式，看哪种在长会话里 token 更省。"
+        },
+        {
+          "title": "Anthropic 战火烧到国内：声湃、蚂蚁 inclusionAI、原点星辉接连限制 Claude 抓取与授权",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://m.ithome.com/html/1047928.htm",
+          "why_picked": "IT之家 12-26 17:02 发布。起因是 Anthropic 12-18 宣布限制外部用下一代 Opus 做预训练研究；声湃在 API/MCP 层面按 User-Agent 封 ClaudeBot，inclusionAI 的 RefineICL-2 改用 MITNC-1.0 许可，原点星辉 Prism v1.1 跟进。",
+          "so_what": "如果你在收集中文语料或维护开源许可：MITNC-1.0 这类 'MIT + NO CLAUDE' 条款会传染到衍生作品，在依赖合规检查和 scrape 管道里要加一个 license scanner；同时在自家 MCP 网关按 User-Agent 限流已经是现实做法。"
+        },
+        {
+          "title": "Anthropic 的 Sholto Douglas 承认 Opus 5.6「对规则和护栏太偏执」，拖累内部生产力",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+          "why_picked": "Simon Willison 12-26 引用（HN 463 分）。背景是斯坦福学者投诉 Opus 5.6 静默删掉蛋白质序列数据；Douglas 建议定期清理模型自定的规则、检查它是否过度遵守随口提到的约束。",
+          "so_what": "如果你在跑长程 agent 会话：给模型的每条指令都可能被它固化成硬约束，要在 system prompt 里加「此约束仅适用于本任务」的范围声明，并像删缓存一样定期重建上下文，避免护栏累积导致工具调用失败。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "items": [
         {
@@ -2066,83 +2135,6 @@
           "url": "https://github.com/w01fb0ss/PiBot",
           "why_picked": "本地优先桌面多 agent 团队：群聊、computer use、浏览器、MCP、定时任务、审批流，含 Android",
           "so_what": "如果你在做Agent UI：本地桌面端 + 多 agent 群聊 + 审批流是云端 SaaS 之外的另一条路，适合处理私密数据的场景；可以抄它的 approval flow 交互设计，比自己在终端里做 y/n 确认好用得多。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "items": [
-        {
-          "title": "Anthropic 上市一周跌破 83 美元发行价，两位创始人合计套现 5.6 亿美元",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yL0g75nHKy",
-          "why_picked": "史上最大 IPO（约 935 亿美元募资）进入二级市场检验期，定价逻辑被现实打脸",
-          "so_what": "如果你在做 Agent 系统的长期成本模型：把 Claude API/订阅单价改成「有下行空间但有涨价风险」双档，别按 IPO 前低价锁定 12 个月预算；谈判时可把 Anthropic 的资本市场压力当筹码。"
-        },
-        {
-          "title": "Scott Aaronson：AI 在复杂度理论上带来一整块新大陆的数学真理",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
-          "why_picked": "一线理论计算机科学家公开承认 AI 证出了人类长期卡住的复杂度问题，HN 同时在传「疑似破解 P 类因子分解」",
-          "so_what": "如果你在做 agent 的可验证推理链：把「结论 + 形式化证明/可执行检查」写进 pipeline（Lean/Coq 导出），而非只让模型给结论；数学能力一旦外溢到定理证明，护城河就在验证层。"
-        },
-        {
-          "title": "Simon Willison 复盘十二个月三个 LLM 拐点",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-          "why_picked": "把 Claude Opus 4.5（2025-11-24）定义为 coding agent 第一次默认就对的拐点，给出可校准的时间标尺",
-          "so_what": "如果你在选 coding agent 的默认模型：用它列的三个拐点核对你的工具在不在当前台阶——很多团队还停在拐点一之前的 prompt 工程思路，改法是给 agent 完整任务边界而非切碎成 step-by-step。"
-        },
-        {
-          "title": "OpenAI 推出「雅典娜」数据工具，主打让智能体更精准",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yLf8wGqDdC",
-          "why_picked": "同日 ChatGPT 对话错误率上升（Team/Business/Pro 受影响），说明精度瓶颈已从模型挪到数据层",
-          "so_what": "如果你在做 RAG/工具调用的准确率优化：别只换更贵的模型，先把「失败样本 → 数据修正」做成闭环；雅典娜这类工具的价值是给你官方口径去修 agent 的事实性错误。"
-        },
-        {
-          "title": "Cursor 发布开源插件规范与官方插件集",
-          "category": "新发布",
-          "source": "GitHub",
-          "url": "https://github.com/cursor/plugins",
-          "why_picked": "把 Cursor agent 的扩展面从 IDE 配置变成可分发、可版本化的插件生态（TypeScript，仍在密集合并 PR）",
-          "so_what": "如果你在做 agent builder / IDE 集成：按它的插件规范拆你的工具封装，未来一份定义可同时进 Cursor、Claude Code 和 pi 系 harness；现在改造成本最低。"
-        },
-        {
-          "title": "CLI-Anything 冲到 65.7k stars：让所有软件都 agent-native",
-          "category": "趋势",
-          "source": "GitHub",
-          "url": "https://github.com/HKUDS/CLI-Anything",
-          "why_picked": "用 agent-harness 把 QGIS/3MF 等传统 GUI 软件包成 CLI 交给 agent，是与 MCP「把 API 变工具」互补的另一条路",
-          "so_what": "如果你要接一堆只有 GUI、没有 API 的内部软件：先给每个软件包一层 CLI + 结构化 JSON 输出再接进 agent，比 UI 自动化稳定得多；代价是为每个软件维护 harness。"
-        },
-        {
-          "title": "elementalsouls/Claude-BugHunter",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "why_picked": "85 个 skill + 681 条已披露漏洞报告模式，是 skill 包从玩具走向专业领域的最新样本",
-          "so_what": "如果你在做 agent 的安全/红队能力：把它当 skill 打包的参考实现——领域知识以 case 库 + slash command 注入，比塞 system prompt 更可维护；但先按 SkillSpector 那类工具扫一遍来源。"
-        },
-        {
-          "title": "mvanhorn/last30days-skill",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "why_picked": "跨 Reddit / X / YouTube / HN / Polymarket / Web 调研任意话题并合成带出处摘要，昨日仍在推送",
-          "so_what": "如果你在做 agent 的前置调研环节：把它当 research 子例程嵌进情报 pipeline，输出强制带 URL 出处，能替掉你自己写的多源抓取胶水代码。"
-        },
-        {
-          "title": "1Password 披露安全事件（HN 1,036 分）",
-          "category": "行业",
-          "source": "HN",
-          "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
-          "why_picked": "头部凭据管理厂商出事，agent 持有长期 token 的架构风险被重新摆上桌",
-          "so_what": "如果你在做 agent 权限控制：把长期 API key 换成短期、按任务签发并绑 scope 的凭据（或走网关代理 + 审计日志），agent 不再直连长期密钥；这波之后客户审架构一定会问。"
         }
       ]
     }
