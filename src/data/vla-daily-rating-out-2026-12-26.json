@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "model": "deepseek-flash",
+  "total": 3,
+  "counts": {
+    "⚡": 0,
+    "🔧": 1,
+    "📖": 2,
+    "❌": 0
+  },
+  "parse_error": "",
+  "parse_failed": false,
+  "papers": [
+    {
+      "title": "JASPER: Joint Action-State Prediction with Embedding Regularization",
+      "authors": "",
+      "url": "https://tldr.takara.ai/p/2612.40588",
+      "source": "hf-papers",
+      "match_level": "A",
+      "keywords_matched": [
+        "diffusion policy"
+      ],
+      "already_covered": true,
+      "abstract_snippet": "World-action models (WAMs) mostly use future prediction as a training signal and report limited benefit from imagining the future at test time. We argue that this stems from two design choices: frozen encoders, whose representations are not shaped by prediction, and action-conditioned predictors, which restrict imagination to the outcomes of candidate actions. We present JASPER, an end-to-end latent world-action model that jointly learns the encoder, an action-unconditioned future predictor, and",
+      "pub_date": "2026-12-24",
+      "rating": "📖",
+      "reason": "论文指出，world-action model 之所以在推理时“设想未来”收益有限，是因为它使用了冻结编码器，并以动作作为条件；为此提出联合动作-状态预测，并加入表示正则化，使训练信号同时塑造表征和动作预测。摘要没有给出真实机器人实验证据，属于方法上有相邻性的工作，建议持续关注。",
+      "affiliation": ""
+    },
+    {
+      "title": "SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation",
+      "authors": "",
+      "url": "https://tldr.takara.ai/p/2612.40948",
+      "source": "hf-papers",
+      "match_level": "A",
+      "keywords_matched": [
+        "VLA",
+        "vision-language-action",
+        "robot manipulation",
+        "visuomotor"
+      ],
+      "already_covered": true,
+      "abstract_snippet": "Vision-language-action (VLA) models and visuomotor policies have advanced robot manipulation, yet their generalization to unseen environments remains limited by the lack of environment diversity in training data. Real-world data collection is costly, while existing synthetic data generation approaches often struggle to simultaneously achieve environment diversity, visual realism, scalability, and efficiency. We introduce SplatWorlds, a generative robot data engine built on 3D Gaussian Splatting",
+      "pub_date": "2026-12-24",
+      "rating": "🔧",
+      "reason": "该论文用 3D Gaussian Splatting 构建世界模型，程序化生成大量视觉多样的操作环境，把低成本合成数据作为 VLA 和 visuomotor 策略的训练数据，直接针对训练环境中多样性不足导致泛化受限的问题。可复用点在于用 3DGS 扩增数据并把数据加入训练，研究者可以本周内接入。",
+      "affiliation": ""
+    },
+    {
+      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "authors": "",
+      "url": "https://tldr.takara.ai/p/2612.41455",
+      "source": "hf-papers",
+      "match_level": "B",
+      "keywords_matched": [
+        "world model"
+      ],
+      "already_covered": true,
+      "abstract_snippet": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world",
+      "pub_date": "2026-12-24",
+      "rating": "📖",
+      "reason": "该论文提出免训练方法，用于编辑交互式自回归世界模型已生成的内容，使单个参考图构建的可探索环境在导航中支持事后修改。工作侧重场景编辑和交互式内容生成，没有涉及机器人操作或 VLA 动作训练，仅在世界模型方向上有参考价值。",
+      "affiliation": ""
+    }
+  ]
+}
