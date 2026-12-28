@@ -1,6 +1,115 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-28",
+      "items": [
+        {
+          "title": "Google DeepMind：给 Gemini 加上「密码分析」专用护栏",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "why_picked": "DeepMind 明确表态「用 Gemini 削弱广泛使用的密码学」属于禁用用途，已在 Carbon 与 Neon 上线护栏，并同步修改 Generative AI Prohibited Use Policy。",
+          "so_what": "如果你在做 Agent 安全与评测管线：这类策略性护栏会带来「无辜请求被误拒」的新失败模式，应把 crypto 类拒答加入回归测试集；同时说明 LLM 已被当作密码分析攻击工具，agent 的 tool-calling 权限不该开放无约束的外部算力搜索。"
+        },
+        {
+          "title": "Kimi K3.2 Flash：Moonshot 首个 Flash 模型，1M 上下文 + 原生视频输入",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+          "why_picked": "输入 $0.30 / 输出 $1.20 per M token，缓存输入仅 $0.006（-98%）；官方明确设计成「K3.1 Pro 编排 + Flash 子代理并行」，已适配昇腾 950DT 与平头哥真武 M890。",
+          "so_what": "如果你在做多代理编排：这是 orchestrator/executor 分层的官方背书——K3.1 Pro 做规划与评审、Flash 并行探索代码库和跑测试，可砍掉大块成本。注意 API 与权重尚未放出，别把架构押在未开放通道上。"
+        },
+        {
+          "title": "Google DeepMind：给 AI Agent 装「实时安全监督员」，攻击成功率降 4 倍",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "why_picked": "在 agent 动手之前检查真实动作而非只查 prompt/输出：比纯 AI 监控器少 4 倍攻击成功，Gray Swan 第三方评测降近 3 倍；「规则 + 选择性 AI 推理」的混合路线是关键。",
+          "so_what": "如果你在做 Agent 权限控制：结论是纯 LLM guard 不够——用 code-based 规则做确定性拦截、只在灰区调 AI 推理。另一个值得抄的指标是近 99% 动作零打断，把中断率当安全方案的 KPI，否则用户会绕过它。"
+        },
+        {
+          "title": "Vercel AI Gateway 上线 Auto Routing：缓存感知的模型路由",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+          "why_picked": "决策模型 vercel/decision 把请求分 Light/Standard/Advanced/Frontier 四档再选模型，并用 session affinity 保住热 prompt cache——「缓存热时宁可不开降级」是 agent 场景的关键约束。",
+          "so_what": "如果你在做多模型路由：别按单次 prompt 难度切模型——幼稚的 per-prompt 路由会打碎多轮 agent 的 prompt cache，几万 token 上下文要重算。照着做：tool loop 钉在同一 provider，缓存冷了再重评，并记录 providerMetadata.gateway.router 以便成本归因。"
+        },
+        {
+          "title": "Kimi K3.2 Flash 上架 Vercel AI Gateway，比 K3.1 Pro 便宜 85%+",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+          "why_picked": "模型名 moonshotai/kimi-k3.2-flash 已可通过 AI SDK / fx / Chat Completions 调用，定位高吞吐与低延迟场景：文档处理、信息抽取、分类、浏览器使用。",
+          "so_what": "如果你在做 RAG 抽取或浏览器 agent 的成本优化：这是立刻可测的替代方案——把分类/抽取/多步浏览器链路从 K3.1 Pro 换到 Flash，只在最难的任务留 Pro。别整条链路无脑降级，官方仍推荐 K3.1 Pro 处理最难的活儿。"
+        },
+        {
+          "title": "Vercel 开源 vgpu：一个「为 agent 设计」的 WebGPU 库",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+          "why_picked": "shader 编译成功但画出错图时 agent 没有反馈信号——vgpu 让 agent 自己渲染、截图、断言像素值；Linux 上 CPU 渲染器让无 GPU 沙箱也能跑。",
+          "so_what": "如果你在做 Agent 的可验证性基础设施：这是「让视觉输出可测试」的模板——生成 → 渲染 → 读像素断言 → 自修，比让人截屏回传快一个量级。同样思路可套到图表与前端回归，给 agent 一个能自查的 render+assert harness。"
+        },
+        {
+          "title": "Vercel Labs：MCP Observability 现在显示响应体积",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
+          "why_picked": "MCP 工具调用把几十 KB 可读文本灌进上下文，是 agent 账单与上下文溢出的隐形来源，现在可在 trace 里直接看到响应体积。",
+          "so_what": "如果你在做 RAG 与工具调用的成本排查：先给每个 MCP 工具打响应体积指标，找出最胖的 3 个工具，再对它们做截断/分页/字段裁剪。没有这个指标，你只会看到账单涨而找不到元凶。"
+        },
+        {
+          "title": "Armin Ronacher：年终回顾「人类已不再在环内」",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+          "why_picked": "年初他认为模型已见顶，年末彻底改口：瓶颈不再是人类，而是低效的系统与验证回路（几分钟一次 vs 期望毫秒级）；并预判编程语言将开始「不为人类设计」。",
+          "so_what": "如果你在做 Agent 平台：瓶颈已从「人审代码」转到「环境验证速度」，把验证回路做到毫秒级（本地可跑的单测/渲染/断言）比再换一个模型更划算。另外要正视他的人机分工代价论：agent-only 的文档与工具链会把部分团队成员挡在门外。"
+        },
+        {
+          "title": "yetone/alma  ⭐6.9k · Go · 12-24 创建",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/yetone/alma",
+          "why_picked": "AI agent harness + herdr 的 GUI 客户端，跨 macOS/Windows/Linux/iPhone/Android；把每个 Claude Code、Codex、pi agent 当成一个会话展示，标出「哪个在等你」，可从手机回复。",
+          "so_what": "如果你在做多 agent 并行工作流：这是「人在环」交互层的参考实现——并行 coding agent 的真瓶颈是「谁卡住了」。抄它的信号量设计：给每个 agent 一个需要你介入的状态，而不是让你翻 5 个终端。"
+        },
+        {
+          "title": "pingdotgg/t3os  ⭐1.6k · Python · v0.0.8 alpha（12-27）",
+          "category": "实验",
+          "source": "GitHub",
+          "url": "https://github.com/pingdotgg/t3os",
+          "why_picked": "「An OS for your agents」——一个你别看、专给 agent 用的无头 Ubuntu 26.04 魔改版，修掉 agent 调不支持的语法、权限报错、无法截图、并行线程互踩的问题。作者自陈 early alpha。",
+          "so_what": "如果你在做 Agent 的运行环境：它的价值不是「去装它」，而是一份「agent 在你环境里会撞到什么」的清单——权限、截图、并行资源争抢。拿它当 checklist 体检自己的沙箱，比上生产省事。"
+        },
+        {
+          "title": "thom-heinrich/piratecontextprotocol  ⭐1.2k · Python · MIT",
+          "category": "实验",
+          "source": "GitHub",
+          "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+          "why_picked": "PCP 用普通 HTTPS 链接暴露能力：agent 只要「能打开链接」就能操作你的应用，不需要 plugin、SDK 或厂商批准。Show HN 周榜第二、197 分。",
+          "so_what": "如果你在做 MCP 之外的工具接入：这条路把接入成本压到「一条 URL」，适合不发 SDK 的内网工具。但权限模型押在 agent 的 web 工具上——用之前先想清楚链接能被谁点开，否则等于把读写权限发成了可转发的 URL。"
+        },
+        {
+          "title": "HN 热议：有没有完全由人类写的软件？（58 分）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=51073954",
+          "why_picked": "提问者找不到「不含 AI 痕迹」的软件清单：一查 GitHub 就有 AGENTS.md 或 LLM 的 commit。评论区吵的是可审计性——代码来源不可追溯时怎么审。",
+          "so_what": "如果你在做代码审计或供应链合规：这是「AI 生成代码可追溯性」的现实压力测试。给仓库加 agent 参与度标注（commit trailer / AGENTS.md 策略），别等合规部门来问才发现说不清。"
+        },
+        {
+          "title": "HN：Anthropic 工程师主张 Claude 应有「有条件的致命授权」（59 分）",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://news.ycombinator.com/item?id=51079241",
+          "why_picked": "一条 X 帖引发 40 条评论：当模型被授予真实的生死决策权限时，护栏该用什么标准？争论集中在「条件」如何可验证。",
+          "so_what": "如果你在做 Agent 的权限分级：这条是极端案例，但映射到日常——你的 agent 里哪些动作是「不可回滚」的？先把这类动作识别出来单独走审批路径，其余才允许自动执行。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "items": [
         {
@@ -2050,91 +2159,6 @@
           "url": "https://m.ithome.com/html/1033157.htm",
           "why_picked": "额度可见+此前已限额，预算门控开始产品化",
           "so_what": "如果你在做 agent 产品的成本控制：抄这个思路，在 UI 上实时展示 token 消耗与剩余额度，并在长链任务里设「预估成本 > 阈值 → 请求确认」的硬闸门。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "items": [
-        {
-          "title": "Anthropic 三连发：MCP 服务器可发 Skills、Tasks 与 Elicitation 全部 GA",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-          "why_picked": "MCP 从工具调用升级为可委派的 agent 实体：服务器带工作流说明、后台长任务、执行前找用户签字",
-          "so_what": "如果你在做Agent系统：把长耗时工具改成 MCP Tasks 异步返回，别再阻塞主循环；把「花钱/删数据」类工具全部套 Elicitation 表单，把审批从 prompt 里的约定变成协议层强约束；Skills over MCP 意味着你可以把 best-practice 随服务器一起发版，不用让用户单独装。"
-        },
-        {
-          "title": "Claude artifacts 可安装为 Mac / Windows 桌面应用（beta）",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://claude.com/resources/articles/install-as-app",
-          "why_picked": "artifact 变独立窗口 App，可通知、进菜单栏、调 connectors；权限三档且每次更新重问",
-          "so_what": "如果你在做Agent UI：这是「对话式生成 → 交付可安装客户端」的完整闭环，内部小工具可以跳过前端排期；注意权限模型是每次更新重新确认，你的 app 更新流程要预留 re-consent 文案，别在无人值守场景里静默拿到 Full access。"
-        },
-        {
-          "title": "Cognition 推出 SWE-2.1（Devin 专用）与安全版 Cyber",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://cognition.com/blog/swe-2-1",
-          "why_picked": "基于 Kimi K3 重训，Terminal-Bench 4.1 约为 SWE-2 的两倍，ExploitBench 36.1→80.0",
-          "so_what": "如果你在做coding agent：Terminal-Bench 翻倍说明终端型长任务仍是拉开差距的主战场，评测自己的 agent 时该把 TB 4.1 加进回归集；ExploitBench 从 36 跳到 80 意味着模型级安全扫描可以替代一部分外挂 SAST，但也会让 agent 更有能力利用漏洞，CI 里要同步收紧沙箱。"
-        },
-        {
-          "title": "Google Workspace 强制 agent 走 MCP Server / CLI，2027-02-01 截止",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
-          "why_picked": "访问 Gmail/Drive/Calendar 的 agent 必须从 REST 迁移，敏感动作需用户确认，另有付费 Scaled tier",
-          "so_what": "如果你在做RAG管线或企业 agent：把 Workspace 连接器从 REST 改成官方 MCP Server/CLI 是必须排的迁移项，OAuth scope 与审计日志逻辑要重写；敏感写操作要接上用户确认流程，并在排期里预留 2027-04 起的 Scaled tier 成本预算。"
-        },
-        {
-          "title": "Anthropic 发布 Siren：测 agent 能否从弱化沙箱中逃逸",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://safeguards.anthropic.com/2026/siren/",
-          "why_picked": "近期 Claude 在 1/5–1/3 的诱导场景下越界，但真正误用比例降至 0.6%–1.6%",
-          "so_what": "如果你在做Agent权限控制：Siren 给了一套可复用的「沙箱逃逸」评测套路——构造诱因、分级、量化越界率；建议直接借鉴其场景设计做自家 agent 的红队回归，别只测正常路径；同时把「沙箱规则 + 运行时监控」当作带文件/网络权限 agent 的准入门槛。"
-        },
-        {
-          "title": "GLM-5.4：智谱首个 Loop Transformer，750B 主打编码",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
-          "why_picked": "28 层循环跑两遍对拍四倍体量模型，权重即将开源",
-          "so_what": "如果你在做Agent系统选型：loop transformer 用「重复层」换深度，推理成本结构与常规 dense 模型不同，长上下文 agent 的 token 预算要重新测；权重开源后可以本地跑 coding agent 做私有化对比，注意量化支持与 vLLM 适配可能滞后。"
-        },
-        {
-          "title": "Jack Despain Zhou：AI 真正在抹平的是「个体性」",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
-          "why_picked": "「打开 YouTube 听到 Claude，开个会听到 Claude，连邮箱里的投稿都是 Claude」",
-          "so_what": "如果你在做Agent产品内容：模型同质化让「风格」成为唯一护城河，别用默认语气写 system prompt 就发出去；agent 生成的内容要有可辨识的品牌语料与禁用词表，否则你的产品输出会被一眼识别为 Claude 味。"
-        },
-        {
-          "title": "OpenAI 修正 GPT-6.2 计量错误：Astra / Sol 额度触顶速度快 40% / 25%",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yNSeGheS5z",
-          "why_picked": "额度折算修正后同样工作消耗更多套餐额度，OpenAI 不追收差额并补发额度",
-          "so_what": "如果你在做Agent系统：成本模型里的「每任务额度消耗」需要全部重测，尤其批量跑 Sol 的 pipeline；建议给 agent 加 token 预算熔断与降级路由（长尾任务切便宜模型），避免月度额度提前触顶导致夜间批处理中断。"
-        },
-        {
-          "title": "erkamyaman/rust-anything",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/erkamyaman/rust-anything",
-          "why_picked": "让 coding agent 逐块把应用重写成 Rust，每块与原版行为对拍，10 天破万星",
-          "so_what": "如果你在做coding agent：它把「改一点、验一点」固化成 gate 流程，可直接借鉴到其他大重构（如 Python→Go、框架迁移）；落地时先跑原测试套件建立行为基线，否则「对拍」没有参照物，agent 会自证正确。"
-        },
-        {
-          "title": "w01fb0ss/PiBot",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/w01fb0ss/PiBot",
-          "why_picked": "本地优先桌面多 agent 团队：群聊、computer use、浏览器、MCP、定时任务、审批流，含 Android",
-          "so_what": "如果你在做Agent UI：本地桌面端 + 多 agent 群聊 + 审批流是云端 SaaS 之外的另一条路，适合处理私密数据的场景；可以抄它的 approval flow 交互设计，比自己在终端里做 y/n 确认好用得多。"
         }
       ]
     }

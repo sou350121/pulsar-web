@@ -1,95 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-27",
-      "config_version": 25,
-      "items": [
-        {
-          "title": "Claude 新增「Install as App」：对话里直接生成并安装桌面应用",
-          "url": "https://36kr.com/p/4085949016746627",
-          "source": "36kr.com",
-          "category": "UI/UX 工具",
-          "importance": "strategic",
-          "developer": "Anthropic",
-          "labels": [
-            "agent-ui",
-            "desktop-app"
-          ],
-          "why": "🎯 agent-ui：聊天框只是过渡，装成 App 才是交互新形态"
-        },
-        {
-          "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
-          "url": "https://huggingface.co/blog/training-swarms",
-          "source": "huggingface.co",
-          "category": "Agent 框架",
-          "importance": "strategic",
-          "developer": "huggingface",
-          "labels": [
-            "multi-agent",
-            "trl",
-            "evals"
-          ],
-          "why": "多智能体不会自动变强：协作能力必须靠 TRL 训练，附可复现实验"
-        },
-        {
-          "title": "Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language",
-          "url": "https://www.together.ai/blog/distilling-kimi-into-qwen",
-          "source": "together.ai",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "together-ai",
-          "labels": [
-            "post-training",
-            "distillation",
-            "lora"
-          ],
-          "why": "260 美元训 LoRA 把大模型能力灌进 27B，cookbook 可直接复现"
-        },
-        {
-          "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
-          "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-          "source": "huggingface.co",
-          "category": "基础设施",
-          "importance": "read-only",
-          "developer": "ggml-org",
-          "labels": [
-            "local-inference",
-            "amd",
-            "benchmark"
-          ],
-          "why": "本地推理选型有了公开可比数据：量化×构建×上下文的 AMD 实测曲线"
-        },
-        {
-          "title": "sqlite3_rsync: Database Remote-Copy Tool For SQLite",
-          "url": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
-          "source": "simonwillison.net",
-          "category": "基础设施",
-          "importance": "actionable",
-          "developer": "sqlite",
-          "labels": [
-            "sqlite",
-            "backup",
-            "ops"
-          ],
-          "why": "不用先造完整本地副本就能跨机同步 SQLite，小磁盘实例的备份解法"
-        },
-        {
-          "title": "MCP Turns Two, and Servers Now Send Instructions With Their Tools",
-          "url": "https://blog.pebblous.ai/blog/mcp-turns-two-skills-over-mcp/en/",
-          "source": "blog.pebblous.ai",
-          "category": "其他",
-          "importance": "read-only",
-          "developer": "—",
-          "labels": [
-            "mcp",
-            "skills",
-            "protocol"
-          ],
-          "why": "MCP 两周年：server 随工具下发使用说明，与 Claude Skills 路线合流"
-        }
-      ]
-    },
-    {
       "date": "2026-11-28",
       "config_version": 25,
       "items": [
@@ -3030,6 +2941,124 @@
           ],
           "direction_note_prefix": "[evaluation]",
           "why": "guardrail 过敏反噬产出：要定期清规则、查是否过度合规"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "config_version": 30,
+      "items": [
+        {
+          "title": "OpenBot v0.96.9：本地优先多 agent 桌面工作台，把 Codex/Claude Code/Gemini/Grok 放进同一 workspace",
+          "url": "https://github.com/openbot-hub/openbot/releases/tag/v0.96.9",
+          "source": "github.com",
+          "category": "UI/UX 工具",
+          "importance": "strategic",
+          "developer": "openbot-hub",
+          "labels": [
+            "agent-ui",
+            "multi-agent",
+            "local-first"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "4 家编码 agent 同屏协作，同日连发三版（v0.96.7-9），19.8k 星",
+          "note": "v0.96.9 于 12-27 21:45 UTC 发布；桌面端含工作流线程等待原因提示、Signal/Telegram 消息不丢的会话切换修正。"
+        },
+        {
+          "title": "Kohaku-Lab/Karyo 开源 agent 循环内核：Python/TS/Rust/C 多语言，调度与并发由你定义",
+          "url": "https://github.com/Kohaku-Lab/Karyo/releases/tag/v0.2.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "Kohaku-Lab",
+          "labels": [
+            "agent-loop",
+            "sdk",
+            "multi-language"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "只做顺序保证的 agent loop 库，0.2.0 补齐 TS/Rust 并兼容 0.1 会话",
+          "note": "12-25 首次公开，v0.2.0 于 12-26 20:57 UTC 发布；star 5，早期项目。"
+        },
+        {
+          "title": "DeepMind 给 Gemini（Carbon/Neon）上密码学专用防护，同步收紧生成式 AI 禁用政策",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "source": "deepmind.google",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "Google DeepMind",
+          "labels": [
+            "guardrail",
+            "safety",
+            "policy"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "护栏从「拒答攻击」变「按密码学领域整类限制」，会误伤安全研究请求",
+          "note": "官方称仅影响极少量特定请求；防御性安全（PQC 迁移、代码审计）仍可用。HN 166 分。"
+        },
+        {
+          "title": "Termexo v0.31.0-beta.2：MIT 本地优先 AI 编程终端新增跨项目工作中心与 Issue 交付",
+          "url": "https://www.oschina.net/news/504567",
+          "source": "oschina.net",
+          "category": "垂直应用",
+          "importance": "actionable",
+          "developer": "Termexo",
+          "labels": [
+            "coding-agent",
+            "desktop",
+            "workflow"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "Ctrl+Shift+K 汇总所有项目等待输入/待审批/失败事项，回跳保留分屏",
+          "note": "默认正式版仍为 v0.30.0，0.31 为 beta；MIT，Windows/macOS/Linux。"
+        },
+        {
+          "title": "desplega-ai/agent-swarm v2.25.0：每个 worker 容器启动即发独立 token，密钥按后缀名脱敏",
+          "url": "https://github.com/desplega-ai/agent-swarm/releases/tag/v2.25.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "read-only",
+          "developer": "desplega-ai",
+          "labels": [
+            "agent-swarm",
+            "security",
+            "infra"
+          ],
+          "direction_note_prefix": "",
+          "why": "多 agent 编排的运行期密钥隔离开始补课，1.3k 星",
+          "note": "12-27 02:59 UTC 发布；同时 bump agent-fs 0.18.57→0.18.64。"
+        },
+        {
+          "title": "Armin Ronacher《Endings and Beginnings》：agentic engineering 年终复盘，瓶颈已从人转向「系统验证太慢」",
+          "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+          "source": "lucumr.pocoo.org",
+          "category": "其他",
+          "importance": "strategic",
+          "developer": "Armin Ronacher",
+          "labels": [
+            "agentic-engineering",
+            "opinion",
+            "dev-tooling"
+          ],
+          "direction_note_prefix": "",
+          "why": "他认定语言与工具将先为 agent 设计而非人，文档被压成 agent 可读",
+          "note": "Simon Willison 同日推荐：「已退出这场对话的人的声音恰恰最需要」。"
+        },
+        {
+          "title": "Simon Willison：深度用 coding agent 后对技术债的容忍度「一路下跌」",
+          "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+          "source": "simonwillison.net",
+          "category": "其他",
+          "importance": "read-only",
+          "developer": "Simon Willison",
+          "labels": [
+            "coding-agent",
+            "tech-debt",
+            "opinion"
+          ],
+          "direction_note_prefix": "",
+          "why": "重构从「排期」变成 side quest 提示词，技术债的权衡前提被改写",
+          "note": "12-27 评论，回应 Colin Percival 访谈。"
         }
       ]
     }
