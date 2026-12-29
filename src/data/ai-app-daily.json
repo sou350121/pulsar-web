@@ -1,40 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-28",
-      "config_version": 25,
-      "items": [
-        {
-          "title": "DeepSeek 灰度测试「本轮消耗额度」：逐维度拆解缓存命中/未命中与输出成本",
-          "url": "https://m.ithome.com/html/1033157.htm",
-          "source": "IT之家",
-          "category": "API 包装器",
-          "importance": "actionable",
-          "developer": "DeepSeek",
-          "labels": [
-            "cost-observability",
-            "prompt-cache"
-          ],
-          "direction_note_prefix": "",
-          "why": "对话侧首次把 token 成本透明化，也可反推 agent 成本模型"
-        },
-        {
-          "title": "Claude Code 核心成员 Thariq Shihipar 转投 OpenAI，并反思 Vibe Coding 的下一代形态",
-          "url": "https://www.36kr.com/p/4087449994181000",
-          "source": "36氪",
-          "category": "其他",
-          "importance": "strategic",
-          "developer": "OpenAI / Anthropic",
-          "labels": [
-            "coding-agent",
-            "human-in-the-loop"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "提出现代码农写规格、AI 写实现的分工，正对 agent 交互层设计"
-        }
-      ]
-    },
-    {
       "date": "2026-11-29",
       "config_version": 25,
       "items": [
@@ -3059,6 +3025,87 @@
           "direction_note_prefix": "",
           "why": "重构从「排期」变成 side quest 提示词，技术债的权衡前提被改写",
           "note": "12-27 评论，回应 Colin Percival 访谈。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "config_version": 30,
+      "items": [
+        {
+          "title": "Amazon Bedrock Managed Agents for OpenAI（preview）：在 Bedrock 上托管运行 OpenAI Codex agent loop",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+          "source": "aws.amazon.com",
+          "category": "Agent 框架",
+          "importance": "strategic",
+          "developer": "aws",
+          "labels": [
+            "agent-runtime",
+            "stateful-agents",
+            "bedrock"
+          ],
+          "direction_note_prefix": "",
+          "why": "托管 agent loop + 会话态留 Bedrock，工具执行留在自有算力与身份体系内。"
+        },
+        {
+          "title": "WEX × AWS：用 AgentCore 搭共享、带身份感知的 MCP Gateway，约 6,500 人共用",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+          "source": "aws.amazon.com",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "aws",
+          "labels": [
+            "mcp",
+            "gateway",
+            "identity"
+          ],
+          "direction_note_prefix": "",
+          "why": "人和 agent 走同一套 Okta 鉴权的 MCP 网关，企业落地的可抄模板。"
+        },
+        {
+          "title": "OpenAI Codex Cloud 新增 iPhone/iPad 应用实时预览：无需 Mac 和 Xcode",
+          "url": "https://readhub.cn/topic/8zEoaoh3Ybj",
+          "source": "readhub.cn",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "openai",
+          "labels": [
+            "codex",
+            "agent-ui",
+            "mobile"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "在 ChatGPT 手机端描述→即时浏览器预览 iOS 应用，原型循环搬到手机上。"
+        },
+        {
+          "title": "pydantic-ai v2.85.0：MCP server skills 可延迟加载，子 agent 中途加载仍受 task 控制",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "pydantic",
+          "labels": [
+            "agent-framework",
+            "mcp",
+            "context-management"
+          ],
+          "direction_note_prefix": "",
+          "why": "MCP(include_skills=True) 按需 deferred 加载，压缩期保留 run 级状态。"
+        },
+        {
+          "title": "Bedrock 基模 EOL 治理：Active→Legacy→EOL 生命周期，把模型退场设计进架构",
+          "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+          "source": "aws.amazon.com",
+          "category": "基础设施",
+          "importance": "read-only",
+          "developer": "aws",
+          "labels": [
+            "model-lifecycle",
+            "evaluation",
+            "LLMOps"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "多数团队把模型当永久资产，Legacy 通知来了才慌；给出设计期就绪做法。"
         }
       ]
     }

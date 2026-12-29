@@ -1,6 +1,107 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-29",
+      "items": [
+        {
+          "title": "Claude Desktop 被逆向出隐藏「设备检查」模块 umber-finch，Anthropic 承认测试后静默移除",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+          "why_picked": "HN「Time to DeClaude」破千分，Anthropic 员工在 X 认领测试、零公告，本地客户端反检测与合规审计被摆上台面",
+          "so_what": "如果你在做 Agent 安全边界：先审自己客户端/插件安装后的出站流量与远程开关，别把「反滥用」写成无审计的后门；企业采购要加一条客户端二进制可复现与变更告知条款。"
+        },
+        {
+          "title": "FastAPI 0.169.0 正式内置 MCP：app.mcp() 一行把 FastAPI 路由变成 FastMCP 工具",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/fastapi/fastapi/releases/tag/0.169.0",
+          "why_picked": "12-27 合并 PR #17036，Streamable HTTP 挂 /mcp，复用 FastAPI 依赖注入做鉴权，Python 后端接 Agent 的门槛再降一档",
+          "so_what": "如果你在做工具层/RAG API：用 uv add \"fastapi[standard,mcp]\" 直接给现有路由加 @mcp.tool，鉴权复用 Depends(token) 而不是再写一套 MCP server；注意 tool 描述由 docstring + 类型注解生成，要写清楚。"
+        },
+        {
+          "title": "Amazon Bedrock Managed Agents for OpenAI（预览）：AWS 托管 Codex harness 循环，会话状态留 Bedrock",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+          "why_picked": "12-28 发布，IAM role session + MCP 工具 + 客户侧执行环境，逃掉自己写 agent loop 的运维",
+          "so_what": "如果你在做长时 agent 编排：把会话持久化/上下文裁剪/中断恢复外包给 BMA，只保留 tools、执行环境与 IAM 边界；注意它吃 inference profile ID（global.openai.gpt-5.6-luna）而不是 foundation model ID。"
+        },
+        {
+          "title": "WEX 生产级 MCP Gateway 复盘：6,500 人 + 大量 agent 共用一个身份感知网关",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+          "why_picked": "12-28，Okta 身份透传到每次工具调用、拒绝共享服务账号——企业 MCP 权限治理的可抄作业模板",
+          "so_what": "如果你在做 Agent 权限控制：别用共享 service account，改成「谁发起就用谁的 token/权限」，AgentCore identity 网关负责透传与审计；这样 agent 越权时能追到人。"
+        },
+        {
+          "title": "DeepSeek 研究员刘胜与年终长文：反对 Anthropic 式闭源垄断，谈「大睡理论」与 RSI",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+          "why_picked": "HN 240 分（12-28）；他负责 DeepSeek V4.1 主注意力 kernel，把中美竞争比作镜像冷战的安全困境",
+          "so_what": "如果你在做开源模型评估：这篇是理解「闭源拥有 AGI」叙事的一手材料，值得当作观察指标而非结论；关注 RSI/安全困境论述对开源许可与监管辩论的影响。"
+        },
+        {
+          "title": "Ray-lea/Argus ⭐41.8k（周增 1.1 万）· Rust · AGPL-3.0",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Ray-lea/Argus/releases/tag/v0.10.0",
+          "why_picked": "Rust + GPUI 的 Windows 任务管理器，v0.10.0 于 12-28 发布；内置 MCP 只读查询（进程/性能/历史/服务）默认关，本地 agent 拿到了系统观测口",
+          "so_what": "如果你在做本地 Agent 环境：Argus 的 MCP 只读接口是「agent 自诊断机器为什么卡」的最小可用数据源，默认关闭值得学——把危险能力默认关+显式授权。"
+        },
+        {
+          "title": "Leonxlnx/cinetic ⭐15.2k · TypeScript · MIT",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Leonxlnx/cinetic",
+          "why_picked": "v3.1.0 于 12-26 发布：给 coding agent 的动效设计 Skills，写脚本→动画→配乐→自检导出，交付成片+可改代码",
+          "so_what": "如果你在做 Agent Skills 分发：cinetic 展示了「Skill 产出双件套（成片+可改代码）」的范式，比纯 prompt 更可复现；可以 npx skills add 装进 Claude Code/Codex 试做 launch 视频。"
+        },
+        {
+          "title": "Thysrael/Horizon ⭐22.6k · Python · MIT",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Thysrael/Horizon",
+          "why_picked": "12-28 GitHub 周榜第 5：自建多源新闻雷达（RSS/HN/Reddit/GitHub/X），评分去重后生成中英文日报，和照見同赛道",
+          "so_what": "如果你在做信息采集+日报：Horizon 的「评分→去重→配额均衡→双语 Markdown」pipeline 值得抄来对比照見的采集层；注意其来源覆盖 X/Telegram 的合规成本。"
+        },
+        {
+          "title": "Ansible Galaxy 官方 registry 遭零日攻击下线：12-07 起下载的 collection 需校验完整性",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise",
+          "why_picked": "12-26 发现、12-28 Red Hat 承认；攻击者被指或使用 AI 工具，供应链攻击被 AI 加速",
+          "so_what": "如果你在做 Agent 工具供应链：把 collection/依赖完整性校验和锁文件纳入 CI，别信任镜像缓存；同时给 agent 的 shell 工具默认加「下载即扫描」钩子。"
+        },
+        {
+          "title": "Bitget Wallet 否认被入侵：4 个冒充其 AI Agent 工具的恶意包被 PyPI 隔离",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://readhub.cn/topic/8zEgjPrMMye",
+          "why_picked": "12-29 报道，恶意包窃私钥+改转账地址，AI agent 工具名成了投毒新壳",
+          "so_what": "如果你在用第三方 Agent 工具：装前核验发布者/签名与下载量，别用名字像官方的包；CI 里对 PyPI 依赖做 provenance 校验。"
+        },
+        {
+          "title": "前 OpenAI / Anthropic 研究人员宣誓证词：指为赶发布压低安全标准（两家均否认）",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://www.gelonghui.com/live/2832522",
+          "why_picked": "12-29 多州检察长诉讼材料，称有人绕过 agent 安全审查；未认定指控，但对 agent 安全团队是警示",
+          "so_what": "如果你在做 Agent 安全评审：给发布流程留可审计的 gate（谁批准、跳过哪些测试），别让「赶进度」成为默认路径；关注后续诉讼披露的内部流程文件。"
+        },
+        {
+          "title": "HN：Mistral AI 披露 breach，要求 Vibe Sandbox 用户轮换凭据（141 分，12-28）",
+          "category": "行业",
+          "source": "HN",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+          "why_picked": "HN 讨论集中在 vibe 类沙箱默认凭据的边界；媒体细节有限，官方 bulletin 未公开，谨慎对待",
+          "so_what": "如果你在用托管 sandbox 跳板：立刻轮换 Vibe Sandbox 相关 key，并给沙箱凭据设短 TTL + 最小权限；不要复用生产 token。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "items": [
         {
@@ -2074,91 +2175,6 @@
           "url": "https://github.com/google-labs-code/stitch-skills",
           "why_picked": "Agent Skills 开放标准的官方样例",
           "so_what": "如果你在统一多 agent 的 skill 格式：这批 skill 遵循 Agent Skills 开放标准并面向 Stitch MCP，可作为跨 coding agent（Claude Code / Codex / Cursor）复用的模板参考，重点看其 SKILL.md 结构与工具声明方式。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "items": [
-        {
-          "title": "OpenAI 起诉苹果窃取商业秘密",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yPKHvylsvk",
-          "why_picked": "OpenAI 与苹果从 ChatGPT 入 iPhone 合作走到诉讼，硬件+模型层关系重构",
-          "so_what": "如果你在做 agent 硬件的供应链与 SDK 集成：假设任何平台方都可能切断分发通道，把模型侧 invocation 层抽象成自有网关（如 MCP/OpenAI-compatible proxy），并在合同里写清供应商接口的不可阻断条款，别把 agent 产品绑死在单一设备平台。"
-        },
-        {
-          "title": "Vercel Workflow SDK 5.8 新执行引擎：agent 循环开销降至 0.9s",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/workflows-speculative-execution",
-          "why_picked": "step 间 p75 开销 85ms→7ms，256 并行 fan-out 函数耗时省 14x，可重试 step 投机执行",
-          "so_what": "如果你在做长链 agent 编排：升级到 workflow@5.8.0 前先审计每个 step 的幂等性，把 stepId 当 idempotency key 传给下游（如 Stripe 扣款），不可重试的加 maxRetries=0 opt-out，才能吃到投机执���带来的 12x 延迟收益。"
-        },
-        {
-          "title": "Together 开源 Hurdle：面向 API/文档/skills 的 agent 评测库",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/togethercomputer/hurdle",
-          "why_picked": "npm 库直接跑 Claude Code / Codex 真实任务，code check+guard+LLM judge 三层评分，可比 MCP 开关前后",
-          "so_what": "如果你在做 MCP server 或开发者平台：用 `npx hurdle init` 写 10-20 个任务，跑「装/不装 MCP」两组条件，用 guard 规则（如禁止开 GPU 集群）挡越权，得到 pass rate 后再决定 skill 文案怎么改，而不是靠手感。"
-        },
-        {
-          "title": "iFood 用 Remote Agents Platform 管理 15,000 个仓库的编码 agent",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://openai.com/business/customer-stories/ifood",
-          "why_picked": "REST API 提交提示+环境→隔离沙箱 runner 执行→返回 merge request，安全平台修复漏洞数翻倍",
-          "so_what": "如果你在做企业内部 coding agent：别用长驻 agent 进程，照 iFood 做「API 提交 + 一次性沙箱 runner + MR 回传」三段式，让 agent 产物走 code review 而不直推主干，天然获得审计与回滚。"
-        },
-        {
-          "title": "Pax by Pydantic 上线：Pydantic 类型约束进 agent 输出",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://www.producthunt.com/products/pydantic",
-          "why_picked": "Schema 即接口契约，替代手写 JSON 修补",
-          "so_what": "如果你在做 tool calling / 结构化输出：把 agent 的 response schema 收口到 Pydantic 模型并用 Pax 校验，失败时把 ValidationError 结构化回灌给模型重试，比正则修补 prompt 更稳。"
-        },
-        {
-          "title": "llama.cpp 推出 AMD Ryzen / Radeon 官方 benchmark dashboard",
-          "category": "趋势",
-          "source": "HuggingFace",
-          "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-          "why_picked": "PP512/TG128/上下文扩展三曲线可跨 build、量化对比，本地推理有公开基线",
-          "so_what": "如果你在做本地 agent 推理部署：用该 dashboard 选定底层硬件+量化组合后再定 SLA，重点盯 Context scaling 曲线——长上下文 agent 的 throughput 衰减常在 8k 之后骤降。"
-        },
-        {
-          "title": "Claude Code 核心人物反思 Vibe Coding 的未来",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4087449994181000",
-          "why_picked": "从「连改到对」转向可控可审计的协作方式，呼应 harness/评测工具潮",
-          "so_what": "如果你在做 coding agent 的工作流：把 vibe 迭代升级为「计划 diff → 人工确认 → 执行 → 回归测试」四段，并用 harness 记录每次 session 的写操作以便回滚。"
-        },
-        {
-          "title": "HF 博文 Swarms, Flocks, Gangs：如何训练 agent 群沟通",
-          "category": "实验",
-          "source": "HuggingFace",
-          "url": "https://huggingface.co/blog/training-swarms",
-          "why_picked": "两卡 H200 5 小时约 $50 可复现；核心结论：拼上下文不等于性能增益，沟通要训练",
-          "so_what": "如果你在做 multi-agent 编排：先别加 agent，用一个 agent + 更好的工具描述做 A/B；真要扩，就选小模型并做通信训练（监督消息格式），否则纯 prompt 拼上下文往往更慢更贵。"
-        },
-        {
-          "title": "Together 把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B 教新语言",
-          "category": "实验",
-          "source": "Web",
-          "url": "https://www.together.ai/blog/distilling-kimi-into-qwen",
-          "why_picked": "小模型继承大模型目标语言能力，低成本多语 agent 路径",
-          "so_what": "如果你在做多语 agent：别直接上线大模型做翻译层，先用大模型生成目标语数据蒸馏进 27B，再让 27B 承担日常对话路由，大模型只兜底长尾。"
-        },
-        {
-          "title": "DeepSeek 灰度「消耗额度」可视化展示对话成本",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://m.ithome.com/html/1033157.htm",
-          "why_picked": "额度可见+此前已限额，预算门控开始产品化",
-          "so_what": "如果你在做 agent 产品的成本控制：抄这个思路，在 UI 上实时展示 token 消耗与剩余额度，并在长链任务里设「预估成本 > 阈值 → 请求确认」的硬闸门。"
         }
       ]
     }
