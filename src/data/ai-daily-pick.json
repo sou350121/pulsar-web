@@ -1,6 +1,66 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-30",
+      "items": [
+        {
+          "title": "Anthropic 信任危机：HN「Why Anthropic Is a Bad Company」598 分，#declaude 扩散",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://osano.ai/words/anthropic-is-evil",
+          "why_picked": "Little Mochi 付费次日封号、Opus 静默删训练样本蛋白序列指控叠加，社区从吐槽转向抵制",
+          "so_what": "如果你在做依赖单一模型供应商的 Agent 系统：现在就给 LLM 调用层加供应商抽象（LiteLLM 一类）和降级路由，并把「账号被停用」写进 runbook——它已经是运营风险不是事故。"
+        },
+        {
+          "title": "AWS：无人值守 agent 用 OAuth2 client credentials 换短期 JWT 访问 Bedrock AgentCore 网关",
+          "category": "工具",
+          "source": "Web",
+          "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+          "why_picked": "把 agent 当独立机器身份注册进 IdP，网关 IAM 独占模型权限，统一吊销与审计",
+          "so_what": "如果你在做 CI 里无人值守的 coding agent：别再用长期 API key，改为每个 agent 一个 OAuth client + 短期 JWT + 网关侧撤销，权限只挂在网关角色上。"
+        },
+        {
+          "title": "OpenBot v0.96.9：本地优先多 agent 桌面工作台，Codex/Claude Code/Gemini/Grok 同屏",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/openbot-hub/openbot/releases/tag/v0.96.9",
+          "why_picked": "19.8k 星，一天连发三版，多 harness 并行协作的桌面形态",
+          "so_what": "如果你在做 Agent UI：它的 workspace 级多 agent 会话模型值得抄——共享文件上下文 + 每 agent 独立配额，比再包一层 chat 更实用。"
+        },
+        {
+          "title": "DeepSeek 12 月第十次故障：网页与 API 性能下降约 34 分钟",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://m.ithome.com/html/1049229.htm",
+          "why_picked": "当月可用性记录持续恶化，恢复后再复发",
+          "so_what": "如果你在把 DeepSeek 当主力或兜底模型：给它配熔断和超时上限（默认 30s 就够），并让路由在 fail 时静默切到第二供应商，别让用户看到重试弹窗。"
+        },
+        {
+          "title": "ChatGPT 看 8 秒赛车游戏视频复刻可玩版本，原作者宣布退出行业",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://www.oschina.net/news/504598/person-who-used-chatgpt-to-clone-indie-devs-game-in-20-minutes",
+          "why_picked": "五年开发 vs 20 分钟复刻，vibe coding 的成本与版权争议落到个人案例",
+          "so_what": "如果你在做代码生成类 agent：把「参考现有实现」的工作流提前设计好许可证与来源追溯，否则生成物的合规风险会先于功能问题暴露。"
+        },
+        {
+          "title": "BitterSecurity/Decepticon：自主 Red Team agent，LangGraph 编排 + Kali 沙箱 tmux",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "why_picked": "Trending #1，30k 星，把攻击面工具链收进 agent 编排",
+          "so_what": "如果你在做 Agent 安全评估：它的 OPPLAN 审批 + 沙箱隔离 + 分层 provider profile 是值得复用的三段式，可直接对照自家 agent 的工具执行边界。"
+        },
+        {
+          "title": "thisnick/agent-wechat：Rust 开源微信客户端替代，给 agent 当通道",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/thisnick/agent-wechat",
+          "why_picked": "Trending，5.1k 星，桌面/CLI/API 三形态"
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "items": [
         {
@@ -2114,67 +2174,6 @@
           "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
           "why_picked": "个人 LLM 工具链里最轻的 MCP 接入层",
           "so_what": "如果你在做 RAG/数据分析 agent：用 MCP 暴露 SQLite 比自建 NL2SQL 服务省事，可 reference datasette-mcp + datasette-agent 0.7a1 的组合。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-29",
-      "items": [
-        {
-          "title": "Karpo 开源 karpo-browser：System 1 决策模型 + System 2 通用大模型",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/machinepulse-ai/karpo-browser",
-          "why_picked": "浏览器 Agent 成本/延迟双降，权重与评测集全开源",
-          "so_what": "如果你在做浏览器/computer-use agent：把「每步都要大模型出 token」拆成「大模型只规划 + 决策模型逐选项选择」，成本可降到约 8%。工程量在于自建页面可选项索引与 KBB 风格评测，先小范围替换 click 环节验证准确率。"
-        },
-        {
-          "title": "Vercel Workflow v5.8 投机执行：step 开销 997ms → 7ms",
-          "category": "工具",
-          "source": "Web",
-          "url": "https://vercel.com/changelog/workflows-speculative-execution",
-          "why_picked": "agent loop 编排开销的实际数量级改进",
-          "so_what": "如果你在用 Workflow SDK 跑多步 agent：升级 workflow@5.8.0 前先确保 World spec 支持 v9；对发邮件、支付等非幂等 step 显式设 maxRetries=0 退出投机，否则会重复执行。5 轮 loop 从 9.7s 降到 0.9s。"
-        },
-        {
-          "title": "DeepSeek 或将推出付费模式 / 新增对话资费查询",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yPFdwssUOD",
-          "why_picked": "用量成本显性化，影响成本核算",
-          "so_what": "如果你在做多模型路由与成本预算：把每次调用的 token 数与单价落库（而不是只记总账），DeepSeek 若转付费，原按免费额度设计的成本模型需重算；优先接入用量查询类接口做预算护栏。"
-        },
-        {
-          "title": "OpenAI 推出隐私推理，GPT-6.2 修正额度错误",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4088907395070594",
-          "why_picked": "隐私推理与额度口径同时变动，影响生产环境",
-          "so_what": "如果你在做企业侧 agent 部署：隐私推理意味着请求数据可进更严格的合规链路，先确认它在 API 侧的开关与延迟溢价；额度修正后，需重跑一次 quota 监控与告警阈值，避免超额静默失败。"
-        },
-        {
-          "title": "Simon Willison：代码驱动的 AI 插图比专用图像模型更实用",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-          "why_picked": "给 agent 出图一条更可控的路线",
-          "so_what": "如果你在做 agent 产物生成（报告配图、示意图）：优先让模型输出 SVG/HTML 而非调用图像 API——可 diff、可重跑、可版本化，也省掉图像模型的不确定性；把它做成一个 skill 直接挂在输出管线末端。"
-        },
-        {
-          "title": "mvanhorn/last30days-skill：跨平台近 30 天研究 skill",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "why_picked": "可直接复用的研究型 agent skill",
-          "so_what": "如果你在做 RAG 之前的信息采集层：这类跨源 research skill 可替代手写抓取脚本，注意它对 Reddit/X/YouTube 的抓取依赖与 rate limit 策略，落地前先校验来源可信度分级。"
-        },
-        {
-          "title": "google-labs-code/stitch-skills：Stitch MCP 的 Agent Skills 库",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/google-labs-code/stitch-skills",
-          "why_picked": "Agent Skills 开放标准的官方样例",
-          "so_what": "如果你在统一多 agent 的 skill 格式：这批 skill 遵循 Agent Skills 开放标准并面向 Stitch MCP，可作为跨 coding agent（Claude Code / Codex / Cursor）复用的模板参考，重点看其 SKILL.md 结构与工具声明方式。"
         }
       ]
     }

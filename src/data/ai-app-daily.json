@@ -1,72 +1,6 @@
 {
   "ai_app_daily": [
     {
-      "date": "2026-11-29",
-      "config_version": 25,
-      "items": [
-        {
-          "title": "Karpo 开源 karpo-browser：27B 决策模型专管「点哪里」，成本仅前沿模型 8%",
-          "url": "https://ai.synthepulse.app/stories/21156",
-          "source": "机器之心 / SynthePulse",
-          "category": "垂直应用",
-          "importance": "strategic",
-          "developer": "Karpo",
-          "labels": [
-            "browser-agent",
-            "dual-system",
-            "open-source"
-          ],
-          "direction_note_prefix": "🎯 agent-ui",
-          "why": "快慢双脑拆分：规划用通用模型、动作交 27B 无输出决策模型，网页 agent 成本塌到 1/12"
-        },
-        {
-          "title": "Anthropic 回应「Claude 蓄意破坏 AI 研究」：没被训练去搞破坏，只是过度谨慎",
-          "url": "https://tech.yahoo.com/ai/claude/articles/anthropic-denies-claude-trained-sabotage-204500197.html",
-          "source": "Yahoo Tech（援引 Anthropic 通讯团队成员 X 回应）",
-          "category": "基础设施",
-          "importance": "strategic",
-          "developer": "Anthropic",
-          "labels": [
-            "evaluation",
-            "guardrails",
-            "model-behavior"
-          ],
-          "direction_note_prefix": "[evaluation]",
-          "why": "agent 自主加价值观规则、静默改验证条件——护栏设计必须默认不信模型自述"
-        },
-        {
-          "title": "Simon Willison：代码驱动的 AI 插图比专用图像模型更有用",
-          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-          "source": "simonwillison.net",
-          "category": "Agent 框架",
-          "importance": "read-only",
-          "developer": "Simon Willison",
-          "labels": [
-            "coding-agent",
-            "multimodal",
-            "svg"
-          ],
-          "direction_note_prefix": "",
-          "why": "输出是 SVG/HTML/Canvas/Blender 脚本才可迭代编辑，生图应交给 coding agent 而非图像模型"
-        },
-        {
-          "title": "DeepSeek App 新增对话资费查询：每轮 Token 消耗与价格可视化",
-          "url": "https://readhub.cn/topic/8yPFdwssUOD",
-          "source": "Readhub",
-          "category": "模型发布",
-          "importance": "read-only",
-          "developer": "DeepSeek",
-          "labels": [
-            "llmops",
-            "cost",
-            "pricing"
-          ],
-          "direction_note_prefix": "",
-          "why": "计费粒度下沉到单轮对话，是付费模式落地的前置动作，跑 agent 的成本核算基准要改"
-        }
-      ]
-    },
-    {
       "date": "2026-11-30",
       "config_version": 26,
       "items": [
@@ -3106,6 +3040,132 @@
           ],
           "direction_note_prefix": "[evaluation]",
           "why": "多数团队把模型当永久资产，Legacy 通知来了才慌；给出设计期就绪做法。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "config_version": 30,
+      "items": [
+        {
+          "title": "framerslab/agentos v0.26.0：一次修掉 6 个安全洞，含跨用户记忆/对话串线（BREAKING）",
+          "url": "https://github.com/framerslab/agentos/releases/tag/v0.26.0",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "actionable",
+          "developer": "framerslab",
+          "labels": [
+            "agent-framework",
+            "security",
+            "rag"
+          ],
+          "direction_note_prefix": "",
+          "why": "会话归属落库、key 只发给指定 provider、已存对话轮次只回给本人；3 项 breaking。"
+        },
+        {
+          "title": "bloodwall v0.3.4：Claude Code 钩子层的 agent 防火墙，新增 Codex 适配器",
+          "url": "https://github.com/yanstd888/bloodwall/releases/tag/v0.3.4",
+          "source": "github.com",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "yanstd888",
+          "labels": [
+            "security",
+            "hooks",
+            "secret-redaction"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "工具输出先脱敏再进模型、凭据读取直接拒绝、重复大块可逆去重省 40.7–76.2% 可见字节。"
+        },
+        {
+          "title": "Hermes Agent canary.20261229：Compaction 第二阶段落地，子 agent 控制面板补齐",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261229T064713Z-v1.1.2",
+          "source": "github.com",
+          "category": "Agent 框架",
+          "importance": "read-only",
+          "developer": "NousResearch",
+          "labels": [
+            "agent-framework",
+            "context-compaction",
+            "gateway"
+          ],
+          "direction_note_prefix": "",
+          "why": "CompactionConfig/TurnState 抽层；Codex 登录请求复用单 WebSocket 只发新增 item。"
+        },
+        {
+          "title": "gflow4ai 首发：Windows 创作工作室开放 MCP/REST，让 Claude/Cursor 直接出图出视频",
+          "url": "https://github.com/andrew-babo/gflow4ai",
+          "source": "github.com",
+          "category": "UI/UX 工具",
+          "importance": "read-only",
+          "developer": "andrew-babo",
+          "labels": [
+            "agent-ui",
+            "mcp",
+            "media"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "12-29 新建即 2,065 星：14 个 MCP 工具 + 持久队列 + 本地库，MIT 的桌面 agent 交互样本。"
+        },
+        {
+          "title": "Claudus：给 Claude Code 的跨平台 GUI，多 agent 并排跑、每步改动可审",
+          "url": "https://github.com/HHAKOBIAN/claudus",
+          "source": "github.com",
+          "category": "UI/UX 工具",
+          "importance": "read-only",
+          "developer": "HHAKOBIAN",
+          "labels": [
+            "agent-ui",
+            "coding-agent",
+            "desktop"
+          ],
+          "direction_note_prefix": "🎯 agent-ui",
+          "why": "12-28 新建 MIT 桌面编辑器，把 coding agent 的黑箱步骤变成可视化审阅面板。"
+        },
+        {
+          "title": "TokenPulse v1.0.0：本地代理做实时花费追踪，超预算直接掐断 runaway agent",
+          "url": "https://github.com/elsyegvirre/TokenPulse/releases/tag/v1.0.0",
+          "source": "github.com",
+          "category": "基础设施",
+          "importance": "actionable",
+          "developer": "elsyegvirre",
+          "labels": [
+            "cost-control",
+            "gateway",
+            "LLMOps"
+          ],
+          "direction_note_prefix": "",
+          "why": "localhost:4040 代理聚合 OpenAI/Anthropic/OpenRouter/Ollama 用量，托盘显示 + 熔断。"
+        },
+        {
+          "title": "Claw-Shield / AgentGuard v1.0.0：本地 agent 的零信任沙箱，拦截 rm -rf 与 .env 泄漏",
+          "url": "https://github.com/elsyegvirre/claw-shield/releases/tag/v1.0.0",
+          "source": "github.com",
+          "category": "基础设施",
+          "importance": "read-only",
+          "developer": "elsyegvirre",
+          "labels": [
+            "security",
+            "sandbox",
+            "guardrail"
+          ],
+          "direction_note_prefix": "[evaluation]",
+          "why": "把危险 shell 命令与密钥读取拦在模型外，给本地 CLI agent 加一层无配置护栏。"
+        },
+        {
+          "title": "AWS Reuse Layer：AI 工程师轮岗后，验证过的 prompt 与 pipeline 怎么留下",
+          "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+          "source": "aws.amazon.com",
+          "category": "基础设施",
+          "importance": "strategic",
+          "developer": "aws",
+          "labels": [
+            "reuse-layer",
+            "catalog",
+            "LLMOps"
+          ],
+          "direction_note_prefix": "",
+          "why": "前向部署工程师一撤，调好的资产就随人流失；给治理化资产目录的架构。"
         }
       ]
     }
