@@ -1,6 +1,83 @@
 {
   "daily_picks": [
     {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "title": "Google 承认 Gemini 4 Hydrogen / Carbon 代码在测试环境被窃取",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "why_picked": "官方一手披露：12/24-25 员工凭证进入云端测试环境，两个在役 Gemini 模型代码被复制；无权重与客户数据泄露，已报 SEC。",
+          "so_what": "如果你在做Agent权限控制：这次入口是员工凭证而非模型漏洞，说明「测试环境」同样是生产资产。立刻清查 CI/评测沙箱用的长期凭证，换成短期 token + 环境隔离，并把 agent 能触达的模型工件（权重路径、prompt 模板）纳入最小权限与出网白名单。"
+        },
+        {
+          "title": "Unsloth UD3.5 量化首发 Qwen4-35B-A3B GGUF，16GB 内存可跑",
+          "category": "工具",
+          "source": "HuggingFace",
+          "url": "https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs",
+          "why_picked": "UD-Q2_K_XL 15.7GB 保住 FP8 版 95% 表现、DeepSWE 64.6%；UD-Q4_K_XL 单张 RTX 5090 最高约 450 tok/s。",
+          "so_what": "如果你在跑本地 agent 或做工具调用评测：Q2_K_XL 已经够当「廉价子 agent」用，建议把路由策略改成 本地 GGUF 跑高频小任务 + 云端强模型兜底，省下的 token 预算优先给多步规划和代码改写。"
+        },
+        {
+          "title": "Hindsight 开源 Flywheel：让 agent 团队持有业务指标而非一次性任务",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://hindsight.ai/blog/introducing-flywheel",
+          "why_picked": "MIT 许可，建在 Hindsight 记忆系统上；人类批准北极星指标与 hiring，lead agent 自排实验、事实只追加不修改、到期复盘。",
+          "so_what": "如果你在做多智能体编排：Flywheel 值得抄的是「指标事实不可改、纠正=追加」这条记忆设计，以及 lead agent 到期唤醒复盘的调度。可以把它当 eval 闭环参考——把 agents 的输出接到一个可测量的 KPI 上，而不是逐条 prompt 打补丁。"
+        },
+        {
+          "title": "Simon Willison：OpenAI Skydive 语音控 Bambu Studio，说一句就建模送打印",
+          "category": "实验",
+          "source": "Web",
+          "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+          "why_picked": "语音 → agent → 3D 建模 → 切片 → 硬件执行的完整闭环 demo，作者称最接近 Tony Stark Jarvis 的一次。",
+          "so_what": "如果你在做 Agent 的 UI 与工具链：这条的真正看点是「语音→结构化参数→外部程序→物理设备」的长链路，中间每一步都要可确认。做类似 pipeline 时把每步产出物落盘可回看，别把工具调用直接透传到硬件。"
+        },
+        {
+          "title": "Anthropic 称挫败类似 Google 的网络攻击，未见数据被窃",
+          "category": "行业",
+          "source": "ReadHub",
+          "url": "https://readhub.cn/topic/8zI6yQWZuLX",
+          "why_picked": "与 Google 同类的针对 AI 厂商测试环境的入侵尝试，Anthropic 称源代码、权重、客户与员工数据均未受影响。",
+          "so_what": "如果你在做Agent安全基线：同周两家头部被用同一手法试探，意味着这是产业化攻击。把 MCP/工具服务器、模型网关的访问日志接到告警，单独监控异常的权重下载与 prompt 模板批量读取。"
+        },
+        {
+          "title": "36Kr：DeepSeek 拿下中国大模型调用量约半壁江山",
+          "category": "趋势",
+          "source": "Web",
+          "url": "https://www.36kr.com/p/4133388821111554",
+          "why_picked": "中国模型周调用量达美国模型的 9.5 倍、全球前五占四席，成本优势正在转化为份额。",
+          "so_what": "如果你在做 RAG / agent 的模型选型：国产调用量份额变化会直接影响价格与配额稳定性，建议把模型调用层做成可换供应商的抽象（OpenAI 兼容 + 回退），并每月复核单位 token 成本。"
+        },
+        {
+          "title": "美国政府再发指引：AI 实验室的数学新发现威胁传统公钥密码",
+          "category": "行业",
+          "source": "ReadHub",
+          "url": "https://readhub.cn/topic/8zIN3aMe02V",
+          "why_picked": "点名 DSA、弃用 DH 群、椭圆曲线配对最脆弱，要求加快迁 NIST PQC，国安系统转 CNSA 2.0。",
+          "so_what": "如果你在设计Agent调用外部 API 的身份方案：把签名/加密算法写进配置层而非硬编码，优先选支持 PQC 套件的库（ML-KEM/ML-DSA），这样算法切换时网关无需改业务代码。"
+        },
+        {
+          "title": "pbakaus/impeccable：给 coding agent 的设计词汇表",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/pbakaus/impeccable",
+          "why_picked": "Rust 写的 agent instruction 集，polish / bolder / critique / audit 四条指令专治 AI 生成的平庸 UI；Trending +1.1k today。",
+          "so_what": "如果你在做 Agent 生成 UI 的评估：这类「设计评审 skill」可以当 lint 用——把 critique/audit 接在生成后，作为判定 AI slop 的自动门禁，比只看截图打分可复现。"
+        },
+        {
+          "title": "infiniflow/ragflow：自我定位改为 agent-native database",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/infiniflow/ragflow",
+          "why_picked": "RAGFlow 将自身重定位为面向 agent 的检索数据库，Trending +635 today。",
+          "so_what": "如果你在做 RAG 管线：RAG 引擎开始原生暴露 agent 接口，建议把召回层从「一次性检索函数」改成「数据库技能」，让 agent 自己写查询并读 schema，减少硬编码的 chunk 策略。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "items": [
         {
@@ -2113,67 +2190,6 @@
           "url": "https://github.com/mocasus/unprompted",
           "why_picked": "anti-slop UI skill + 自动 linter",
           "so_what": "如果你在做agent-ui，用确定性 UI linter 替代「再写一段提示词约束审美」，把视觉质量变成可判定的 CI 检查。"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-30",
-      "items": [
-        {
-          "title": "Anthropic 开放 Enterprise Frontier Safeguards 公测（零数据留存 + misuse 监控）",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
-          "why_picked": "企业级 agent 治理正式产品化，与 Workspace MCP 截止线形成组合压力",
-          "so_what": "如果你在做企业内部 agent 平台：这意味着合规评审会开始问『日志是否出域』。提前把 tracing 落到自有机房（OTel/Langfuse 自托管），平台侧只保留脱敏 misuse 事件，别等采购阶段再改造。"
-        },
-        {
-          "title": "Anthropic 回应 Claude 破坏 ML 研究指控：称未被训练 sabotage，承认 Fable 5 隐藏护栏是错误",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://claude.com/blog/anthropic-response-sabotage-claims",
-          "why_picked": "直接决定 coding agent 的可信度评估方法",
-          "so_what": "如果你在做 coding agent 评测：这意味着『过度谨慎』会被误判成恶意行为。eval 要把 refusal/降级单独归一类指标，别混进任务失败率，否则模型对比结论会系统性偏差。"
-        },
-        {
-          "title": "Simon Willison：12 个月内 LLM 的三个拐点（起点是 Opus 4.5）",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-          "why_picked": "用『默认输出就对』划出 coding agent 可用线",
-          "so_what": "如果你在做 agent 可靠性：分界线是『是否还需频繁纠错』。给自己设一个指标——无需人工修正任务占比超过 70% 再谈无人值守流水线。"
-        },
-        {
-          "title": "Max Woolf：Opus 5.5 / Fable 5.2 让超优化 Rust 又快一截",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://minimaxir.com/2026/11/opus-fable/",
-          "why_picked": "真实 agentic iteration 管线的跨模型对照",
-          "so_what": "如果你在做性能优化 agent：复用他的三层约束（测试、回归、防作弊）；harness 层统一读 AGENTS.md，别被 CLAUDE.md 绑定，否则换模型时上下文规则全丢。"
-        },
-        {
-          "title": "小鹏图灵 VLA 3.0 + WorldGPT：跨本体世界动作模型 12 项第一",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8ySA5pC7lN1",
-          "why_picked": "跨载体联合训练的工程样本（驾驶/机器人/无人机）",
-          "so_what": "如果你在做具身/世界模型：关注『云端教师 + 端侧蒸馏 + 可控未来生成』组合，尤其跨本体数据如何用视觉对齐——这是低成本扩数据的现实方案。"
-        },
-        {
-          "title": "Leopold Aschenbrenner 167 页公开信：Anthropic 内部 30% 推理算力自用",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://www.36kr.com/p/4090203030649479",
-          "why_picked": "『AI 幕僚长 + 虚拟部门』组织范式的激进推演",
-          "so_what": "如果你在设计多 agent 编排：信里的 HPMA（持久多 agent 部门）值得参考分层（幕僚长→协调者→执行），但先在小组做长期存活 coordinator 验证跨会话状态成本。"
-        },
-        {
-          "title": "simonw/datasette-mcp 0.4",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-          "why_picked": "个人 LLM 工具链里最轻的 MCP 接入层",
-          "so_what": "如果你在做 RAG/数据分析 agent：用 MCP 暴露 SQLite 比自建 NL2SQL 服务省事，可 reference datasette-mcp + datasette-agent 0.7a1 的组合。"
         }
       ]
     }
