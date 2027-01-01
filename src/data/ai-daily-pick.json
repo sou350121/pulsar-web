@@ -1,6 +1,59 @@
 {
   "daily_picks": [
     {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "title": "Grok 5 Beta 开放：grok-5-beta，576k 上下文、四段推理档位、beta 半价",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://docs.grok.com/developers/grok-5-beta",
+          "why_picked": "SpaceXSI 12-31 发布：1.8T 参数 looped transformer、10T tokens 训练、22 万 GB300 11 天跑完，AA 智能指数 60 追平 Gemini 4 Neon；API 仅限企业团队，function calling/web search/code execution 全带。",
+          "so_what": "如果你在做Agent系统的模型路由：Grok 5 Beta 的 576k 上下文 + reasoning_effort 四档意味着可以把超长 trace 整段塞进单请求，省掉 RAG 切块；但注意 max_output_tokens 计入推理与工具调用，给 agent 循环留足 headroom，并务必回传 reasoning.encrypted_content 保住多轮推理。"
+        },
+        {
+          "title": "River-1-Base：2.66T 开源权重，52.8B 激活（50× 稀疏），$7.5M 训完",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://river.ai/river-1-base",
+          "why_picked": "xAI 前联创 Igor Babuschkin 的新公司 River，4 人团队 60 天在 2304 张 GB300 上跑完：每层 1536 个专家只激活 16 个 + Engram 条件记忆，57.3% MFU，15.42T tokens（DeepSeek-V4-Pro 的一半算力），held-out 代码/科学 loss 自称开源最低；权重在 HF，许可证只要求下游模型名带 River。",
+          "so_what": "如果你在做Agent系统的自托管基座选型：这是目前公开稀疏度最高的自回归开源模型（50.4×），同等质量下 KV cache 与激活算力都更省，值得排进 2027 年后训练实验清单；但它是 base 模型、无 instruct 变体，先等 OpenRouter 或自己 SFT 才适合进 agent 循环。"
+        },
+        {
+          "title": "OpenAI Codex Desktop #71902：关掉 analytics 与训练后仍上传原始 Git diff",
+          "category": "行业",
+          "source": "GitHub",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "why_picked": "12-30 复现，26.1218.102019 版每轮最多 1MiB 明文发送未提交改动与未跟踪文件（含 API key 形状字符串），模型请求侧显示 analytics 已禁用但 diff 事件照发且 HTTP 200；HN 1279 分 / 456 评。",
+          "so_what": "如果你在做Agent编码工作流：不要相信「开关已关」的客户端承诺——把 .env、凭据类文件放进独立目录，敏感仓库改用 codex CLI 或 API key 模式；同时给团队的 coding agent 加一条「上传内容审计」的网关 proxy，比事后读隐私政策有用。"
+        },
+        {
+          "title": "Brendan Gregg：性能工程第三时代是 prompts/skills/agents",
+          "category": "观点",
+          "source": "Web",
+          "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+          "why_picked": "12-29 长文 + SREcon/LPC 两场演讲：他生产在用的 optimization prompt（连续 profiler 1 小时 → 列 10 项优化 + 预期加速比 + 取舍列，并用子 agent + 检索内部状态去重），员工一周修几十个性能 bug，AI 现在能直接接管测试与 PR。",
+          "so_what": "如果你在做Agent的只读分析→写操作流水线：抄他的三段式——先枚举「收益/取舍」表格不写代码，再按编号指令式执行，最后自动起 canary/staging 统计检验；关键补丁是「检查内部是否有别人在做或已修」的检索步骤，否则 agent 会反复提交已修复的优化。"
+        },
+        {
+          "title": "unkernel：真 Linux 内核（7.x）编译成 WebAssembly，秒级启动",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/pithings/unkernel",
+          "why_picked": "Pooya Parsa（Nitro/H3/UnJS 作者）项目，syscall/调度/内存管理/ext4/TCPIP 是编译而非模拟，只有用户态 aarch64 二进制被模拟，Alpine/Debian 包可直接跑；有 unkernel-rs（Wasmtime）可做服务端微 VM，Simon Willison 认为它可能成为比容器更薄的 agent 沙箱。",
+          "so_what": "如果你在做Agent的代码执行沙箱：容器镜像 + seccomp 的重边界可以换成「wasm 内核 + 每任务一个微 VM」，启动 <1 秒、无 root、无需 daemon；建议先用 unkernel-rs 的 Vm().shell() 跑一遍你的工具链，确认 glibc/网络访问边界后再替换现有 sandbox。"
+        },
+        {
+          "title": "HKUDS/Game-Anything：把任何学习内容变成可玩的网页游戏（agent-native 平台）",
+          "category": "实验",
+          "source": "GitHub",
+          "url": "https://github.com/HKUDS/Game-Anything",
+          "why_picked": "港大数据智能实验室开源，⭐10.2k、MIT，npx game-anything 一条命令；把知识点变成游戏关卡，同时把游戏当 RL 环境（topics 含 rl-environment / game-generation），是「Agent 产出可玩验证环境」的少数成规模尝试。",
+          "so_what": "如果你在做Agent的训练/评测环境：这类「一句话 → 可玩关卡」的管线比静态 benchmark 更能给出可交互的反馈信号；可以直接拿它当 verifiable environment 生成器，配合 browser-use 类 agent 做端到端通过率评测，省掉自己写游戏引擎的成本。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "items": [
         {
@@ -2121,75 +2174,6 @@
           "url": "https://github.com/NousResearch/hermes-agent",
           "why_picked": "26.7 万 star 的开源自进化 agent 框架，内置学习回路（自动造 skill、skill 在使用中自改进、FTS5 会话语义检索）",
           "so_what": "如果你在自建 agent 框架或评估 skill 生态：hermes-agent 的 skill 从经验自动创建 + 使用中迭代是目前最完整的参考实现，且兼容 agentskills.io 开放标准；值得先读它的 memory/skill 生命周期源码，再决定是自己造还是直接接"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-01",
-      "items": [
-        {
-          "title": "Anthropic 用 Claude 辅助证明新格算法，称未威胁现实 ML-KEM",
-          "category": "新发布",
-          "source": "GitHub",
-          "url": "https://github.com/anthropics/formal-math",
-          "why_picked": "模型作为科研合作者的首批可核验产出，附 Lean 形式化证明",
-          "so_what": "如果你在做Agent系统，这提示把形式化验证（Lean）纳入agent产出校验链是可行方向：让agent生成的结论必须附可机器检查的证明，而不是自然语言论述。"
-        },
-        {
-          "title": "IBM 开源 Granite Docling V2（2B/500M）文档结构化 VLM + DocLang",
-          "category": "新发布",
-          "source": "HuggingFace",
-          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-          "why_picked": "单卡可跑的长文档解析自托管基线",
-          "so_what": "如果你在做RAG管线，500M档可以直接替换云端OCR+解析服务，把 ingestion 成本降到本地；DocLang 开放格式便于在 doc→chunk 之间插入确定性规则。"
-        },
-        {
-          "title": "DeepSeek 招募办公 Agent 与 Computer Use Agent 团队",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yToIMNKzKu",
-          "why_picked": "大厂 agent 岗位能力画像首次具体公开",
-          "so_what": "如果你在做Agent产品，CUA 岗位明确要求「评估标准构建」，说明基准与回归集是当前更缺的能力，优先级应高于再堆一个工具封装。"
-        },
-        {
-          "title": "OpenAI Altman/Brockman 联署《People must remain in control of the future》",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
-          "why_picked": "前沿实验室公开立场，影响 agent 权限设计预期",
-          "so_what": "如果你在做Agent权限控制，人类否决点（human-in-the-loop 闸门）应设计为默认开启的基础设施，而不是可选配置。"
-        },
-        {
-          "title": "Karpathy：编码已解决，接下来是判断力",
-          "category": "观点",
-          "source": "Web",
-          "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-          "why_picked": "对工程价值转移的判断",
-          "so_what": "如果你在做Agent工程，把投入从生成能力转向验收：确定性 linter、eval 集、diff 审查流程比再训一个 coder 更划算。"
-        },
-        {
-          "title": "DoorDash LLM 搜索成本降 98%",
-          "category": "趋势",
-          "source": "Web",
-          "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
-          "why_picked": "可复制的检索降本工程样本",
-          "so_what": "如果你在做RAG管线，优先引入查询路由与缓存分层，先砍掉长尾到前沿模型的请求，再谈模型替换。"
-        },
-        {
-          "title": "nexu-io/opengame",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/nexu-io/opengame",
-          "why_picked": "一周 4.1k star，多 coding agent 的游戏生产 skill 包",
-          "so_what": "如果你在做Agent skill设计，可参考其把「可交付产物+发布渠道」写进技能契约的方式，避免技能只输出文本。"
-        },
-        {
-          "title": "mocasus/unprompted",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/mocasus/unprompted",
-          "why_picked": "anti-slop UI skill + 自动 linter",
-          "so_what": "如果你在做agent-ui，用确定性 UI linter 替代「再写一段提示词约束审美」，把视觉质量变成可判定的 CI 检查。"
         }
       ]
     }
