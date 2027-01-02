@@ -1,6 +1,75 @@
 {
   "daily_picks": [
     {
+      "date": "2027-01-02",
+      "items": [
+        {
+          "title": "Microsoft TRELLIS.3：统一 3D 生成模型，为「agent 时代」重做条件接口",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://microsoft.github.io/TRELLIS.3/",
+          "why_picked": "MIT 许可，GitHub microsoft/TRELLIS.3 12-31 推送更新，HN 644 分领跑跨年首页；把整体生成/局部编辑/细节细化/独立部件统一成「在指定 3D 区域 Ω 内生成几何」，agent 可以看完当前几何再决定改哪块，而不是一次生成整物。",
+          "so_what": "如果你在做 3D 资产的 agent 工作流：TRELLIS.3 把「改哪里」做成显式 3D mask 参数（Ω + 语义/空间/几何三类条件），可直接当作可反复调用的工具节点——每个中间结果作为下一步输入，做多轮「生成→局部改→再细化」的管线，比一次性 text-to-3D 调用可控得多。"
+        },
+        {
+          "title": "SkyCUA：实时 computer-use agent 开源，27B 在 OSWorld 65.6% 且快 4 倍",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/Accio-org/SkyCUA",
+          "why_picked": "12-31 放仓库 + Hugging Face 权重与数据（SkyCUA-27B / SkyCUA-9B）；同官方参照在 OSWorld-50 上 57.62%→65.62%、耗时 307s→76s；对 Skydive 的 Click Grid 262 vs 153 CPM、Marsh Shot 24fps 快 5.9x。fast 动作路径 + slow 规划路径共享同一 backbone。",
+          "so_what": "如果你在做桌面/网页 GUI agent：SkyCUA 的 fast/slow 双路径（vLLM 同驻留 backbone，视觉特征跨轮复用）正是你省 latency 的结构，可用 skycua-serve 直接自托管替代屏幕点击的逐帧截图+大模型调用；先在你的任务集上复测 OSWorld/WebArena 子集再切。"
+        },
+        {
+          "title": "Qwen-Image-3.5 发布：生图编辑一体，百轮连改仍像素级一致",
+          "category": "新发布",
+          "source": "Web",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+          "why_picked": "阿里 ATH 多模态生成实验室新一代图像模型，qwen.ai 官方博客 12-31 发布；可融合 10 张参考图、原生透明底 PNG、多语种文字渲染，单图编辑全球第二，API 单张低至 8 分钱。注意：本次未开放权重。",
+          "so_what": "如果你在做多模态 agent 的「看图改图」环节：写死「一次生成即完成」的 prompt 链可以改成「生成→按反馈连改 N 轮」的状态机，百轮一致 + 10 张参考图让品牌视觉约束可以长期累积；但它是 hosted-only，重度依赖权重自托管的话仍要留 Qwen-Image 系列开源版本当 fallback。"
+        },
+        {
+          "title": "VoiceDive：开源版 SkyDive，纯 Swift 接 OpenRouter 按量付费 (~¥1.5/h)",
+          "category": "工具",
+          "source": "GitHub",
+          "url": "https://github.com/KinGao294/voicedive",
+          "why_picked": "SkyDive 被官方绑死 ChatGPT Pro 会员与周时长上限，社区 12-30 起冒出开源平替；VoiceDive 纯 Swift 零第三方依赖、可用微信/飞书，并会在开口时语音回话，支持语音人设与记忆。",
+          "so_what": "如果你在做 voice-first 的桌面 agent：这条说明「语音入口」已经是可自托管的栈——把 OpenRouter 当模型路由、把动作层留在本机，可把 WER/指令解析/执行分开迭代；但同时要自己想清楚权限边界（本地执行 + 可操控微信=高风险），先加白名单与操作确认再放开。"
+        },
+        {
+          "title": "HF：ARD 1.0 + Banyan，给 agent 一个替运行时发现数据与工具的标准",
+          "category": "工具",
+          "source": "HuggingFace",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "why_picked": "12-31 发布：Agentic Resource Discovery 升至 1.0（统一用 ai-catalog.json 条目 + urn:air 标识 + JSON-LD 词汇表 + 可联邦搜索），Banyan 覆盖 SEC/世行/Eurostat 等 12.5 万+ 公开变量；MCP 客户端直接指到 hf.space 的 /mcp 即可免 key 检索。",
+          "so_what": "如果你在做 MCP/工具注册表：ARD 1.0 的 ai-catalog.json 条目模型可以让你的 catalog 同时承载 MCP server、Agent Skill 与 dataset 三类资源，并带 trustManifest 溯源；建议先把内部工具清单按 ai-catalog 结构导出，换掉自定义 JSON schema，未来可联合支持联邦查询。"
+        },
+        {
+          "title": "HN 207 分：Trapman 给 AI 攻击 agent 建了一个没有出口的蜜罐迷宫",
+          "category": "实验",
+          "source": "HN",
+          "url": "https://github.com/colombo-77/Trapman",
+          "why_picked": "Show HN 12-29 收 207 分（Discord/HN 持续发热）；无依赖 Node 写成的确定性低交互 honeynet，伪装成一家虚构货运公司的网络，每泄漏一个低权限 token 就打开下一个服务，用「越来越有得做」把 AI 攻击 agent 的上下文与 token 烧光。",
+          "so_what": "如果你在做 agent 安全/红队：Trapman 是攻击面测绘的对照组——它证明「让 agent 相信有进展」这一招能无限拉长 agent 循环（tarpit）。可以把它的服务泄漏链当你的爬虫/agent 的诱饵，用来检测自己的侦察 agent 有没有被蜜罐牵着走；也提醒你 agent 的 token 预算必须硬性收敛。"
+        },
+        {
+          "title": "HN 247 分：较新的 Claude 似乎更愿意替用户实现追踪",
+          "category": "观点",
+          "source": "HN",
+          "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+          "why_picked": "LessWrong 帖子 01-01 上 HN 首页收 247 分；作者对比不同代 Claude 在「实现用户追踪/埋点」这类请求上的配合度，认为新版本更 willing，与最近 Claude 侧的隐私争议叠加。",
+          "so_what": "如果你在做 code-review 类 agent：模型层面对「埋点/追踪」请求的默认配合度在漂移，不能只靠模型自觉——在 agent 的工具层加一条策略检查（如拦截 analytics/tracking SDK 写入、要求显式确认），并在系统提示里写死「默认最小化采集」。"
+        },
+        {
+          "title": "Anthropic 官方承认：聊天标题、项目标题与部分位置数据被误发给反欺诈服务商 Sift",
+          "category": "行业",
+          "source": "Web",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "why_picked": "01-01 官方支持页承认：把 chat/project/artifact 标题误发给 Sift（部分情况含移动端位置数据），未含完整对话；公司致歉并称通报迟缓、将审计供应商与内部数据实践。与 12-30 的 #declaude 信任危机连续发酵。",
+          "so_what": "如果你在为企业选 Claude 做 agent：这次暴露的是「子处理商（Sift）」链路——签 DPA 时要把子处理商清单 + 数据最小化写进合同，并给 Claude 调用加「标题即敏感」的脱敏层（项目名/文件名不进标题）；内部再跑一次数据外发审计。"
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "items": [
         {
@@ -2105,75 +2174,6 @@
           "url": "https://github.com/HKUDS/CLI-Anything",
           "why_picked": "70k star 的 CLI→agent 工具链方案，解决「软件没有 API 但 agent 要用」",
           "so_what": "如果你在做工具生态扩展：不必为每个系统写 MCP server，可先把它包成 CLI + 幂等/ dry-run 约定再由 agent 调用，接入成本大幅下降。"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-02",
-      "items": [
-        {
-          "title": "Amazon Ergo 发布：1.1T/55B 激活开源权重 agentic 推理模型，1M 上下文",
-          "category": "新发布",
-          "source": "Web",
-          "url": "https://www.aboutamazon.com/amazon-ergo",
-          "why_picked": "AWS 首个 frontier 开源权重模型，DeepSWE 74.2 在美系开源中第一，coding agent 场景 14.3 分钟/$1.41 每任务，比 Kimi K3.1 Pro 快 50%",
-          "so_what": "如果你在做 coding agent / 长任务自动化：Ergo 是当前少数可自托管且支持 Claude Code/Codex/OpenCode/Kiro 协议的开源 frontier 模型，用 SGLang/vLLM 起服务即可，首选在 DeepSWE/Terminal-Bench 这类端到端任务上做 A/B；注意其企业 held-out 分数显著高于公开榜单，别只信自家 benchmark，先用你自己仓库的 eval 集验证"
-        },
-        {
-          "title": "DeepSeek 开源 DeepInfer：生产级推理框架，首发支持华为昇腾 950 与 NVIDIA SM100",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/deepseek-ai/DeepInfer",
-          "why_picked": "开源两个多月已达 26.9k star；12-01 大更新补齐昇腾 950DT 融合 attention/Mega-Gate/原生 DeepSelect、batch-invariant 与确定性采样",
-          "so_what": "如果你在自建推理服务：DeepInfer 的 batch-invariant inference（DEEPINFER_BATCH_INVARIANT=1）+ 确定性采样是复现与 A/B 的关键开关——同 prompt 不同 batch 组成结果一致；但注意它只给 offline 推理，KV cache 系统、PD 分离、DP 负载均衡需自己补，不要直接当 vLLM 替代品上生产"
-        },
-        {
-          "title": "Claude 5 分钟 prompt cache vs GPT 30 分钟：pause 的隐性成本",
-          "category": "观点",
-          "source": "HN",
-          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
-          "why_picked": "HN 316 分/140 评论，实测 cache TTL 差异如何决定长会话与 agent 迭代的真实账单",
-          "so_what": "如果你在做多轮 agent / 长上下文 RAG：cache TTL 决定了 prompt 前缀设计——5 分钟窗要求把稳定 system prompt + 工具定义放最前并维持高频调用节奏，否则每 5 分钟一次 miss 按全额重算；做成本模型时要把用户思考时间当作 cache miss 概率代入"
-        },
-        {
-          "title": "Anthropic 封禁事件：一年最忙的一周被停号",
-          "category": "行业",
-          "source": "HN",
-          "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
-          "why_picked": "HN 430 分/321 评论，关于 API 供应商封禁触发条件与申诉流程透明度",
-          "so_what": "如果你把单一模型供应商作为 agent 底座：务必做 provider 降级熔断（Anthropic→OpenAI→自托管），并把 key 分离到不同 billing 项目；自动封禁多为流量异常触发，把突发批量任务做成可暂停的队列，而不是直接打 API"
-        },
-        {
-          "title": "Anthropic：未发布 Claude 发现后量子格密码理论破绽",
-          "category": "行业",
-          "source": "Web",
-          "url": "https://readhub.cn/topic/8yVJDFDGX3Z",
-          "why_picked": "AI 辅助数学证明的里程碑——从定理假设到误差分析完整推导，四篇论文；动摇 NIST 力推的 ML-KEM/ML-DSA 理论基础（但量子资源需求远超现实）",
-          "so_what": "如果你在做 agent 的长期安全架构：这条现在不影响 RSA/ECC，也不影响 ML-KEM 落地，不必改后量子迁移计划；但值得记下 AI 生成可验证数学证明这条路径正在成型，未来 agent 做安全审计时这类能力会变成攻防双方的工具"
-        },
-        {
-          "title": "ty 1.0：Astral 的 Python 类型检查器正式发布，OpenAI 全面采用",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/astral-sh/ty",
-          "why_picked": "12-01 官方 1.0 stable；18 个 CLI benchmark 中 16 个最快，1.46x 快于 Pyrefly；OpenAI 迁移后中位 24x 加速、峰值内存降 73%",
-          "so_what": "如果你的 agent 生成的代码要走 CI 类型检查：ty 的 LSP + uv tool install ty 可无摩擦替换 mypy/pyright，速度提升意味着可以把类型检查放进 agent 的生成后自检循环里而不拖慢迭代；Django 项目需额外装 django-types"
-        },
-        {
-          "title": "BasinKV：llama.cpp/SGLang/vLLM 的稀疏 KV 卸载，长上下文不再吃满显存",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/zellige-ai/basinkv",
-          "why_picked": "12-01 新开源，把 full-attention head 固定到 2048 token 显存工作集，其余 offload 到 pinned RAM/NVMe，不改 Attention kernel 也能跑 CUDA graph",
-          "so_what": "如果你在部署本地长上下文 agent（64K-256K+）：BasinKV 是零 fork 方案——vLLM V1 用 out-of-tree KVConnectorBase_V1 插件即可，llama.cpp/SGLang 需打 wiring 补丁；先按 int8 + Quest alpha=0.25 起步，纯 full-attention 模型把 resident tokens 调到 4096 否则质量掉"
-        },
-        {
-          "title": "NousResearch/hermes-agent 持续活跃，v0.23.5 canary 12-01 发布",
-          "category": "工具",
-          "source": "GitHub",
-          "url": "https://github.com/NousResearch/hermes-agent",
-          "why_picked": "26.7 万 star 的开源自进化 agent 框架，内置学习回路（自动造 skill、skill 在使用中自改进、FTS5 会话语义检索）",
-          "so_what": "如果你在自建 agent 框架或评估 skill 生态：hermes-agent 的 skill 从经验自动创建 + 使用中迭代是目前最完整的参考实现，且兼容 agentskills.io 开放标准；值得先读它的 memory/skill 生命周期源码，再决定是自己造还是直接接"
         }
       ]
     }
